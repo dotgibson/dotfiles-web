@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-12-02",
   "generatedFrom": {
     "repo": "htpx",
     "path": "entries",
-    "commit": "1901625ab418aed506cbdacbedf8ceea6f4219e5"
+    "commit": "5450218c01540f60f7555395e2f6d3288dc70983"
   },
   "totalPairs": 107,
   "groupCount": 16,
