@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-12-02",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "3d5a5e5b00466dbfe167ec683b5fcd1d62e56cd3",
+        "commit": "4622e944afa5e529d3e39d641dc30a5c11984e3f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,7 +16,7 @@
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "5d38d5bf120238ffe02c1eb1d43531effbf358ae",
+        "commit": "4b77750bd1a92cde4bc55079af908911c93c40a0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -34,7 +34,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "b0246c6df34111b8b1239948441f5a13db77f839",
+        "commit": "597897d3d79d06831e5c09e6398f50b3760b96dd",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false

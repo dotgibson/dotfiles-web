@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-12-02",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "3d5a5e5b00466dbfe167ec683b5fcd1d62e56cd3",
+        "commit": "4622e944afa5e529d3e39d641dc30a5c11984e3f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,13 +16,13 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "85bfe3945829e86a3552c7d4690d24fafabc9761",
+        "commit": "8a13188d31341b325b0d6921318f2bdbf258f0be",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "b0246c6df34111b8b1239948441f5a13db77f839",
+        "commit": "597897d3d79d06831e5c09e6398f50b3760b96dd",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -40,7 +40,7 @@
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "5d38d5bf120238ffe02c1eb1d43531effbf358ae",
+        "commit": "4b77750bd1a92cde4bc55079af908911c93c40a0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,7 +52,7 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "055e57137e62d7d257a360567c95b91e1705452b",
+        "commit": "fc34a3a7e01ba1dd1115d075501ed717e8d4d3c6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -64,7 +64,7 @@
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "205b95ea777fd2d7c1aa8244a6df48787a28d4de",
+        "commit": "c422e3fddddb24418dc94ae050b3dc0ffb12d4ee",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -252,6 +252,15 @@
             {
               "text": "Prose counts, corrected: the fan-out is ten repos, not nine (ci.yml, common.sh, 22-ci-classify.sh); CLAUDE.md says ~1,500 footnote lines and the doc-consistency agent 40 footnotes; core.manifest's layer summary names every layer it lists (#1251).",
               "kind": "fix"
+            }
+          ]
+        },
+        {
+          "category": "Removed",
+          "items": [
+            {
+              "text": "The temporary ubuntu-26.04 audit leg is gone. ubuntu-latest now resolves to Ubuntu 26.04 (the audit (ubuntu-latest) job of main's 2026-12-01 ci.yml run reports 26.04.1 LTS), so the extra leg only duplicated the required one. ci.yml's audit matrix is back to ubuntu-latest and macos-latest, and .github/actionlint.yaml is deleted, since the ubuntu-26.04 label was its only entry. The luacheck cache key keeps matrix.os, so the cache is not busted for nothing (#1201).",
+              "kind": "perf"
             }
           ]
         }
@@ -2049,6 +2058,14 @@
       "category": "Changed",
       "kind": "fix",
       "text": "Prose counts, corrected: the fan-out is ten repos, not nine (ci.yml, common.sh, 22-ci-classify.sh); CLAUDE.md says ~1,500 footnote lines and the doc-consistency agent 40 footnotes; core.manifest's layer summary names every layer it lists (#1251).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Removed",
+      "kind": "perf",
+      "text": "The temporary ubuntu-26.04 audit leg is gone. ubuntu-latest now resolves to Ubuntu 26.04 (the audit (ubuntu-latest) job of main's 2026-12-01 ci.yml run reports 26.04.1 LTS), so the extra leg only duplicated the required one. ci.yml's audit matrix is back to ubuntu-latest and macos-latest, and .github/actionlint.yaml is deleted, since the ubuntu-26.04 label was its only entry. The luacheck cache key keeps matrix.os, so the cache is not busted for nothing (#1201).",
       "core": true
     },
     {
