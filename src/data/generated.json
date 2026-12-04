@@ -4,73 +4,73 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "1c1ab1b812e5d59b3c9d0e328b23cbc7881ecf9c",
+        "commit": "38735e3e227205bfde1d7ed9dec88a172d9a8246",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "4ad13fd8f422415f93c30b86a44e39b0b6914152",
+        "commit": "4e94733b446e11230103dcd131f8d0512619b0ed",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "7bd2cb7e6b5ffeafd0331f814fb3adcbcf27d7c3",
+        "commit": "8156dcd9ddadcef2ef5dceb3d25e448ac1c2eef1",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "ebaba854ab4128ee95d3176356ed9108db6a2123",
+        "commit": "fd587700affe494e44b00e44037510b8bee1f7d9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "3a8a72ff23a3a454e28d9195401c555b3beeb0af",
+        "commit": "a41bcaaf09e9283a71ad703cc2f8f7eaabfe35b1",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "fdc686b3222b1515969bc11e395ed063c635d807",
+        "commit": "3b98aa5d4c1f27080e6afb0cda18359806f2acfd",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "b48a028603072c9522fc4e81cdb31753abac22c2",
+        "commit": "ff437b5032b4fd0245364e3a3c2b14cce85b22ee",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "f44ff5298808eedca9d649857bc701b620811664",
+        "commit": "0e2aa20b0477f3b997c585965c229fb275ca1720",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "af3ceaaef16226a89ee631528f552149527c6975",
+        "commit": "dcf0588861e7fb043b5162035efb5ce1854abdb6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "3947173eca47ef1acfc7569ec5ede852a1ecb6e0",
+        "commit": "ed9ef9f4498ecfd5c7533e5374f3d28583d391b9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "6514e59d6c016e944b30d381de48e7e3912f2e17",
+        "commit": "b50ae40b102f5bd804fdf26a9af7c663decae467",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "09a4877cb02e0d786c0b85347a7d85b308b2bce1",
+        "commit": "f8a382983af2b53d9c36b17e1b7d3db70e508665",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -94,9 +94,9 @@
     "coreVersion": "7.17.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -105,49 +105,49 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.16.0",
-        "carried": "7.16.0",
-        "status": "behind"
+        "ref": "v7.17.0",
+        "carried": "7.17.0",
+        "status": "current"
       }
     }
   },
@@ -184,6 +184,47 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
+              "kind": "feature"
+            }
+          ]
+        },
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
+              "kind": "config"
+            },
+            {
+              "text": "CHANGELOG.md keeps v6.0.0 and newer; v5.5.0 and older moved to docs/archive/CHANGELOG-v5-and-older.md. The file had passed 16,000 lines, two thirds of it releases nothing reads: CHANGELOG.recent.md, the release tooling and the site's version switcher all take only the newest sections. The old entries are moved unedited.",
+              "kind": "config"
+            },
+            {
+              "text": "The five closed design records moved to docs/archive/. V5-PROPOSAL.md, V8-PROPOSAL.md, NON-MUTABLE-HOST-PROPOSAL.md, NVIM-SPLIT-PROPOSAL.md and GITHUB-APP-MIGRATION.md each already opened with a \"closed record\" status line, but sat beside the live docs at the repo root, where they were read as current. Content is unchanged; every in-repo citation now names the new path, and docs/ joins the audit's META_PREFIXES so a future archived record needs no allowlist edit. Comment-only changes ride along in vendored files.",
+              "kind": "feature"
+            }
+          ]
+        },
+        {
+          "category": "Removed",
+          "items": [
+            {
+              "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.17.0",
@@ -307,6 +348,15 @@
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "groups": [
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "The three sync bots are one workflow, vendor-sync.yml. nvim-sync.yml, starship-sync.yml and theme-sync.yml were ~190 lines each and differed only in the script they ran, the paths they judged, the runner and the PR wording. They are now three rows of one matrix, about 190 lines in total, with the same branches (automation/{nvim,starship,theme}-sync), PR titles, App-token handling and red-on-no-token step. All three rows run on Tuesdays at 08:00 UTC instead of a day apart. The .ps1 scripts are unchanged apart from comments naming the new file.",
+              "kind": "feature"
+            }
+          ]
+        },
         {
           "category": "Fixed",
           "items": [
@@ -593,6 +643,10 @@
         {
           "category": "Security",
           "items": [
+            {
+              "text": "Engagement scope guard. scope/scope.txt was written first by mkengagement and then never read. nmap, masscan, nxc/netexec, ffuf, feroxbuster, gobuster, nuclei, httpx-toolkit and katana are now shell functions (offensive/scopeguard/) that check every target (IP, CIDR, nmap octet range, hostname, URL, -iL/-l list, raw request file, piped stdin) against its IN SCOPE / OUT SCOPE lines before the binary runs. It fails closed: no engagement, an empty or unparseable scope, an unverifiable target, or a CIDR overlapping an exclusion the command does not itself --exclude all refuse. Hostnames are matched, never resolved. Decisions are logged to scope/scope-guard.log without argv, so nxc credentials stay out of it. New scope command (show/test/targets/edit/log); command <tool> is the visible bypass. Gated by test/check-scope-guard.sh (make scope-guard, CI job scope-guard).",
+              "kind": "fix"
+            },
             {
               "text": "Engagement-data write guard. note, logshell, bhce and nmapsweep used to fall back to $PWD when $ENGAGEMENT was unset, so running them inside a checkout wrote client data into that repo. They now resolve their root through _eng_writeroot, which refuses any $PWD inside a git work tree.",
               "kind": "fix"
@@ -888,6 +942,14 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "mkreport: findings to a finished pentest report. offensive/reporting/mkreport.py reads an engagement's scope/scope.txt and the report/*.md copies of templates/finding.md, validates them, and writes a severity-ordered Markdown report, self-contained HTML (pandoc), a PDF (weasyprint, wkhtmltopdf, typst or LaTeX) and an ATT&CK Navigator layer to report/build/. The finding template gains two optional fields: ATT&CK: and htpx:. Naming an htpx red entry pulls its tactic and techniques and, through its pair:, the blue detection, which the report prints beside the remediation. Unfilled template text, an unset severity, an unknown htpx id or a malformed technique id stop the build (--draft overrides; --check validates only). Stdlib-only Python. Bootstrap links the directory to ~/.config/offensive/reporting and offensive.zsh adds the mkreport helper.",
+              "kind": "config"
+            },
+            {
+              "text": "test/check-report.sh / make report builds the fictional example engagement in offensive/reporting/example/ and asserts on the result, including that every htpx id it cites still resolves in the vendored corpus. Part of make test, and a new report job in checks.yml runs it with pandoc and weasyprint installed. .gitignore re-includes exactly the example's scope/ and report/ paths.",
+              "kind": "feature"
+            },
             {
               "text": "The README opens with a rendered terminal hero (dotgibson/dotfiles-core#948). assets/demo.gif is filmed from assets/demo.tape, which dotfiles-core generates from one shared template for all nine OS and role repos — the same tour everywhere, plus the one command that is this repo's own: core status showing the role layer live over the OS layer. The tape is generated (edit dotfiles-core's assets/hero.tape.in, not the tape); re-render with vhs assets/demo.tape on a Debian box with this role layered on top after a prompt or tooling change, then gifsicle -O3 --lossy=80 --colors 64 — the raw render is over Core's 2 MiB ceiling, the optimised one is not.",
               "kind": "perf"
@@ -1891,11 +1953,67 @@
   ],
   "feed": [
     {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "CHANGELOG.md keeps v6.0.0 and newer; v5.5.0 and older moved to docs/archive/CHANGELOG-v5-and-older.md. The file had passed 16,000 lines, two thirds of it releases nothing reads: CHANGELOG.recent.md, the release tooling and the site's version switcher all take only the newest sections. The old entries are moved unedited.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "feature",
+      "text": "The five closed design records moved to docs/archive/. V5-PROPOSAL.md, V8-PROPOSAL.md, NON-MUTABLE-HOST-PROPOSAL.md, NVIM-SPLIT-PROPOSAL.md and GITHUB-APP-MIGRATION.md each already opened with a \"closed record\" status line, but sat beside the live docs at the repo root, where they were read as current. Content is unchanged; every in-repo citation now names the new path, and docs/ joins the audit's META_PREFIXES so a future archived record needs no allowlist edit. Comment-only changes ride along in vendored files.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Removed",
+      "kind": "config",
+      "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "feature",
+      "text": "The three sync bots are one workflow, vendor-sync.yml. nvim-sync.yml, starship-sync.yml and theme-sync.yml were ~190 lines each and differed only in the script they ran, the paths they judged, the runner and the PR wording. They are now three rows of one matrix, about 190 lines in total, with the same branches (automation/{nvim,starship,theme}-sync), PR titles, App-token handling and red-on-no-token step. All three rows run on Tuesdays at 08:00 UTC instead of a day apart. The .ps1 scripts are unchanged apart from comments naming the new file.",
+      "core": false
+    },
+    {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "security",
       "text": "The three sync bots go red when they cannot mint the fleet App token. nvim-sync, starship-sync and theme-sync already warned (#269) when the mint was skipped or failed, but a warning on a green scheduled run reaches nobody: the PR they then open with GITHUB_TOKEN gets no CI and sits BLOCKED, as #265 did. Each bot now ends with a step that fails the run in that case, after the PR step, so the PR still opens for a manual nudge. The error says whether the org secret/variable is not shared with this repo or the App is not installed on it. The same step closes dotfiles-core's and dotfiles-nvim's freshness.yml.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Security",
+      "kind": "fix",
+      "text": "Engagement scope guard. scope/scope.txt was written first by mkengagement and then never read. nmap, masscan, nxc/netexec, ffuf, feroxbuster, gobuster, nuclei, httpx-toolkit and katana are now shell functions (offensive/scopeguard/) that check every target (IP, CIDR, nmap octet range, hostname, URL, -iL/-l list, raw request file, piped stdin) against its IN SCOPE / OUT SCOPE lines before the binary runs. It fails closed: no engagement, an empty or unparseable scope, an unverifiable target, or a CIDR overlapping an exclusion the command does not itself --exclude all refuse. Hostnames are matched, never resolved. Decisions are logged to scope/scope-guard.log without argv, so nxc credentials stay out of it. New scope command (show/test/targets/edit/log); command <tool> is the visible bypass. Gated by test/check-scope-guard.sh (make scope-guard, CI job scope-guard).",
       "core": false
     },
     {
@@ -2456,6 +2574,22 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "mkreport: findings to a finished pentest report. offensive/reporting/mkreport.py reads an engagement's scope/scope.txt and the report/*.md copies of templates/finding.md, validates them, and writes a severity-ordered Markdown report, self-contained HTML (pandoc), a PDF (weasyprint, wkhtmltopdf, typst or LaTeX) and an ATT&CK Navigator layer to report/build/. The finding template gains two optional fields: ATT&CK: and htpx:. Naming an htpx red entry pulls its tactic and techniques and, through its pair:, the blue detection, which the report prints beside the remediation. Unfilled template text, an unset severity, an unknown htpx id or a malformed technique id stop the build (--draft overrides; --check validates only). Stdlib-only Python. Bootstrap links the directory to ~/.config/offensive/reporting and offensive.zsh adds the mkreport helper.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "test/check-report.sh / make report builds the fictional example engagement in offensive/reporting/example/ and asserts on the result, including that every htpx id it cites still resolves in the vendored corpus. Part of make test, and a new report job in checks.yml runs it with pandoc and weasyprint installed. .gitignore re-includes exactly the example's scope/ and report/ paths.",
       "core": false
     },
     {
