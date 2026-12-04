@@ -1,70 +1,70 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-04",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "4622e944afa5e529d3e39d641dc30a5c11984e3f",
+        "commit": "1c1ab1b812e5d59b3c9d0e328b23cbc7881ecf9c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "0c47728b1d9c9103382047a1d074b9f2f183e091",
+        "commit": "4ad13fd8f422415f93c30b86a44e39b0b6914152",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "8a13188d31341b325b0d6921318f2bdbf258f0be",
+        "commit": "7bd2cb7e6b5ffeafd0331f814fb3adcbcf27d7c3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "597897d3d79d06831e5c09e6398f50b3760b96dd",
+        "commit": "ebaba854ab4128ee95d3176356ed9108db6a2123",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "60a9f5cbda2fd21110910348e397505542bfd296",
+        "commit": "3a8a72ff23a3a454e28d9195401c555b3beeb0af",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "4ebcdc28f44f2204d2df342b9b0d073a5b70c4a4",
+        "commit": "fdc686b3222b1515969bc11e395ed063c635d807",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "4b77750bd1a92cde4bc55079af908911c93c40a0",
+        "commit": "b48a028603072c9522fc4e81cdb31753abac22c2",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "25f698adc32164c03485cb524f1d1b8b74af75cb",
+        "commit": "f44ff5298808eedca9d649857bc701b620811664",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "fc34a3a7e01ba1dd1115d075501ed717e8d4d3c6",
+        "commit": "af3ceaaef16226a89ee631528f552149527c6975",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "933b8b8c04024e0d2d48974f9f5a2a32fcbcb625",
+        "commit": "3947173eca47ef1acfc7569ec5ede852a1ecb6e0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "c422e3fddddb24418dc94ae050b3dc0ffb12d4ee",
+        "commit": "6514e59d6c016e944b30d381de48e7e3912f2e17",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.16.0",
+    "current": "v7.17.0",
     "channels": [
+      "v7.17.0",
       "v7.16.0",
       "v7.15.1",
-      "v7.15.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.16.0",
+    "coreVersion": "7.17.0",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.16.0",
         "carried": "7.16.0",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.16.0",
+    "version": "7.17.0",
     "sourcedModules": 14,
     "zshLoc": 7533,
     "gitAliases": 57,
@@ -186,7 +186,8 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
-      "version": "Unreleased",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
       "groups": [
         {
           "category": "Added",
@@ -297,73 +298,6 @@
             {
               "text": "PORTING-MATRIX.md no longer says a privileged Gentoo bootstrap installs no gum. dotgibson/dotfiles-Gentoo#218 adds charm.land/gum/v2 to that path's go-install block, because gum has no ebuild and gentoo/mise-tools.toml covers only --user. Footnote ³⁰ now names both providers. Footnote ³¹'s module-path table gains a gum row (six of eight rows now need more than the repo URL), and its \"go-installed by no bootstrap.sh\" line now names dotfiles-Gentoo. No cell changes.",
               "kind": "feature"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "groups": [
-        {
-          "category": "Security",
-          "items": [
-            {
-              "text": "GitHub now refuses a tag-pinned action in every Core-vendoring repo, and make fleet-protection goes red if one stops. sha_pinning_required was on in only dotfiles-core and dotfiles-MacBook. It is now on in all eleven repos the script audits, which makes GitHub enforce rule 3 of the CI floor server-side: on sibling repos' own workflows, and on anything that reaches main without the text gate. The moving major survives. GitHub exempts reusable workflows (\"can still be referenced by tag\"), and a re-run of dotfiles-Alpine's lint-call.yml@v7 passed under enforcement. The new --require-sha-pin mode turns it on idempotently, keeps each repo's allowed_actions, and re-reads the server before it reports success. The admin report now fails a repo whose setting is off or cannot be read. It also reports allowed_actions and the count of Actions execution-protection policies, without gating either. CI's --rulesets-only run still skips the block, because it has no repo admin. Composite actions are not exempt, so dotfiles-nvim first SHA-pinned its setup-core-tools@v7 references (dotgibson/dotfiles-nvim#9) and then turned the setting on too (#1226).",
-              "kind": "config"
-            }
-          ]
-        },
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "TOOLS_OPTIN=none says \"nothing is opt-in\". A repo that installs every tool core-doctor probes had no way to declare it. An empty TOOLS_OPTIN means \"not declared\" and falls back to the default opt-in list, so on such a box a failed install of lnav, ouch, jnv and the rest rendered · instead of ✗. none, alone, is now the explicit empty set: _core_doctor_optin treats every probed tool as expected, in the render and in --json. check-capabilities.sh accepts it and refuses none mixed with tool names. Empty keeps its meaning. A Core that predates this reads none as a list naming one nonexistent tool, which gives the same answer, so a repo can declare it before every box has upgraded. dotfiles-Fedora is the first user.",
-              "kind": "config"
-            },
-            {
-              "text": "A Core PR is checked against the real sibling repos before it merges. The new fleet-gates job in ci.yml clones the fleet beside Core and runs the audit's fleet-wide gates (§5f, §9m-§9p, theme and desktop-parity drift) that every other leg skips because it checks out Core alone. That gap let #1210 merge green and then refuse the v7.14.0 fan-out on dotfiles-Debian's stale TOOLS_OPTIN (#1239). The job is meant to be a required check, so it judges a delta: scripts/fleet-gate-delta.sh audits the PR's base and head against the same clones and fails only on a failure the PR adds. A sibling that drifts on its own therefore cannot block unrelated Core PRs. A failure already on main is a warning. A red means the sibling fix lands first, which is the fleet ratchets' existing order. The job holds no token, because the gates run sibling code (#1240).",
-              "kind": "fix"
-            }
-          ]
-        },
-        {
-          "category": "Changed",
-          "items": [
-            {
-              "text": "PORTING-MATRIX.md catches up with dotgibson/dotfiles-openSUSE#229. openSUSE's install/packages.txt now lists Core's opt-in set: hyperfine, ShellCheck, shfmt, lnav, git-absorb, gping, watchexec and python3-uv; jnv comes from a bootstrap.sh cargo build. lnav installs on Tumbleweed only: Leap 16.0/16.1 do not ship it, so zypper skips it there and Leap's TOOLS_OPTIN keeps it opt-in. Each of the eight openSUSE cells in gen-porting-matrix.sh is now derived (=). Before that, gen-porting-matrix.sh --check exited 2 against the live fleet, which also hid every other drift check. The uv cell drops its ²¹ mark. That was openSUSE's last cell-level mark, so the TOOLS_OPTIN gate no longer demands that openSUSE list Core's whole opt-in set. Footnote ²¹'s coverage table gives openSUSE its own column and counts four repos whose bootstrap.sh installs from the family. Footnote ³⁰ no longer says openSUSE skips uv. The TOOLS_OPTIN gate's tests read the real matrix and keyed on that uv cell, so they now use Gentoo's column, whose jj and ast-grep marks also exercise the alias path.",
-              "kind": "config"
-            },
-            {
-              "text": "PORTING-MATRIX.md now records that Arch installs jujutsu, difftastic and ast-grep. dotgibson/dotfiles-Arch#201 adds all three to Arch's install/packages.txt. dotfiles-Arch declares no TOOLS_OPTIN, so core-doctor falls back to _CORE_DOCTOR_OPTIN, which lists none of them, and showed a ✗ on every fresh Arch box. Arch's three cells in gen-porting-matrix.sh are now derived (=), not asserted; the rendered table is unchanged. Footnote ⁸ no longer says Arch lists jj \"only as a commented opt-in\" (#1262).",
-              "kind": "feature"
-            },
-            {
-              "text": "PORTING-MATRIX.md footnote ²¹ now counts Fedora among the repos that install this family. dotgibson/dotfiles-Fedora#209 puts hyperfine, ShellCheck, shfmt, lnav and git-absorb in Fedora's install/packages.txt. Its bootstrap.sh cargo-builds ouch, gping and watchexec. The footnote said \"two repos' bootstrap.sh\" and \"the other seven repos\", and its table grouped Fedora with the detect-only repos. The table now has its own Fedora column, the counts read three and six, and new notes cover two Fedora specifics: ouch is built without unrar/bzip3, and Fedora has no --no-extras to decline these tools. Footnotes ⁸ (jj), ¹¹ (ast-grep), ¹⁷ (jnv), ¹⁹ (gping), ²⁴ (lnav), ²⁵ (watchexec), ²⁶ (git-absorb) and ³⁰ (uv) made the same per-repo claims and now name Fedora too. ³⁰ also records that mise exec go@latest no longer downloads Go under Core's auto_install = false, so the five bootstraps that use it (Arch, openSUSE, Alpine, Gentoo, Fedora) need mise install go@latest first. The ²¹ notes and the _CORE_DOCTOR_OPTIN comment in zsh/30-functions.zsh say how core-doctor classifies these rows on Fedora: it declares TOOLS_OPTIN=none (dotgibson/dotfiles-Fedora#212), the empty-set form added in this release, so a failed install there shows ✗, not ·.",
-              "kind": "feature"
-            },
-            {
-              "text": "/release-readiness actually checks the editor pin. The scheduled job allows ./scripts/check-nvim-freshness.sh as a literal command, but the routine only named the script loosely. The first run (#1245) ran neither form: it reached for gh release list, was refused, and reported a current nvim.lock as unverified. Step 4 now lists the three fleet-state commands exactly as the job grants them, says no other tool is needed for the editor row, and spells out the exit codes. Exit 0 with ✓ means current, exit 0 with a SKIP means unverified, exit 2 means behind, and exit 1 means the lock is broken.",
-              "kind": "fix"
-            },
-            {
-              "text": "/release-readiness checks the fleet-wide gates against the sibling repos before a tag. A Core PR's CI checks out Core alone, so every gate that reads a sibling (§9m-§9p, theme and desktop-parity drift) skips there. Until now the first run that could see a sibling break was sync-fanout's pre-fan-out audit, after the tag was cut. That is how #1210's correct Kali matrix cells merged green and then redded the v7.14.0 fan-out on dotfiles-Debian's stale TOOLS_OPTIN (#1239). The weekly job now checks Core out beside the fleet and runs audit-core.sh --scope none before the routine, with both tokens withheld from that step because the gates run sibling code. Any ✗ there is a HOLD, and a gate that could not see its sibling is reported as unverified, not as a pass. This is the fallback half of #1240. The PR-time half is the fleet-gates job (#1243, under Added), which closed #1240.",
-              "kind": "fix"
-            },
-            {
-              "text": "RELEASE-STRATEGY.md no longer lists making audit-arch and audit-alpine required checks as future work. The main ruleset already requires both, alongside the Ubuntu and macOS audit legs, and it binds admins too. The \"Still worth doing\" item still pointed at the classic branch-protection settings page that the fleet retired. The CI bullet now says what the ruleset enforces.",
-              "kind": "config"
-            }
-          ]
-        },
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "Three Arch version stamps in PORTING-MATRIX.md had fallen behind extra. Re-checked 2026-10-11 against archlinux.org: - Footnote ²⁵'s Arch/Homebrew watchexec bullet goes from 2.7.3 (2.7.3-1) to 2.8.0 (2.8.0-1). formulae.brew.sh also has 2.8.0, so the two moved together again and the shared bullet stays shared. - Footnote ³²'s Arch direnv stamp goes from 2.37.1-1 to 2.38.2-1. - The Arch neovim row in scripts/fleet-package-versions.tsv goes from 0.12.5 to 0.12.6. The rendered table is regenerated with gen-porting-matrix.sh --local; it is still above the ≥ 0.12.0 floor. None of these changes a package name or a cell. Surfaced by /os-package-availability arch (dotgibson/dotfiles-Arch#197). The AUR names that report could not reach (carapace-bin, sesh-bin, 1password-cli, viddy) were checked separately through the AUR RPC, and all four still resolve.",
-              "kind": "fix"
             }
           ]
         }
@@ -1956,118 +1890,6 @@
     }
   ],
   "feed": [
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "perf",
-      "text": "modern-baseline.yml rule 11: an explicit cache-mode: write or write-only is banned. GitHub's cache-mode setting (GA 2026-09-10) defaults low-trust triggers to read, and a reusable workflow may request write even when its caller's trigger defaults to read — the fleet's shape exactly, since the OS repos call Core's *-call.yml at a moving @vN tag, so one line in a callee could widen cache access for every caller. write is a no-op on a trusted trigger and a widening on a low-trust one, write-only still saves, so neither has a use; read/none still narrow. check-modern.sh reads the value the way rules 5b and 9 do (anchored to the key, value bare or quoted, a trailing comment tolerated) and also takes the key itself quoted (\"cache-mode\": write is the same declaration to the runner — a review catch), workflows only, and it never requires the key, so the pinned actionlint — which does not know cache-mode yet — is untouched. Free on arrival: 0 occurrences in the fleet (#1253).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "security",
-      "text": "A self-PR bot that cannot mint the fleet App token now fails instead of quietly opening a PR that never runs CI. freshness.yml's two PR-opening jobs fall back to GITHUB_TOKEN when the mint is skipped or fails, and GitHub starts no workflow for a PR that token opens — so the run stayed green while the PR sat BLOCKED waiting on required contexts that would never arrive (dotgibson/dotfiles-Windows#265, dotgibson/dotfiles-nvim#16). Each job now ends with a step that reds the run when no token was minted, after the PR step, so the PR still opens and notify-failure files the red run as an issue. It says which half was missing: the org secret or variable not shared with the repo, or the App not installed on it. dotfiles-nvim is registered as the fourth EXTRA_REPOS self-PR install in scripts/fleet-app-scope.sh and GITHUB-APP-AUTH.md — its freshness.yml has minted since #1123 and was never on the list — and the doc records the registration no register here can see: FLEET_APP_PRIVATE_KEY must be shared with every self-PR repo.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "perf",
-      "text": "Tools installed with mise use -g are wired on a fresh shell. Band-00 detection ran before mise activate put a mise tool's install dir on PATH, so every one came up with no HAVE_* flag, alias or init, and core-doctor's \"not wired\" block could only name per-tool, per-version dirs that mise activate rewrites on each cd — a fix that did not exist. The shims dir (${MISE_DATA_DIR:-${XDG_DATA_HOME:-~/.local/share}/mise}/shims) is the one fixed path mise keeps, one entry per installed tool, so it joins the bindir list in zsh/00-tools.zsh and its mirror blib_user_bindirs_on_path — first in the list, hence LAST in PATH order: mise activate still puts the real install dirs ahead of it, so which binary runs is unchanged. One more -d stat, no fork. A test pins the flag and the order. A shim is not the binary, though (a review catch): mise does not rewrite it when the tool it fronts is upgraded, so _cache_eval and _cache_completion keyed on its mtime would have served a stale init — or a negative cache — forever. Behind a shim they now key on <mise data>/installs/<tool>, whose mtime moves whenever a version is installed or removed; two tests pin the upgrade and the negative-cache reopening (#1257).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "feature",
-      "text": "fleet-gate-delta.sh no longer judges a head that could not see a sibling when that head also carries a ✗. The refusal keyed on audit FAILED (--require-siblings, which audit-core.sh prints only when nothing else failed — so a red main plus a failed sibling clone (the very case the delta exists for) skipped that sibling's gates in both runs and passed as judged. It now keys on the summary line the audit prints whenever any sibling was missing, inside --compare, where the suite drives it (two new cases); the red output also says that a reworded gate message reads as a new failure. fleet-protection.sh's policies= column cites the documented endpoint it reads (#1254).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "perf",
-      "text": "make bench reads hyperfine 2.0's export and measures the same thing on 1.x and 2.x. 2.0 (2026-10-07) moved results[0].mean under summary.time_wall_clock (schema 2), so every box already on it — Arch, Homebrew — failed closed with \"could not parse hyperfine JSON\"; the reader now takes either shape, and the stub exports both. 2.0 also stopped wrapping the command in sh -c, so -N is passed explicitly and a 1.x box no longer measures the shell's own fork into Core's startup (#1250).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "mise/config.toml sets idiomatic_version_file_enable_tools = [\"node\", \"python\", \"ruby\"]. The legacy_version_file = true line it replaces has not existed as a setting since mise 2025.10: idiomatic files (.nvmrc, .python-version, .ruby-version) are off by default and opt-in per tool, so the comment's promise that repos \"just work\" was not being kept (#1250).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "fleet-vocabulary.sh runs under mawk, Debian's and Ubuntu's default awk. Its Makefile walker used t both as a function-local scalar and as a global array, which mawk refuses at parse time (\"illegal reference to local variable t\") — 130 behavioural cases red on any such box, invisible on CI's gawk and on the busybox and BSD lanes. The array is renamed.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "PORTING-MATRIX.md footnote ¹⁶ says which viddy Leap 16.x ships. Tumbleweed's repo-oss carries the Rust 1.3.1 line; Leap 16.0/16.1 carry the pre-rewrite Go 0.4.0, the same build ¹⁶ already describes for Alpine, and ¹⁸'s Leap entry now says so too. No cell changes; viddy stays a deliberate decline on openSUSE (#1260).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "PORTING-MATRIX.md catches up with dotgibson/dotfiles-openSUSE#229 and the Kali lane move. openSUSE now installs jnv (cargo), gping, lnav (Tumbleweed), watchexec, git-absorb and ast-grep, which footnotes ¹¹, ¹⁷, ¹⁹, ²¹, ²⁴, ²⁵ and ²⁶ had not been told (their counts and exception lists contradicted the generated table and ²¹ itself); ²⁷ no longer tells openSUSE to port a carapace block it has ported; ³² no longer calls Kali the single direnv gap now that dotfiles-Debian installs it for all three targets; the intro no longer credits the Kali column to Offense, and the repo-status note no longer calls Offense a Debian-family repo or Debian's floor \"the only version-floor gate\"; the \"Transcribed from\" sentence about headers no file carries any more is gone (#1251).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "security",
-      "text": "CI tool pins: Claude Code CLI 2.1.285 → 2.1.300, Neovim 0.12.5 → 0.12.6 (its NVIM_SHA256 refreshed through make update-tool-checksums). Both routine: no # held: comment, no security note in either release line (#1252).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "zsh-syntax-highlighting pin roll 0bfcb582e71d → e6683f20e5c3 (#1267), recorded late. The freshness bot landed it and it shipped in v7.15.1 without an entry; the upstream compare is one commit, +6/−1 in highlighters/main/main-highlighter.zsh, which stops the path highlighter looping forever when $PWD has been deleted (upstream #819). Plugin code this time, not docs — recorded here so the next host that pulls it knows what moved (#1254).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": ".claude/tool-decisions.md carries the 2026-10-06 and 2026-10-13 tool-scout outcomes that the routine could not write itself: jaq, scc, mise bootstrap/dotfile_groups, mise background global-tool updates and mise dotfiles management declined, and delta as lazygit's diff pager (lazygit 0.66 + delta 0.20) on watch until both floors reach every lane (#1250).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "fix",
-      "text": "Prose counts, corrected: the fan-out is ten repos, not nine (ci.yml, common.sh, 22-ci-classify.sh); CLAUDE.md says ~1,500 footnote lines and the doc-consistency agent 40 footnotes; core.manifest's layer summary names every layer it lists (#1251).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Removed",
-      "kind": "perf",
-      "text": "The temporary ubuntu-26.04 audit leg is gone. ubuntu-latest now resolves to Ubuntu 26.04 (the audit (ubuntu-latest) job of main's 2026-12-01 ci.yml run reports 26.04.1 LTS), so the extra leg only duplicated the required one. ci.yml's audit matrix is back to ubuntu-latest and macos-latest, and .github/actionlint.yaml is deleted, since the ubuntu-26.04 label was its only entry. The luacheck cache key keeps matrix.os, so the cache is not busted for nothing (#1201).",
-      "core": true
-    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -4422,6 +4244,132 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Added",
+      "kind": "perf",
+      "text": "modern-baseline.yml rule 11: an explicit cache-mode: write or write-only is banned. GitHub's cache-mode setting (GA 2026-09-10) defaults low-trust triggers to read, and a reusable workflow may request write even when its caller's trigger defaults to read — the fleet's shape exactly, since the OS repos call Core's *-call.yml at a moving @vN tag, so one line in a callee could widen cache access for every caller. write is a no-op on a trusted trigger and a widening on a low-trust one, write-only still saves, so neither has a use; read/none still narrow. check-modern.sh reads the value the way rules 5b and 9 do (anchored to the key, value bare or quoted, a trailing comment tolerated) and also takes the key itself quoted (\"cache-mode\": write is the same declaration to the runner — a review catch), workflows only, and it never requires the key, so the pinned actionlint — which does not know cache-mode yet — is untouched. Free on arrival: 0 occurrences in the fleet (#1253).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "security",
+      "text": "A self-PR bot that cannot mint the fleet App token now fails instead of quietly opening a PR that never runs CI. freshness.yml's two PR-opening jobs fall back to GITHUB_TOKEN when the mint is skipped or fails, and GitHub starts no workflow for a PR that token opens — so the run stayed green while the PR sat BLOCKED waiting on required contexts that would never arrive (dotgibson/dotfiles-Windows#265, dotgibson/dotfiles-nvim#16). Each job now ends with a step that reds the run when no token was minted, after the PR step, so the PR still opens and notify-failure files the red run as an issue. It says which half was missing: the org secret or variable not shared with the repo, or the App not installed on it. dotfiles-nvim is registered as the fourth EXTRA_REPOS self-PR install in scripts/fleet-app-scope.sh and GITHUB-APP-AUTH.md — its freshness.yml has minted since #1123 and was never on the list — and the doc records the registration no register here can see: FLEET_APP_PRIVATE_KEY must be shared with every self-PR repo.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "perf",
+      "text": "Tools installed with mise use -g are wired on a fresh shell. Band-00 detection ran before mise activate put a mise tool's install dir on PATH, so every one came up with no HAVE_* flag, alias or init, and core-doctor's \"not wired\" block could only name per-tool, per-version dirs that mise activate rewrites on each cd — a fix that did not exist. The shims dir (${MISE_DATA_DIR:-${XDG_DATA_HOME:-~/.local/share}/mise}/shims) is the one fixed path mise keeps, one entry per installed tool, so it joins the bindir list in zsh/00-tools.zsh and its mirror blib_user_bindirs_on_path — first in the list, hence LAST in PATH order: mise activate still puts the real install dirs ahead of it, so which binary runs is unchanged. One more -d stat, no fork. A test pins the flag and the order. A shim is not the binary, though (a review catch): mise does not rewrite it when the tool it fronts is upgraded, so _cache_eval and _cache_completion keyed on its mtime would have served a stale init — or a negative cache — forever. Behind a shim they now key on <mise data>/installs/<tool>, whose mtime moves whenever a version is installed or removed; two tests pin the upgrade and the negative-cache reopening (#1257).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "fleet-gate-delta.sh no longer judges a head that could not see a sibling when that head also carries a ✗. The refusal keyed on audit FAILED (--require-siblings, which audit-core.sh prints only when nothing else failed — so a red main plus a failed sibling clone (the very case the delta exists for) skipped that sibling's gates in both runs and passed as judged. It now keys on the summary line the audit prints whenever any sibling was missing, inside --compare, where the suite drives it (two new cases); the red output also says that a reworded gate message reads as a new failure. fleet-protection.sh's policies= column cites the documented endpoint it reads (#1254).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "perf",
+      "text": "make bench reads hyperfine 2.0's export and measures the same thing on 1.x and 2.x. 2.0 (2026-10-07) moved results[0].mean under summary.time_wall_clock (schema 2), so every box already on it — Arch, Homebrew — failed closed with \"could not parse hyperfine JSON\"; the reader now takes either shape, and the stub exports both. 2.0 also stopped wrapping the command in sh -c, so -N is passed explicitly and a 1.x box no longer measures the shell's own fork into Core's startup (#1250).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "mise/config.toml sets idiomatic_version_file_enable_tools = [\"node\", \"python\", \"ruby\"]. The legacy_version_file = true line it replaces has not existed as a setting since mise 2025.10: idiomatic files (.nvmrc, .python-version, .ruby-version) are off by default and opt-in per tool, so the comment's promise that repos \"just work\" was not being kept (#1250).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "fleet-vocabulary.sh runs under mawk, Debian's and Ubuntu's default awk. Its Makefile walker used t both as a function-local scalar and as a global array, which mawk refuses at parse time (\"illegal reference to local variable t\") — 130 behavioural cases red on any such box, invisible on CI's gawk and on the busybox and BSD lanes. The array is renamed.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "PORTING-MATRIX.md footnote ¹⁶ says which viddy Leap 16.x ships. Tumbleweed's repo-oss carries the Rust 1.3.1 line; Leap 16.0/16.1 carry the pre-rewrite Go 0.4.0, the same build ¹⁶ already describes for Alpine, and ¹⁸'s Leap entry now says so too. No cell changes; viddy stays a deliberate decline on openSUSE (#1260).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "PORTING-MATRIX.md catches up with dotgibson/dotfiles-openSUSE#229 and the Kali lane move. openSUSE now installs jnv (cargo), gping, lnav (Tumbleweed), watchexec, git-absorb and ast-grep, which footnotes ¹¹, ¹⁷, ¹⁹, ²¹, ²⁴, ²⁵ and ²⁶ had not been told (their counts and exception lists contradicted the generated table and ²¹ itself); ²⁷ no longer tells openSUSE to port a carapace block it has ported; ³² no longer calls Kali the single direnv gap now that dotfiles-Debian installs it for all three targets; the intro no longer credits the Kali column to Offense, and the repo-status note no longer calls Offense a Debian-family repo or Debian's floor \"the only version-floor gate\"; the \"Transcribed from\" sentence about headers no file carries any more is gone (#1251).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Changed",
+      "kind": "security",
+      "text": "CI tool pins: Claude Code CLI 2.1.285 → 2.1.300, Neovim 0.12.5 → 0.12.6 (its NVIM_SHA256 refreshed through make update-tool-checksums). Both routine: no # held: comment, no security note in either release line (#1252).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Changed",
+      "kind": "config",
+      "text": "zsh-syntax-highlighting pin roll 0bfcb582e71d → e6683f20e5c3 (#1267), recorded late. The freshness bot landed it and it shipped in v7.15.1 without an entry; the upstream compare is one commit, +6/−1 in highlighters/main/main-highlighter.zsh, which stops the path highlighter looping forever when $PWD has been deleted (upstream #819). Plugin code this time, not docs — recorded here so the next host that pulls it knows what moved (#1254).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Changed",
+      "kind": "config",
+      "text": ".claude/tool-decisions.md carries the 2026-10-06 and 2026-10-13 tool-scout outcomes that the routine could not write itself: jaq, scc, mise bootstrap/dotfile_groups, mise background global-tool updates and mise dotfiles management declined, and delta as lazygit's diff pager (lazygit 0.66 + delta 0.20) on watch until both floors reach every lane (#1250).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Changed",
+      "kind": "fix",
+      "text": "Prose counts, corrected: the fan-out is ten repos, not nine (ci.yml, common.sh, 22-ci-classify.sh); CLAUDE.md says ~1,500 footnote lines and the doc-consistency agent 40 footnotes; core.manifest's layer summary names every layer it lists (#1251).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03",
+      "category": "Removed",
+      "kind": "perf",
+      "text": "The temporary ubuntu-26.04 audit leg is gone. ubuntu-latest now resolves to Ubuntu 26.04 (the audit (ubuntu-latest) job of main's 2026-12-01 ci.yml run reports 26.04.1 LTS), so the extra leg only duplicated the required one. ci.yml's audit matrix is back to ubuntu-latest and macos-latest, and .github/actionlint.yaml is deleted, since the ubuntu-26.04 label was its only entry. The luacheck cache key keeps matrix.os, so the cache is not busted for nothing (#1201).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.16.0",
       "date": "2026-10-14",
       "category": "Added",
@@ -4500,96 +4448,6 @@
       "kind": "fix",
       "text": "Step 0 enables winget configure first, and opens a new terminal after winget install (#285). winget configure ships switched off and the README never said so, so the documented command failed with \"Configuration is not enabled\" before it could even reach the directive bug; winget configure --enable (elevated, and Store access too on winget 1.11) now precedes it in the README and in the recipe bootstrap.ps1 prints. The same recipe ran git clone in the session that had just installed git, where it is not on PATH yet — the block now says to open a new terminal between the two. Also noted: a UAC prompt per machine-scope install, and that Step 0 has to run at the console, not over SSH. A new test holds the README and the bootstrap hint to the same order.",
       "core": false
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Security",
-      "kind": "config",
-      "text": "GitHub now refuses a tag-pinned action in every Core-vendoring repo, and make fleet-protection goes red if one stops. sha_pinning_required was on in only dotfiles-core and dotfiles-MacBook. It is now on in all eleven repos the script audits, which makes GitHub enforce rule 3 of the CI floor server-side: on sibling repos' own workflows, and on anything that reaches main without the text gate. The moving major survives. GitHub exempts reusable workflows (\"can still be referenced by tag\"), and a re-run of dotfiles-Alpine's lint-call.yml@v7 passed under enforcement. The new --require-sha-pin mode turns it on idempotently, keeps each repo's allowed_actions, and re-reads the server before it reports success. The admin report now fails a repo whose setting is off or cannot be read. It also reports allowed_actions and the count of Actions execution-protection policies, without gating either. CI's --rulesets-only run still skips the block, because it has no repo admin. Composite actions are not exempt, so dotfiles-nvim first SHA-pinned its setup-core-tools@v7 references (dotgibson/dotfiles-nvim#9) and then turned the setting on too (#1226).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Added",
-      "kind": "config",
-      "text": "TOOLS_OPTIN=none says \"nothing is opt-in\". A repo that installs every tool core-doctor probes had no way to declare it. An empty TOOLS_OPTIN means \"not declared\" and falls back to the default opt-in list, so on such a box a failed install of lnav, ouch, jnv and the rest rendered · instead of ✗. none, alone, is now the explicit empty set: _core_doctor_optin treats every probed tool as expected, in the render and in --json. check-capabilities.sh accepts it and refuses none mixed with tool names. Empty keeps its meaning. A Core that predates this reads none as a list naming one nonexistent tool, which gives the same answer, so a repo can declare it before every box has upgraded. dotfiles-Fedora is the first user.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Added",
-      "kind": "fix",
-      "text": "A Core PR is checked against the real sibling repos before it merges. The new fleet-gates job in ci.yml clones the fleet beside Core and runs the audit's fleet-wide gates (§5f, §9m-§9p, theme and desktop-parity drift) that every other leg skips because it checks out Core alone. That gap let #1210 merge green and then refuse the v7.14.0 fan-out on dotfiles-Debian's stale TOOLS_OPTIN (#1239). The job is meant to be a required check, so it judges a delta: scripts/fleet-gate-delta.sh audits the PR's base and head against the same clones and fails only on a failure the PR adds. A sibling that drifts on its own therefore cannot block unrelated Core PRs. A failure already on main is a warning. A red means the sibling fix lands first, which is the fleet ratchets' existing order. The job holds no token, because the gates run sibling code (#1240).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Changed",
-      "kind": "config",
-      "text": "PORTING-MATRIX.md catches up with dotgibson/dotfiles-openSUSE#229. openSUSE's install/packages.txt now lists Core's opt-in set: hyperfine, ShellCheck, shfmt, lnav, git-absorb, gping, watchexec and python3-uv; jnv comes from a bootstrap.sh cargo build. lnav installs on Tumbleweed only: Leap 16.0/16.1 do not ship it, so zypper skips it there and Leap's TOOLS_OPTIN keeps it opt-in. Each of the eight openSUSE cells in gen-porting-matrix.sh is now derived (=). Before that, gen-porting-matrix.sh --check exited 2 against the live fleet, which also hid every other drift check. The uv cell drops its ²¹ mark. That was openSUSE's last cell-level mark, so the TOOLS_OPTIN gate no longer demands that openSUSE list Core's whole opt-in set. Footnote ²¹'s coverage table gives openSUSE its own column and counts four repos whose bootstrap.sh installs from the family. Footnote ³⁰ no longer says openSUSE skips uv. The TOOLS_OPTIN gate's tests read the real matrix and keyed on that uv cell, so they now use Gentoo's column, whose jj and ast-grep marks also exercise the alias path.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Changed",
-      "kind": "feature",
-      "text": "PORTING-MATRIX.md now records that Arch installs jujutsu, difftastic and ast-grep. dotgibson/dotfiles-Arch#201 adds all three to Arch's install/packages.txt. dotfiles-Arch declares no TOOLS_OPTIN, so core-doctor falls back to _CORE_DOCTOR_OPTIN, which lists none of them, and showed a ✗ on every fresh Arch box. Arch's three cells in gen-porting-matrix.sh are now derived (=), not asserted; the rendered table is unchanged. Footnote ⁸ no longer says Arch lists jj \"only as a commented opt-in\" (#1262).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Changed",
-      "kind": "feature",
-      "text": "PORTING-MATRIX.md footnote ²¹ now counts Fedora among the repos that install this family. dotgibson/dotfiles-Fedora#209 puts hyperfine, ShellCheck, shfmt, lnav and git-absorb in Fedora's install/packages.txt. Its bootstrap.sh cargo-builds ouch, gping and watchexec. The footnote said \"two repos' bootstrap.sh\" and \"the other seven repos\", and its table grouped Fedora with the detect-only repos. The table now has its own Fedora column, the counts read three and six, and new notes cover two Fedora specifics: ouch is built without unrar/bzip3, and Fedora has no --no-extras to decline these tools. Footnotes ⁸ (jj), ¹¹ (ast-grep), ¹⁷ (jnv), ¹⁹ (gping), ²⁴ (lnav), ²⁵ (watchexec), ²⁶ (git-absorb) and ³⁰ (uv) made the same per-repo claims and now name Fedora too. ³⁰ also records that mise exec go@latest no longer downloads Go under Core's auto_install = false, so the five bootstraps that use it (Arch, openSUSE, Alpine, Gentoo, Fedora) need mise install go@latest first. The ²¹ notes and the _CORE_DOCTOR_OPTIN comment in zsh/30-functions.zsh say how core-doctor classifies these rows on Fedora: it declares TOOLS_OPTIN=none (dotgibson/dotfiles-Fedora#212), the empty-set form added in this release, so a failed install there shows ✗, not ·.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Changed",
-      "kind": "fix",
-      "text": "/release-readiness actually checks the editor pin. The scheduled job allows ./scripts/check-nvim-freshness.sh as a literal command, but the routine only named the script loosely. The first run (#1245) ran neither form: it reached for gh release list, was refused, and reported a current nvim.lock as unverified. Step 4 now lists the three fleet-state commands exactly as the job grants them, says no other tool is needed for the editor row, and spells out the exit codes. Exit 0 with ✓ means current, exit 0 with a SKIP means unverified, exit 2 means behind, and exit 1 means the lock is broken.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Changed",
-      "kind": "fix",
-      "text": "/release-readiness checks the fleet-wide gates against the sibling repos before a tag. A Core PR's CI checks out Core alone, so every gate that reads a sibling (§9m-§9p, theme and desktop-parity drift) skips there. Until now the first run that could see a sibling break was sync-fanout's pre-fan-out audit, after the tag was cut. That is how #1210's correct Kali matrix cells merged green and then redded the v7.14.0 fan-out on dotfiles-Debian's stale TOOLS_OPTIN (#1239). The weekly job now checks Core out beside the fleet and runs audit-core.sh --scope none before the routine, with both tokens withheld from that step because the gates run sibling code. Any ✗ there is a HOLD, and a gate that could not see its sibling is reported as unverified, not as a pass. This is the fallback half of #1240. The PR-time half is the fleet-gates job (#1243, under Added), which closed #1240.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Changed",
-      "kind": "config",
-      "text": "RELEASE-STRATEGY.md no longer lists making audit-arch and audit-alpine required checks as future work. The main ruleset already requires both, alongside the Ubuntu and macOS audit legs, and it binds admins too. The \"Still worth doing\" item still pointed at the classic branch-protection settings page that the fleet retired. The CI bullet now says what the ruleset enforces.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.0",
-      "date": "2026-10-11",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "Three Arch version stamps in PORTING-MATRIX.md had fallen behind extra. Re-checked 2026-10-11 against archlinux.org: - Footnote ²⁵'s Arch/Homebrew watchexec bullet goes from 2.7.3 (2.7.3-1) to 2.8.0 (2.8.0-1). formulae.brew.sh also has 2.8.0, so the two moved together again and the shared bullet stays shared. - Footnote ³²'s Arch direnv stamp goes from 2.37.1-1 to 2.38.2-1. - The Arch neovim row in scripts/fleet-package-versions.tsv goes from 0.12.5 to 0.12.6. The rendered table is regenerated with gen-porting-matrix.sh --local; it is still above the ≥ 0.12.0 floor. None of these changes a package name or a cell. Surfaced by /os-package-availability arch (dotgibson/dotfiles-Arch#197). The AUR names that report could not reach (carapace-bin, sesh-bin, 1password-cli, viddy) were checked separately through the AUR RPC, and all four still resolve.",
-      "core": true
     },
     {
       "repo": "dotfiles-Windows",
