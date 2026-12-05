@@ -10,7 +10,7 @@
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "4e94733b446e11230103dcd131f8d0512619b0ed",
+        "commit": "77fa7d8ba25d44741040f9f4b4753947581fc31d",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,55 +22,55 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "dea4220b004d9240ecd4d36d9602fbcc32a65ecf",
+        "commit": "fc044efcbe4b659de718973a4783323c63a90850",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "8aff1a9f86c0c4be03ba1dceebcaa7dd3e850e31",
+        "commit": "e5e7d83b62f2df78eb6db1f149a0d3b84be87e39",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "3b98aa5d4c1f27080e6afb0cda18359806f2acfd",
+        "commit": "085fb39bd7133f03e91a975d618c0e1cf17b888f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "ff437b5032b4fd0245364e3a3c2b14cce85b22ee",
+        "commit": "12d840c9cb39f80dfa8e5aa8b059c79ffd8c1a88",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "0e2aa20b0477f3b997c585965c229fb275ca1720",
+        "commit": "a511386bb25a5d4366dae67d1750dd2f72037eb6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "dcf0588861e7fb043b5162035efb5ce1854abdb6",
+        "commit": "2aa19ce3645e2070ad64adedcdf9be2e917084aa",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "ed9ef9f4498ecfd5c7533e5374f3d28583d391b9",
+        "commit": "f0650c07fab428365656a2237c2f34d87d325d76",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "b50ae40b102f5bd804fdf26a9af7c663decae467",
+        "commit": "c1b155a5186abf8dafd81813e5033d9ebec16389",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "f8a382983af2b53d9c36b17e1b7d3db70e508665",
+        "commit": "878f97e0d8d358980da4aff1b9876552b4a4f18d",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -94,9 +94,9 @@
     "coreVersion": "7.18.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -110,44 +110,44 @@
         "status": "behind"
       },
       "dotfiles-Defense": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       }
     }
   },
