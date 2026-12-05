@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-05",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "38735e3e227205bfde1d7ed9dec88a172d9a8246",
+        "commit": "af14f39e9f34a8e7409339ad83782967d0327169",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,19 +16,19 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "8156dcd9ddadcef2ef5dceb3d25e448ac1c2eef1",
+        "commit": "ee8680772b1601e48acbedaaa310f0fcf70cfda1",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "fd587700affe494e44b00e44037510b8bee1f7d9",
+        "commit": "8b845269658d7628288768f3c70266cbdc30b8b6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "a41bcaaf09e9283a71ad703cc2f8f7eaabfe35b1",
+        "commit": "8aff1a9f86c0c4be03ba1dceebcaa7dd3e850e31",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -192,6 +192,10 @@
           "category": "Added",
           "items": [
             {
+              "text": "claude-routines-call.yml runs a caller's own routines. Any routine: other than os-package-availability now runs the caller's .claude/commands/<routine>.md, with issue-title, and optional fetch-depth, siblings (repos cloned beside it, or @<manifest>) and verify-script inputs. --allowedTools is read from the routine's own allowed-tools: frontmatter rather than restated in YAML, and the CLI version comes from scripts/tool-versions.env. This lets Offense, Defense, Windows, web and htpx drop their bespoke 120–270-line claude-routines.yml for a short caller once it ships. distro is now optional, required only by os-package-availability.",
+              "kind": "config"
+            },
+            {
               "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
               "kind": "feature"
             }
@@ -200,6 +204,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
+              "kind": "config"
+            },
             {
               "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
               "kind": "config"
@@ -351,6 +359,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /release-readiness and /release-notes as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow.",
+              "kind": "config"
+            },
             {
               "text": "The three sync bots are one workflow, vendor-sync.yml. nvim-sync.yml, starship-sync.yml and theme-sync.yml were ~190 lines each and differed only in the script they ran, the paths they judged, the runner and the PR wording. They are now three rows of one matrix, about 190 lines in total, with the same branches (automation/{nvim,starship,theme}-sync), PR titles, App-token handling and red-on-no-token step. All three rows run on Tuesdays at 08:00 UTC instead of a day apart. The .ps1 scripts are unchanged apart from comments naming the new file.",
               "kind": "feature"
@@ -943,6 +955,10 @@
           "category": "Added",
           "items": [
             {
+              "text": "The attack box image. image/Containerfile builds Kali rolling + dotfiles-Debian + this layer into one OCI image, published to ghcr.io/dotgibson/attackbox as slim (shell, references, scope guard, mkreport with its PDF toolchain, VPN clients, a small recon kit) and full (+ bootstrap.sh --install). Both stages call the repos' own bootstraps, so the image cannot drift from a bare-metal install. Runs as an unprivileged op user; zsh and nvim plugins are pre-fetched so the box works offline from the first prompt. image/attackbox is a host launcher for macOS, WSL and Linux (docker or podman: engagement mount, persistent history, --vpn, --host-net, -p, join a running box); attackbox-wire wires a distrobox home. test/check-image.sh (make image-test) runs the scope-guard and report gates inside the image, proves the real nmap refuses an out-of-scope target, and checks the build-time CA did not ship. .github/workflows/image.yml builds on native amd64 and arm64 runners, smoke-tests each, and on release tags, weekly and on demand publishes a manifest signed with cosign and carrying SBOM and SLSA provenance.",
+              "kind": "fix"
+            },
+            {
               "text": "mkreport: findings to a finished pentest report. offensive/reporting/mkreport.py reads an engagement's scope/scope.txt and the report/*.md copies of templates/finding.md, validates them, and writes a severity-ordered Markdown report, self-contained HTML (pandoc), a PDF (weasyprint, wkhtmltopdf, typst or LaTeX) and an ATT&CK Navigator layer to report/build/. The finding template gains two optional fields: ATT&CK: and htpx:. Naming an htpx red entry pulls its tactic and techniques and, through its pair:, the blue detection, which the report prints beside the remediation. Unfilled template text, an unset severity, an unknown htpx id or a malformed technique id stop the build (--draft overrides; --check validates only). Stdlib-only Python. Bootstrap links the directory to ~/.config/offensive/reporting and offensive.zsh adds the mkreport helper.",
               "kind": "config"
             },
@@ -1027,6 +1043,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /tool-scout, /doc-audit and /methodology-review as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow. /doc-audit gains the check-view-counts.sh permission its frontmatter always declared.",
+              "kind": "config"
+            },
             {
               "text": "companion-freshness measures the vendored companion against htpx's latest release, not its main tip. The companion advances on htpx release tags, but the scheduled check compared against main, which takes CI-only bot commits between releases that never reach the corpus. It stayed red for eight weeks after v3.3.0 over two of them, and would have gone red again after every sync. \"Current\" now means the newest vX.Y.Z release commit is the vendored commit or an ancestor of it, so a lock synced past the release (as #375 did) is current too. Ancestry comes from a commits-only (--filter=tree:0) fetch into a throwaway bare repo. A behind result names the exact scripts/sync-companion.sh --ref <tag> to run. A companion_sha upstream does not have is now a hard failure rather than \"behind\", and with no release tags upstream the check falls back to the branch tip.",
               "kind": "config"
@@ -1332,6 +1352,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /detection-review and /coverage-gap as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow. Both jobs used to grant bare Bash; they now get only the commands each routine declares.",
+              "kind": "config"
+            },
             {
               "text": "sigma-validation.yml runs on every PR, so its two jobs can join the ruleset. The ruleset on main requires sigma validate + compile but not the host-plane job (sigma rules fire on synthetic event logs) or the cloud-plane job (cloud sigma rules fire on synthetic events (nested-field plane)), and both were path-filtered on pull_request, which rules them out: a path-filtered required check never reports on a PR that misses its paths, and that PR never merges (#213). So #354 merged with the host plane failing, and main stayed red for four days. A Renovate PR with auto-merge on makes the gap concrete: it squashes the moment the compile gate is green, red validation or not. The filter goes, exactly as sigma.yml did it. Both jobs are pure CPU on a checkout and run in a few minutes. push stays filtered. Adding the two contexts to the ruleset is a repo-settings change and is not in this diff.",
               "kind": "config"
@@ -1956,8 +1980,24 @@
       "repo": "dotfiles-core",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "config",
+      "text": "claude-routines-call.yml runs a caller's own routines. Any routine: other than os-package-availability now runs the caller's .claude/commands/<routine>.md, with issue-title, and optional fetch-depth, siblings (repos cloned beside it, or @<manifest>) and verify-script inputs. --allowedTools is read from the routine's own allowed-tools: frontmatter rather than restated in YAML, and the CLI version comes from scripts/tool-versions.env. This lets Offense, Defense, Windows, web and htpx drop their bespoke 120–270-line claude-routines.yml for a short caller once it ships. distro is now optional, required only by os-package-availability.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "feature",
       "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
       "core": true
     },
     {
@@ -1991,6 +2031,14 @@
       "kind": "config",
       "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
       "core": true
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /release-readiness and /release-notes as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow.",
+      "core": false
     },
     {
       "repo": "dotfiles-Windows",
@@ -2580,6 +2628,14 @@
       "repo": "dotfiles-Offense",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "fix",
+      "text": "The attack box image. image/Containerfile builds Kali rolling + dotfiles-Debian + this layer into one OCI image, published to ghcr.io/dotgibson/attackbox as slim (shell, references, scope guard, mkreport with its PDF toolchain, VPN clients, a small recon kit) and full (+ bootstrap.sh --install). Both stages call the repos' own bootstraps, so the image cannot drift from a bare-metal install. Runs as an unprivileged op user; zsh and nvim plugins are pre-fetched so the box works offline from the first prompt. image/attackbox is a host launcher for macOS, WSL and Linux (docker or podman: engagement mount, persistent history, --vpn, --host-net, -p, join a running box); attackbox-wire wires a distrobox home. test/check-image.sh (make image-test) runs the scope-guard and report gates inside the image, proves the real nmap refuses an out-of-scope target, and checks the build-time CA did not ship. .github/workflows/image.yml builds on native amd64 and arm64 runners, smoke-tests each, and on release tags, weekly and on demand publishes a manifest signed with cosign and carrying SBOM and SLSA provenance.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "config",
       "text": "mkreport: findings to a finished pentest report. offensive/reporting/mkreport.py reads an engagement's scope/scope.txt and the report/*.md copies of templates/finding.md, validates them, and writes a severity-ordered Markdown report, self-contained HTML (pandoc), a PDF (weasyprint, wkhtmltopdf, typst or LaTeX) and an ATT&CK Navigator layer to report/build/. The finding template gains two optional fields: ATT&CK: and htpx:. Naming an htpx red entry pulls its tactic and techniques and, through its pair:, the blue detection, which the report prints beside the remediation. Unfilled template text, an unset severity, an unknown htpx id or a malformed technique id stop the build (--draft overrides; --check validates only). Stdlib-only Python. Bootstrap links the directory to ~/.config/offensive/reporting and offensive.zsh adds the mkreport helper.",
       "core": false
@@ -2734,6 +2790,14 @@
       "category": "Added",
       "kind": "feature",
       "text": "companion_version / companion_tag in companion.lock, for symmetry with core.lock.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /tool-scout, /doc-audit and /methodology-review as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow. /doc-audit gains the check-view-counts.sh permission its frontmatter always declared.",
       "core": false
     },
     {
@@ -3302,6 +3366,14 @@
       "category": "Fixed",
       "kind": "config",
       "text": ".markdownlint.jsonc's header claimed this config was \"the local README check\" and that \"CI in this repo gates its own code, not its Markdown\". Both were true when written; dotgibson/dotfiles-core#592 made the markdown leg blocking and it covers all 21 repo-owned files, not just the README.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /detection-review and /coverage-gap as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow. Both jobs used to grant bare Bash; they now get only the commands each routine declares.",
       "core": false
     },
     {
