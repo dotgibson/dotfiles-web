@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "fc044efcbe4b659de718973a4783323c63a90850",
+        "commit": "bd3736ed62caa4722d2a2f15a537a1e872366a21",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,7 +52,7 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "2aa19ce3645e2070ad64adedcdf9be2e917084aa",
+        "commit": "8553cee6332a29aeed672148c6253b9f9f75246f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -105,9 +105,9 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.17.0",
-        "carried": "7.17.0",
-        "status": "behind"
+        "ref": "v7.18.0",
+        "carried": "7.18.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
         "ref": "v7.18.0",
