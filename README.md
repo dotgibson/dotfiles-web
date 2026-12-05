@@ -76,6 +76,7 @@ from the code they describe.
 | Page | Path | Purpose |
 | --- | --- | --- |
 | Landing | `/` | Hero, the three-layer model, the repo map, install |
+| Start here | `/start-here` | A five-minute tour for recruiters and hiring managers |
 | Getting started | `/getting-started` | Per-platform install guide |
 | Architecture | `/architecture` | The layer model, subtree rationale, the loader, deep dives |
 | Docs hub | `/docs` | Concepts, guides, reference, and a generated page per repo |
