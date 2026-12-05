@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "af14f39e9f34a8e7409339ad83782967d0327169",
+        "commit": "6b9a3508d22b968951b65a7c737631022cdb50ae",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "8b845269658d7628288768f3c70266cbdc30b8b6",
+        "commit": "dea4220b004d9240ecd4d36d9602fbcc32a65ecf",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.17.0",
+    "current": "v7.18.0",
     "channels": [
+      "v7.18.0",
       "v7.17.0",
       "v7.16.0",
-      "v7.15.1",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.17.0",
+    "coreVersion": "7.18.0",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.17.0",
         "carried": "7.17.0",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.17.0",
+    "version": "7.18.0",
     "sourcedModules": 14,
     "zshLoc": 7533,
     "gitAliases": 57,
@@ -186,7 +186,8 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
-      "version": "Unreleased",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
       "groups": [
         {
           "category": "Added",
@@ -204,6 +205,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "atuin-guard-verify.yml measures again, but only when atuin ships a release. It was made dispatch-only in #687 because the weekly answer never changed, which left nothing re-checking the premise behind the atuin daemon guard: atuin is the one tool the fleet does not pin. A weekly gate job now compares upstream's latest release with the CORE_ATUIN_*_VERIFIED_AGAINST anchors in zsh/00-tools.zsh and runs the measurement only when upstream is newer. A dispatch still measures unconditionally.",
+              "kind": "fix"
+            },
             {
               "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
               "kind": "config"
@@ -327,26 +332,6 @@
             {
               "text": "sync-core.sh refuses to vendor an unreleased commit. make sync defaults to main, so an ad-hoc run put one repo on a main tip no release pointed at (dotgibson/dotfiles-Arch#203, stamped v7.14.0-11-g200ebaa, 32 minutes before v7.15.0 was tagged): unreleased behaviour landed in one repo ahead of the fleet, core.version understated what core/ carried, and fleet-drift flagged it the next morning. The sync now classifies the resolved commit by the same alias-proof git describe it already stamps into core.lock and exits 1 unless the commit sits exactly at a vX.Y.Z tag. A tagless (greenfield) Core still syncs; a checkout that lacks the commit or its tags is told to fetch rather than called unreleased. The fan-out is unaffected (it passes the released SHA). SYNC_ALLOW_UNRELEASED=1 is the explicit, logged override. --dry-run refuses too, so a rehearsal says what the real run would.",
               "kind": "config"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.1",
-      "date": "2026-10-14",
-      "groups": [
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "PORTING-MATRIX.md footnote ¹² no longer says 1password-cli has no ::gentoo atom. The main tree carries app-admin/op-cli-bin (2.23.0, ~amd64 ~arm64), a twin of GURU's app-misc/1password-cli (2.39.0, also ~arch). GURU stays the route because it is newer, so ¹² now names the twin and says why it is not added, and ¹³ points at ¹². No cell changes; dotfiles-Gentoo's package list, bootstrap and keywords are untouched (dotgibson/dotfiles-Gentoo#214).",
-              "kind": "feature"
-            },
-            {
-              "text": "PORTING-MATRIX.md no longer says a privileged Gentoo bootstrap installs no gum. dotgibson/dotfiles-Gentoo#218 adds charm.land/gum/v2 to that path's go-install block, because gum has no ebuild and gentoo/mise-tools.toml covers only --user. Footnote ³⁰ now names both providers. Footnote ³¹'s module-path table gains a gum row (six of eight rows now need more than the repo URL), and its \"go-installed by no bootstrap.sh\" line now names dotfiles-Gentoo. No cell changes.",
-              "kind": "feature"
             }
           ]
         }
@@ -1976,62 +1961,6 @@
     }
   ],
   "feed": [
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "config",
-      "text": "claude-routines-call.yml runs a caller's own routines. Any routine: other than os-package-availability now runs the caller's .claude/commands/<routine>.md, with issue-title, and optional fetch-depth, siblings (repos cloned beside it, or @<manifest>) and verify-script inputs. --allowedTools is read from the routine's own allowed-tools: frontmatter rather than restated in YAML, and the CLI version comes from scripts/tool-versions.env. This lets Offense, Defense, Windows, web and htpx drop their bespoke 120–270-line claude-routines.yml for a short caller once it ships. distro is now optional, required only by os-package-availability.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "feature",
-      "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "CHANGELOG.md keeps v6.0.0 and newer; v5.5.0 and older moved to docs/archive/CHANGELOG-v5-and-older.md. The file had passed 16,000 lines, two thirds of it releases nothing reads: CHANGELOG.recent.md, the release tooling and the site's version switcher all take only the newest sections. The old entries are moved unedited.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "feature",
-      "text": "The five closed design records moved to docs/archive/. V5-PROPOSAL.md, V8-PROPOSAL.md, NON-MUTABLE-HOST-PROPOSAL.md, NVIM-SPLIT-PROPOSAL.md and GITHUB-APP-MIGRATION.md each already opened with a \"closed record\" status line, but sat beside the live docs at the repo root, where they were read as current. Content is unchanged; every in-repo citation now names the new path, and docs/ joins the audit's META_PREFIXES so a future archived record needs no allowlist edit. Comment-only changes ride along in vendored files.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Removed",
-      "kind": "config",
-      "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
-      "core": true
-    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -4450,6 +4379,78 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Added",
+      "kind": "config",
+      "text": "claude-routines-call.yml runs a caller's own routines. Any routine: other than os-package-availability now runs the caller's .claude/commands/<routine>.md, with issue-title, and optional fetch-depth, siblings (repos cloned beside it, or @<manifest>) and verify-script inputs. --allowedTools is read from the routine's own allowed-tools: frontmatter rather than restated in YAML, and the CLI version comes from scripts/tool-versions.env. This lets Offense, Defense, Windows, web and htpx drop their bespoke 120–270-line claude-routines.yml for a short caller once it ships. distro is now optional, required only by os-package-availability.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Added",
+      "kind": "feature",
+      "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Changed",
+      "kind": "fix",
+      "text": "atuin-guard-verify.yml measures again, but only when atuin ships a release. It was made dispatch-only in #687 because the weekly answer never changed, which left nothing re-checking the premise behind the atuin daemon guard: atuin is the one tool the fleet does not pin. A weekly gate job now compares upstream's latest release with the CORE_ATUIN_*_VERIFIED_AGAINST anchors in zsh/00-tools.zsh and runs the measurement only when upstream is newer. A dispatch still measures unconditionally.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Changed",
+      "kind": "config",
+      "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Changed",
+      "kind": "config",
+      "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Changed",
+      "kind": "config",
+      "text": "CHANGELOG.md keeps v6.0.0 and newer; v5.5.0 and older moved to docs/archive/CHANGELOG-v5-and-older.md. The file had passed 16,000 lines, two thirds of it releases nothing reads: CHANGELOG.recent.md, the release tooling and the site's version switcher all take only the newest sections. The old entries are moved unedited.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Changed",
+      "kind": "feature",
+      "text": "The five closed design records moved to docs/archive/. V5-PROPOSAL.md, V8-PROPOSAL.md, NON-MUTABLE-HOST-PROPOSAL.md, NVIM-SPLIT-PROPOSAL.md and GITHUB-APP-MIGRATION.md each already opened with a \"closed record\" status line, but sat beside the live docs at the repo root, where they were read as current. Content is unchanged; every in-repo citation now names the new path, and docs/ joins the audit's META_PREFIXES so a future archived record needs no allowlist edit. Comment-only changes ride along in vendored files.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05",
+      "category": "Removed",
+      "kind": "config",
+      "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.17.0",
       "date": "2026-12-03",
       "category": "Added",
@@ -4581,24 +4582,6 @@
       "category": "Added",
       "kind": "config",
       "text": "sync-core.sh refuses to vendor an unreleased commit. make sync defaults to main, so an ad-hoc run put one repo on a main tip no release pointed at (dotgibson/dotfiles-Arch#203, stamped v7.14.0-11-g200ebaa, 32 minutes before v7.15.0 was tagged): unreleased behaviour landed in one repo ahead of the fleet, core.version understated what core/ carried, and fleet-drift flagged it the next morning. The sync now classifies the resolved commit by the same alias-proof git describe it already stamps into core.lock and exits 1 unless the commit sits exactly at a vX.Y.Z tag. A tagless (greenfield) Core still syncs; a checkout that lacks the commit or its tags is told to fetch rather than called unreleased. The fan-out is unaffected (it passes the released SHA). SYNC_ALLOW_UNRELEASED=1 is the explicit, logged override. --dry-run refuses too, so a rehearsal says what the real run would.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.1",
-      "date": "2026-10-14",
-      "category": "Fixed",
-      "kind": "feature",
-      "text": "PORTING-MATRIX.md footnote ¹² no longer says 1password-cli has no ::gentoo atom. The main tree carries app-admin/op-cli-bin (2.23.0, ~amd64 ~arm64), a twin of GURU's app-misc/1password-cli (2.39.0, also ~arch). GURU stays the route because it is newer, so ¹² now names the twin and says why it is not added, and ¹³ points at ¹². No cell changes; dotfiles-Gentoo's package list, bootstrap and keywords are untouched (dotgibson/dotfiles-Gentoo#214).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.15.1",
-      "date": "2026-10-14",
-      "category": "Fixed",
-      "kind": "feature",
-      "text": "PORTING-MATRIX.md no longer says a privileged Gentoo bootstrap installs no gum. dotgibson/dotfiles-Gentoo#218 adds charm.land/gum/v2 to that path's go-install block, because gum has no ebuild and gentoo/mise-tools.toml covers only --user. Footnote ³⁰ now names both providers. Footnote ³¹'s module-path table gains a gum row (six of eight rows now need more than the repo URL), and its \"go-installed by no bootstrap.sh\" line now names dotfiles-Gentoo. No cell changes.",
       "core": true
     },
     {
