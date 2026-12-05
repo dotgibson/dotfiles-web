@@ -1,0 +1,361 @@
+---
+// "Start here": the five-minute tour for a recruiter or hiring manager. Everything
+// else on the site is written for someone who wants to install the fleet; this page
+// is written for someone deciding whether the person behind it can do the job.
+//
+// Numbers are read from the same source-derived snapshots the rest of the site uses
+// (generated.json, corpus.json, coverage.json), so the claims here move when the
+// repos move. Only the prose below is hand-written.
+import Base from '../layouts/Base.astro';
+import { repos } from '../data/repos';
+import { metrics } from '../data/metrics';
+import corpus from '../data/corpus.json';
+import coverage from '../data/coverage.json';
+import { withBase } from '../lib/url';
+
+const gh = 'https://github.com/dotgibson';
+
+// The three repos that sit beside the twelve in repos.ts: they do not configure a
+// machine, so they are not cards on the home page, but they are part of the tour.
+const companions = [
+  {
+    name: 'htpx',
+    line: 'The red↔blue corpus: each ATT&CK-tagged attack is paired with the detection it trips, browsed with fzf.',
+  },
+  {
+    name: 'dotfiles-nvim',
+    line: 'The Neovim config, split out of Core once measurement showed editor churn was driving most Core releases.',
+  },
+  {
+    name: 'dotfiles-web',
+    line: 'This site. Astro, data collected from the other repos, and a CI check that fails when the site drifts from them.',
+  },
+];
+
+const totalRepos = repos.length + companions.length;
+const byName = (n: string) => repos.find((r) => r.name === n);
+const roles = ['dotfiles-Offense', 'dotfiles-Defense'].map(byName).filter((r) => r !== undefined);
+const core = byName('dotfiles-core');
+const machines = repos.filter((r) => r.layer === 'os' || r.layer === 'host');
+const vendoring = repos.filter((r) => r.layer === 'os' || r.layer === 'role').length;
+const coreVersion = metrics.core.version ? `v${metrics.core.version}` : 'the latest release';
+
+// What the fleet demonstrates, in the terms a security hiring manager screens for.
+const proofs = [
+  {
+    tone: 'red',
+    title: 'Offensive tradecraft',
+    body: `A role layer for authorized engagements: four field references, engagement scaffolding, a scope guard that checks targets before tools run, and a report pipeline. It ships as a signed Kali image, ghcr.io/dotgibson/attackbox, for amd64 and arm64.`,
+  },
+  {
+    tone: 'blue',
+    title: 'Detection as code',
+    body: `${coverage.ruleCount} Sigma rules covering ${coverage.techniqueCount} ATT&CK techniques, with Splunk, Sentinel and Elastic conversion, a Navigator layer and a Docker detection lab. CI fails when the coverage report drifts from the rules.`,
+  },
+  {
+    tone: 'purple',
+    title: 'ATT&CK mapping',
+    body: `${corpus.totalPairs} attacks, each paired with the detection that should fire, across ${corpus.techniqueCount} techniques and ${corpus.tacticCount} tactics. The pairs are the source for both the Offense cheatsheets and the Purple page on this site.`,
+  },
+  {
+    tone: 'green',
+    title: 'Release engineering and CI',
+    body: `One Core (${coreVersion}) vendored into ${vendoring} repos, each pinned by a lockfile and updated by a release fan-out. One audit gate defines "healthy", Actions are SHA-pinned to an allowlist, and Renovate keeps the pins current.`,
+  },
+];
+
+// The three things to open, in order, with a realistic time for each.
+const looks = [
+  {
+    mins: '2 min',
+    title: 'The purple corpus',
+    href: withBase('/purple'),
+    external: false,
+    body: 'Every attack beside the detection it trips, filterable by platform, generated straight from htpx and the Defense rules. This is the one table that sums up the project.',
+  },
+  {
+    mins: '2 min',
+    title: 'The attack box',
+    href: `${gh}/dotfiles-Offense/tree/main/image`,
+    external: true,
+    body: 'One docker run gives the whole offensive environment on a Mac, WSL or a cloud VM. Read the README for how it is built, signed and tested, and how the scope guard and report pipeline fit in.',
+  },
+  {
+    mins: '1 min',
+    title: 'The audit gate',
+    href: withBase('/docs/reference/the-audit-gate'),
+    external: false,
+    body: 'How one script decides whether Core is fit to ship to every machine: manifest drift, linting, and a behavioral test suite. This is the engineering discipline under everything else.',
+  },
+];
+---
+
+<Base
+  title="Start here"
+  description={`A five-minute tour of the ${totalRepos} dotgibson repositories for recruiters and hiring managers: offensive tooling, detection as code, ATT&CK mapping and the release engineering behind them.`}
+>
+  <section class="section start">
+    <div class="container">
+      <header class="section-head">
+        <span class="eyebrow">Start here</span>
+        <h1>A five-minute tour of dotgibson</h1>
+        <p class="lead">
+          I'm <a href="https://github.com/Gerrrt" target="_blank" rel="noopener">Garrett Allen</a>, a
+          U.S. Army cyber operations warrant officer building toward a second career in penetration
+          testing and red teaming. dotgibson is a fleet of {totalRepos} repositories that I build
+          and maintain on my own.
+        </p>
+        <p class="lead mt">
+          It began as dotfiles and grew into an operator toolkit: the terminal environment I use on
+          every machine, an offensive role layer for authorized engagements, a defensive role
+          layer of detection content, and a corpus that pairs each attack with the detection it
+          should trigger. This page is the short version.
+        </p>
+      </header>
+
+      <h2 class="sub">What it shows</h2>
+      <div class="grid grid-2 proofs">
+        {
+          proofs.map((p) => (
+            <article class={`card proof proof--${p.tone}`}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <h2 class="sub">Three things to look at</h2>
+      <ol class="looks">
+        {
+          looks.map((l, i) => (
+            <li class="card look">
+              <span class="look__n">{i + 1}</span>
+              <div>
+                <h3>
+                  <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                    {l.title} →
+                  </a>
+                  <span class="look__mins">{l.mins}</span>
+                </h3>
+                <p>{l.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2 class="sub">All {totalRepos} repositories, by job</h2>
+      <div class="groups">
+        <section class="group">
+          <h3>Operator work</h3>
+          <ul>
+            {
+              roles.map((r) => (
+                <li>
+                  <a href={withBase(`/docs/repos/${r.name}`)}>{r.name}</a>
+                  <span>{r.blurb}</span>
+                </li>
+              ))
+            }
+            <li>
+              <a href={`${gh}/htpx`} target="_blank" rel="noopener">htpx</a>
+              <span>{companions[0].line}</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group">
+          <h3>Platform</h3>
+          <ul>
+            {
+              core && (
+                <li>
+                  <a href={withBase(`/docs/repos/${core.name}`)}>{core.name}</a>
+                  <span>{core.blurb}</span>
+                </li>
+              )
+            }
+            {
+              companions.slice(1).map((c) => (
+                <li>
+                  <a href={`${gh}/${c.name}`} target="_blank" rel="noopener">
+                    {c.name}
+                  </a>
+                  <span>{c.line}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="group">
+          <h3>Machines</h3>
+          <p class="group__lede">
+            {machines.length} platform layers, one per OS, each carrying Core and adding only what
+            changes with the platform: package manager, paths, clipboard.
+          </p>
+          <ul class="chips">
+            {
+              machines.map((r) => (
+                <li>
+                  <a class="chip" href={withBase(`/docs/repos/${r.name}`)}>
+                    {r.name.replace('dotfiles-', '')}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+
+      <div class="cta">
+        <h2 class="sub">Going deeper</h2>
+        <p class="lead">
+          The <a href={withBase('/architecture')}>architecture page</a> explains the three-layer
+          model, and the <a href={withBase('/status')}>status board</a> shows every repo's release
+          and Core version live from GitHub. To get in touch, use
+          my <a href="https://github.com/Gerrrt" target="_blank" rel="noopener">GitHub profile</a>.
+        </p>
+        <div class="cta__btns">
+          <a class="btn btn-primary" href={withBase('/purple')}>See the purple corpus →</a>
+          <a class="btn btn-ghost" href={gh} target="_blank" rel="noopener">Browse the repos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mt {
+    margin-top: 0.75rem;
+  }
+  .sub {
+    margin: 3rem 0 1.25rem;
+    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  }
+  .proof h3,
+  .look h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+  .proof p,
+  .look p {
+    margin: 0;
+    color: var(--text-dim);
+  }
+  .proof {
+    border-top: 3px solid var(--accent);
+  }
+  .proof--red {
+    border-top-color: var(--tn-red);
+  }
+  .proof--blue {
+    border-top-color: var(--tn-blue);
+  }
+  .proof--purple {
+    border-top-color: var(--tn-purple);
+  }
+  .proof--green {
+    border-top-color: var(--tn-green);
+  }
+
+  .looks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .look {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .look__n {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--tn-purple);
+    line-height: 1;
+    min-width: 1.5ch;
+  }
+  .look h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .look__mins {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+  }
+
+  .groups {
+    display: grid;
+    gap: 2rem;
+  }
+  .group h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tn-purple);
+  }
+  .group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .group li {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .group li a {
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+  .group li span,
+  .group__lede {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin: 0 0 0.75rem;
+  }
+  .chips {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+  }
+  .chip {
+    display: inline-block;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-elevated);
+  }
+  .chip:hover {
+    border-color: var(--tn-border-bright);
+  }
+
+  .cta {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .cta__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+</style>

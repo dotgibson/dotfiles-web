@@ -94,6 +94,7 @@ export function cloneRef(channel: string): string {
 // secondary/meta links that used to crowd the primary bar.
 export const nav = [
   { label: "Home", href: "/" },
+  { label: "Start Here", href: "/start-here" },
   { label: "Get Started", href: "/getting-started" },
   {
     label: "Tools",
