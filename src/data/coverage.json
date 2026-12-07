@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-07",
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
@@ -931,5 +931,2027 @@
       ],
       "rules": 3
     }
-  ]
+  ],
+  "loop": {
+    "path": "detections/PURPLE-LOOP.md",
+    "corpus": {
+      "repo": "dotgibson/htpx",
+      "commit": "d669f892000d",
+      "version": "v3.3.0"
+    },
+    "attackCount": 108,
+    "counts": {
+      "closed": 96,
+      "unproven": 7,
+      "undetected": 4,
+      "unpaired": 1
+    },
+    "provenPct": 93,
+    "attacks": [
+      {
+        "id": "account-lockout-defenders",
+        "state": "closed",
+        "techniques": [
+          "T1531"
+        ],
+        "detection": "account-removal-4725",
+        "rules": [
+          "account_access_removal_4725"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "account-access-removal-4725"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "account-access-removal-4725-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "adcs-esc1-certipy",
+        "state": "closed",
+        "techniques": [
+          "T1649"
+        ],
+        "detection": "adcs-esc1-4886",
+        "rules": [
+          "adcs_esc1_san_mismatch_4886"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "adcs-esc1-4886"
+          }
+        ]
+      },
+      {
+        "id": "aitm-phish",
+        "state": "unproven",
+        "techniques": [
+          "T1566.002"
+        ],
+        "detection": "aitm-phish-signin",
+        "rules": [
+          "detections/siem/sentinel/entra_aitm_token_replay.yaml"
+        ],
+        "why": "Sentinel analytics rule — KQL, no replay plane in this repo"
+      },
+      {
+        "id": "asreproast-getnpusers",
+        "state": "closed",
+        "techniques": [
+          "T1558.004"
+        ],
+        "detection": "asrep-roast-4768",
+        "rules": [
+          "asrep_roast_4768"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "asrep-roast-4768"
+          }
+        ]
+      },
+      {
+        "id": "aws-console-login-profile",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "aws-loginprofile-cloudtrail",
+        "rules": [
+          "aws_login_profile_created"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_aws_login_profile_created"
+          }
+        ]
+      },
+      {
+        "id": "aws-iam-backdoor-key",
+        "state": "closed",
+        "techniques": [
+          "T1098.001"
+        ],
+        "detection": "aws-createaccesskey-cloudtrail",
+        "rules": [
+          "aws_iam_access_key_created"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_aws_iam_access_key_created"
+          }
+        ]
+      },
+      {
+        "id": "aws-iam-privesc-policy",
+        "state": "closed",
+        "techniques": [
+          "T1098.003"
+        ],
+        "detection": "aws-iam-privesc-cloudtrail",
+        "rules": [
+          "aws_iam_privesc_policy"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_aws_iam_privesc_policy"
+          }
+        ]
+      },
+      {
+        "id": "aws-s3-mass-exfil",
+        "state": "closed",
+        "techniques": [
+          "T1530"
+        ],
+        "detection": "aws-s3-exfil-cloudtrail",
+        "rules": [
+          "aws_s3_bulk_exfil"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_aws_s3_bulk_exfil"
+          }
+        ]
+      },
+      {
+        "id": "aws-snapshot-share-exfil",
+        "state": "closed",
+        "techniques": [
+          "T1537"
+        ],
+        "detection": "aws-snapshot-share-cloudtrail",
+        "rules": [
+          "aws_snapshot_share_external"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_aws_snapshot_share_external"
+          }
+        ]
+      },
+      {
+        "id": "azure-keyvault-secret-dump",
+        "state": "closed",
+        "techniques": [
+          "T1555.006"
+        ],
+        "detection": "azure-keyvault-audit",
+        "rules": [
+          "azure_keyvault_bulk_secret_read"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_azure_keyvault_bulk_secret_read"
+          }
+        ]
+      },
+      {
+        "id": "azure-vm-runcommand",
+        "state": "closed",
+        "techniques": [
+          "T1651"
+        ],
+        "detection": "azure-runcommand-activity",
+        "rules": [
+          "azure_vm_run_command"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_azure_vm_run_command"
+          }
+        ]
+      },
+      {
+        "id": "bloodhound-collect",
+        "state": "closed",
+        "techniques": [
+          "T1069.002",
+          "T1087.002",
+          "T1482"
+        ],
+        "detection": "bloodhound-collect-4662",
+        "rules": [
+          "sharphound_ldap_sweep_4662"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "sharphound-4662"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "sharphound-4662-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "cf-api-token",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "cf-api-token-audit",
+        "rules": [
+          "cloudflare_api_token_created"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_cloudflare_api_token_created"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_cloudflare_api_token_created_ci_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "cf-waf-disable",
+        "state": "closed",
+        "techniques": [
+          "T1686.001"
+        ],
+        "detection": "cf-waf-disable-audit",
+        "rules": [
+          "cloudflare_waf_rule_disabled"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_cloudflare_waf_rule_disabled"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_cloudflare_waf_rule_disabled_ci_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "cf-worker-deploy",
+        "state": "closed",
+        "techniques": [
+          "T1648"
+        ],
+        "detection": "cf-worker-deploy-audit",
+        "rules": [
+          "cloudflare_worker_deployed"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_cloudflare_worker_deployed"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_cloudflare_worker_deployed_ci_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "cloud-snapshot-destroy",
+        "state": "closed",
+        "techniques": [
+          "T1485"
+        ],
+        "detection": "cloud-destroy-cloudtrail",
+        "rules": [
+          "aws_data_destruction"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_aws_data_destruction"
+          }
+        ]
+      },
+      {
+        "id": "coerce-petitpotam",
+        "state": "closed",
+        "techniques": [
+          "T1187"
+        ],
+        "detection": "coercion-5145",
+        "rules": [
+          "coercion_efsrpc_pipe_sysmon_18",
+          "coercion_named_pipes_5145",
+          "detections/network/suricata/coercion.rules"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "coercion-efsrpc-pipe-18"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "coercion-5145"
+          },
+          {
+            "plane": "network",
+            "fixture": "coercion-efsrpc-suri"
+          },
+          {
+            "plane": "network",
+            "fixture": "coercion-rprn-suri"
+          },
+          {
+            "plane": "network",
+            "fixture": "coercion-dfsnm-suri"
+          },
+          {
+            "plane": "network",
+            "fixture": "coercion-fsrvp-suri"
+          }
+        ]
+      },
+      {
+        "id": "consent-grant",
+        "state": "closed",
+        "techniques": [
+          "T1528"
+        ],
+        "detection": "consent-grant-auditlogs",
+        "rules": [
+          "entra_illicit_consent_grant"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_entra_illicit_consent_grant"
+          }
+        ]
+      },
+      {
+        "id": "cron-persist",
+        "state": "closed",
+        "techniques": [
+          "T1053.003"
+        ],
+        "detection": "cron-persist-auditd",
+        "rules": [
+          "cron_persistence"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-cron-persist"
+          }
+        ]
+      },
+      {
+        "id": "dcshadow",
+        "state": "closed",
+        "techniques": [
+          "T1207"
+        ],
+        "detection": "dcshadow-4742",
+        "rules": [
+          "dcshadow_rogue_dc_4742"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "dcshadow-4742"
+          }
+        ]
+      },
+      {
+        "id": "dcsync-secretsdump",
+        "state": "closed",
+        "techniques": [
+          "T1003.006"
+        ],
+        "detection": "dcsync-4662",
+        "rules": [
+          "dcsync_replication_4662"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "dcsync-4662"
+          }
+        ]
+      },
+      {
+        "id": "device-code-phish",
+        "state": "unproven",
+        "techniques": [
+          "T1528"
+        ],
+        "detection": "device-code-signin",
+        "rules": [
+          "detections/siem/sentinel/entra_device_code_signin.yaml"
+        ],
+        "why": "Sentinel analytics rule — KQL, no replay plane in this repo"
+      },
+      {
+        "id": "dga-c2-domains",
+        "state": "closed",
+        "techniques": [
+          "T1568.002"
+        ],
+        "detection": "dga-nxdomain-entropy",
+        "rules": [
+          "detections/network/zeek/dns-c2.zeek"
+        ],
+        "proof": [
+          {
+            "plane": "network",
+            "fixture": "dns-tunnel"
+          },
+          {
+            "plane": "network",
+            "fixture": "dns-dga"
+          }
+        ]
+      },
+      {
+        "id": "dns-tunnel-c2",
+        "state": "undetected",
+        "techniques": [
+          "T1071.004"
+        ],
+        "detection": "dns-tunnel-sysmon-22"
+      },
+      {
+        "id": "domain-fronting-cdn",
+        "state": "undetected",
+        "techniques": [
+          "T1090.004"
+        ],
+        "detection": "domain-fronting-sni-mismatch"
+      },
+      {
+        "id": "dpapi-backupkey",
+        "state": "closed",
+        "techniques": [
+          "T1555"
+        ],
+        "detection": "dpapi-backupkey-4662",
+        "rules": [
+          "dpapi_backupkey_5145",
+          "dpapi_backupkey_secret_read_4662"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "dpapi-backupkey-5145"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "dpapi-backupkey-secret-4662"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "dpapi-backupkey-secret-4662-as-system"
+          }
+        ]
+      },
+      {
+        "id": "entra-directory-role",
+        "state": "closed",
+        "techniques": [
+          "T1098.003"
+        ],
+        "detection": "entra-role-assign-audit",
+        "rules": [
+          "entra_directory_role_grant"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_entra_directory_role_grant"
+          }
+        ]
+      },
+      {
+        "id": "gcp-audit-log-disable",
+        "state": "closed",
+        "techniques": [
+          "T1685.002"
+        ],
+        "detection": "gcp-audit-log-tamper-audit",
+        "rules": [
+          "gcp_audit_log_sink_deleted"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gcp_audit_log_sink_deleted"
+          }
+        ]
+      },
+      {
+        "id": "gcp-enum-recon",
+        "state": "unpaired",
+        "techniques": [
+          "T1069.003",
+          "T1526",
+          "T1580"
+        ],
+        "why": "Read-only recon whose only telemetry is GCP Data Access logs, which are off by default and rarely collected. A blue entry here would document telemetry most estates do not have, so this ships unpaired by decision, not by oversight."
+      },
+      {
+        "id": "gcp-gce-startup-script-exec",
+        "state": "closed",
+        "techniques": [
+          "T1651"
+        ],
+        "detection": "gcp-gce-metadata-audit",
+        "rules": [
+          "gcp_gce_metadata_startup_script"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gcp_gce_metadata_startup_script"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gcp_gce_metadata_startup_script_iac_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "gcp-gcs-mass-exfil",
+        "state": "undetected",
+        "techniques": [
+          "T1530"
+        ],
+        "detection": "gcp-gcs-exfil-audit"
+      },
+      {
+        "id": "gcp-iam-policy-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "gcp-iam-policy-audit",
+        "rules": [
+          "gcp_iam_policy_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gcp_iam_policy_backdoor"
+          }
+        ]
+      },
+      {
+        "id": "gcp-sa-key",
+        "state": "closed",
+        "techniques": [
+          "T1098.001"
+        ],
+        "detection": "gcp-sa-key-audit",
+        "rules": [
+          "gcp_service_account_key_created"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gcp_service_account_key_created"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gcp_service_account_key_created_iac_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "gh-branch-protection-off",
+        "state": "closed",
+        "techniques": [
+          "T1685"
+        ],
+        "detection": "gh-branch-protection-audit",
+        "rules": [
+          "github_branch_protection_tamper"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_github_branch_protection_tamper"
+          }
+        ]
+      },
+      {
+        "id": "gh-deploy-key-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "gh-cred-audit",
+        "rules": [
+          "github_credential_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_github_credential_backdoor"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "cloud_github_credential_backdoor_pat_request"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "cloud_github_credential_backdoor_pat_granted"
+          }
+        ]
+      },
+      {
+        "id": "gh-self-hosted-runner",
+        "state": "closed",
+        "techniques": [
+          "T1543"
+        ],
+        "detection": "gh-runner-audit",
+        "rules": [
+          "github_self_hosted_runner_registered"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_github_self_hosted_runner_registered"
+          }
+        ]
+      },
+      {
+        "id": "gl-protected-branch-off",
+        "state": "closed",
+        "techniques": [
+          "T1685"
+        ],
+        "detection": "gl-protected-branch-audit",
+        "rules": [
+          "gitlab_protected_branch_tamper"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gitlab_protected_branch_tamper"
+          }
+        ]
+      },
+      {
+        "id": "gl-runner-hijack",
+        "state": "closed",
+        "techniques": [
+          "T1543"
+        ],
+        "detection": "gl-runner-audit",
+        "rules": [
+          "gitlab_rogue_runner_associated"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gitlab_rogue_runner_associated"
+          }
+        ]
+      },
+      {
+        "id": "gl-token-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "gl-token-audit",
+        "rules": [
+          "gitlab_token_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gitlab_token_backdoor"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gitlab_token_backdoor_ci_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "golden-ticket",
+        "state": "unproven",
+        "techniques": [
+          "T1558.001"
+        ],
+        "detection": "golden-ticket-4769",
+        "rules": [
+          "detections/siem/sentinel/golden_ticket_4769.yaml",
+          "detections/siem/splunk/correlation_searches.conf"
+        ],
+        "why": "Sentinel analytics rule — KQL, no replay plane in this repo; Splunk correlation search — no replay plane in this repo"
+      },
+      {
+        "id": "gpp-cpassword",
+        "state": "closed",
+        "techniques": [
+          "T1552.006"
+        ],
+        "detection": "gpp-cpassword-5145",
+        "rules": [
+          "gpp_cpassword_sysvol_5145"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "gpp-cpassword-5145"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "gpp-user-prefs-sweep-5145"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "gpp-user-prefs-sweep-5145-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "gws-mail-forward",
+        "state": "closed",
+        "techniques": [
+          "T1114.003"
+        ],
+        "detection": "gws-mail-forward-audit",
+        "rules": [
+          "gws_external_mail_forwarding"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_gws_external_mail_forwarding"
+          }
+        ]
+      },
+      {
+        "id": "gws-oauth-grant",
+        "state": "closed",
+        "techniques": [
+          "T1528"
+        ],
+        "detection": "gws-oauth-audit",
+        "rules": [
+          "gws_illicit_oauth_grant"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_gws_illicit_oauth_grant"
+          }
+        ]
+      },
+      {
+        "id": "gws-super-admin",
+        "state": "closed",
+        "techniques": [
+          "T1098.003"
+        ],
+        "detection": "gws-admin-audit",
+        "rules": [
+          "gws_admin_role_grant"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_gws_admin_role_grant"
+          }
+        ]
+      },
+      {
+        "id": "harbor-artifact-delete",
+        "state": "closed",
+        "techniques": [
+          "T1070"
+        ],
+        "detection": "harbor-artifact-delete-audit",
+        "rules": [
+          "harbor_artifact_deleted"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_harbor_artifact_deleted"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_harbor_artifact_deleted_gc_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "harbor-image-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1525"
+        ],
+        "detection": "harbor-image-push-audit",
+        "rules": [
+          "harbor_image_pushed_trusted_tag"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_harbor_image_pushed_trusted_tag"
+          }
+        ]
+      },
+      {
+        "id": "harbor-robot-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "harbor-robot-audit",
+        "rules": [
+          "harbor_robot_account_created"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_harbor_robot_account_created"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_harbor_robot_account_created_iac_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "https-beacon-sliver",
+        "state": "closed",
+        "techniques": [
+          "T1071.001"
+        ],
+        "detection": "https-beacon-jitter",
+        "rules": [
+          "detections/network/zeek/http-c2.zeek"
+        ],
+        "proof": [
+          {
+            "plane": "network",
+            "fixture": "web-beacon"
+          }
+        ]
+      },
+      {
+        "id": "icmp-tunnel-c2",
+        "state": "closed",
+        "techniques": [
+          "T1095"
+        ],
+        "detection": "icmp-c2-volume",
+        "rules": [
+          "detections/network/zeek/icmp-tunnel.zeek"
+        ],
+        "proof": [
+          {
+            "plane": "network",
+            "fixture": "icmp-tunnel"
+          }
+        ]
+      },
+      {
+        "id": "inhibit-recovery-vssadmin",
+        "state": "closed",
+        "techniques": [
+          "T1490"
+        ],
+        "detection": "inhibit-recovery-4688",
+        "rules": [
+          "recovery_inhibition_process"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "recovery-inhibition-4688"
+          }
+        ]
+      },
+      {
+        "id": "jenkins-api-token",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "jenkins-api-token-audit",
+        "rules": [
+          "jenkins_api_token_created"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_jenkins_api_token_created"
+          }
+        ]
+      },
+      {
+        "id": "jenkins-job-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1072"
+        ],
+        "detection": "jenkins-job-backdoor-audit",
+        "rules": [
+          "jenkins_job_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_jenkins_job_backdoor"
+          }
+        ]
+      },
+      {
+        "id": "jenkins-script-console",
+        "state": "closed",
+        "techniques": [
+          "T1059"
+        ],
+        "detection": "jenkins-script-console-audit",
+        "rules": [
+          "jenkins_script_console"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_jenkins_script_console"
+          }
+        ]
+      },
+      {
+        "id": "k8s-clusteradmin-binding",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "k8s-rolebinding-audit",
+        "rules": [
+          "k8s_clusteradmin_binding"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_k8s_clusteradmin_binding"
+          }
+        ]
+      },
+      {
+        "id": "k8s-exec",
+        "state": "closed",
+        "techniques": [
+          "T1609"
+        ],
+        "detection": "k8s-exec-audit",
+        "rules": [
+          "k8s_pod_exec_attach"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_k8s_pod_exec_attach"
+          }
+        ]
+      },
+      {
+        "id": "k8s-privileged-pod",
+        "state": "closed",
+        "techniques": [
+          "T1610",
+          "T1611"
+        ],
+        "detection": "k8s-privileged-pod-audit",
+        "rules": [
+          "k8s_privileged_pod_created"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_k8s_privileged_pod_created"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_k8s_privileged_pod_created_hostpath"
+          }
+        ]
+      },
+      {
+        "id": "kerberoast-getuserspns",
+        "state": "closed",
+        "techniques": [
+          "T1558.003"
+        ],
+        "detection": "kerberoasting-4769",
+        "rules": [
+          "kerberoast_spn_burst_4769",
+          "kerberoasting_rc4_tgs"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "kerberoast-spn-burst-4769"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "kerberoast-spn-burst-4769-outside-window"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "kerberoast-4769"
+          }
+        ]
+      },
+      {
+        "id": "ldap-recon",
+        "state": "closed",
+        "techniques": [
+          "T1069.002",
+          "T1087.002"
+        ],
+        "detection": "ldap-recon-4662",
+        "rules": [
+          "ldap_recon_property_reads_4662",
+          "ldap_recon_search_filter_1644"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "ldap-recon-4662-properties"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "ldap-recon-4662-properties-outside-window"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "ldap-recon-1644"
+          }
+        ]
+      },
+      {
+        "id": "lsass-dump-lsassy",
+        "state": "closed",
+        "techniques": [
+          "T1003.001"
+        ],
+        "detection": "lsass-4656",
+        "rules": [
+          "lsass_handle_access"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "lsass-access-10"
+          }
+        ]
+      },
+      {
+        "id": "mtls-c2-sliver",
+        "state": "unproven",
+        "techniques": [
+          "T1573.002"
+        ],
+        "detection": "mtls-c2-ja3",
+        "rules": [
+          "detections/network/zeek/tls-c2.zeek"
+        ],
+        "why": "no validation fixture yet"
+      },
+      {
+        "id": "npm-2fa-disable",
+        "state": "closed",
+        "techniques": [
+          "T1556.006"
+        ],
+        "detection": "npm-2fa-audit",
+        "rules": [
+          "npm_publish_2fa_disabled"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_npm_publish_2fa_disabled"
+          }
+        ]
+      },
+      {
+        "id": "npm-malicious-publish",
+        "state": "closed",
+        "techniques": [
+          "T1195.002"
+        ],
+        "detection": "npm-publish-audit",
+        "rules": [
+          "npm_malicious_package_publish"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_npm_malicious_package_publish"
+          }
+        ]
+      },
+      {
+        "id": "npm-owner-add",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "npm-owner-audit",
+        "rules": [
+          "npm_maintainer_added"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_npm_maintainer_added"
+          }
+        ]
+      },
+      {
+        "id": "ntds-ntdsutil",
+        "state": "closed",
+        "techniques": [
+          "T1003.003"
+        ],
+        "detection": "ntds-ntdsutil-4688",
+        "rules": [
+          "ntds_dump_ntdsutil_vss_4688"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "ntds-dump-4688"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "ntds-dump-vssadmin-4688"
+          }
+        ]
+      },
+      {
+        "id": "ntlm-relay-ntlmrelayx",
+        "state": "unproven",
+        "techniques": [
+          "T1557.001"
+        ],
+        "detection": "ntlm-relay-4624",
+        "rules": [
+          "detections/siem/sentinel/ntlm_relay_4624.yaml",
+          "detections/siem/splunk/correlation_searches.conf"
+        ],
+        "why": "Sentinel analytics rule — KQL, no replay plane in this repo; Splunk correlation search — no replay plane in this repo"
+      },
+      {
+        "id": "okta-api-token",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "okta-api-token-audit",
+        "rules": [
+          "okta_api_token_created"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_okta_api_token_created"
+          }
+        ]
+      },
+      {
+        "id": "okta-idp-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1556"
+        ],
+        "detection": "okta-idp-audit",
+        "rules": [
+          "okta_idp_created"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_okta_idp_created"
+          }
+        ]
+      },
+      {
+        "id": "okta-mfa-reset",
+        "state": "closed",
+        "techniques": [
+          "T1556.006"
+        ],
+        "detection": "okta-mfa-reset-audit",
+        "rules": [
+          "okta_mfa_factor_reset"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_okta_mfa_factor_reset"
+          }
+        ]
+      },
+      {
+        "id": "password-spray-kerbrute",
+        "state": "closed",
+        "techniques": [
+          "T1110.003"
+        ],
+        "detection": "password-spray-4625",
+        "rules": [
+          "asrep_roast_probing_4771",
+          "password_spray_4625"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "asrep-probing-4771"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "asrep-probing-4771-outside-window"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "password-spray-4625"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "password-spray-4625-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "potato-seimpersonate",
+        "state": "closed",
+        "techniques": [
+          "T1134.001"
+        ],
+        "detection": "potato-seimpersonate-4688",
+        "rules": [
+          "potato_seimpersonate_4688",
+          "potato_seimpersonate_sysmon_1",
+          "spoolss_pipe_impersonation_sysmon_17",
+          "srvsvc_epmapper_pipe_impersonation_sysmon_17",
+          "token_theft_parent_child_mismatch_sysmon_1",
+          "token_theft_process_target_subject_4688"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "potato-seimpersonate-4688"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "potato-seimpersonate-sysmon-1"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "spoolss-pipe-impersonation-17"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "srvsvc-epmapper-pipe-impersonation-17"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "token-theft-parent-child-sysmon-1"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "token-theft-target-subject-4688"
+          }
+        ]
+      },
+      {
+        "id": "pth-lateral-nxc",
+        "state": "closed",
+        "techniques": [
+          "T1550.002"
+        ],
+        "detection": "lateral-4624-fanout",
+        "rules": [
+          "passthehash_4624_fanout"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "passthehash-4624"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "passthehash-4624-outside-window"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "passthehash-4624-machine-account"
+          }
+        ]
+      },
+      {
+        "id": "pypi-malicious-publish",
+        "state": "closed",
+        "techniques": [
+          "T1195.002"
+        ],
+        "detection": "pypi-publish-audit",
+        "rules": [
+          "pypi_token_release_upload"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_pypi_token_release_upload"
+          }
+        ]
+      },
+      {
+        "id": "pypi-role-add",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "pypi-role-audit",
+        "rules": [
+          "pypi_collaborator_added"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_pypi_collaborator_added"
+          }
+        ]
+      },
+      {
+        "id": "pypi-trusted-publisher",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "pypi-trusted-publisher-audit",
+        "rules": [
+          "pypi_trusted_publisher_added"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_pypi_trusted_publisher_added"
+          }
+        ]
+      },
+      {
+        "id": "ransomware-encrypt-files",
+        "state": "closed",
+        "techniques": [
+          "T1486"
+        ],
+        "detection": "mass-encrypt-4663",
+        "rules": [
+          "mass_file_encryption_4663",
+          "mass_file_encryption_sysmon_11"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "mass-encrypt-4663"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "mass-encrypt-4663-outside-window"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "mass-encrypt-4663-combined"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "mass-encrypt-sysmon-11"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "mass-encrypt-sysmon-11-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "rbcd-impacket",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "rbcd-5136",
+        "rules": [
+          "machine_account_creation_burst_4741",
+          "rbcd_allowedtoact_5136"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "machine-account-4741"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "machine-account-4741-outside-window"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "rbcd-5136"
+          }
+        ]
+      },
+      {
+        "id": "rdp-hijack-tscon",
+        "state": "closed",
+        "techniques": [
+          "T1563.002"
+        ],
+        "detection": "rdp-hijack-4688",
+        "rules": [
+          "rdp_hijack_tscon_4688"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "rdp-hijack-4688"
+          }
+        ]
+      },
+      {
+        "id": "resource-hijack-xmrig",
+        "state": "closed",
+        "techniques": [
+          "T1496.001"
+        ],
+        "detection": "cryptomine-pool-detect",
+        "rules": [
+          "detections/network/zeek/cryptomine-pool.zeek"
+        ],
+        "proof": [
+          {
+            "plane": "network",
+            "fixture": "cryptomine-pool"
+          }
+        ]
+      },
+      {
+        "id": "reverse-tunnel-chisel",
+        "state": "closed",
+        "techniques": [
+          "T1572"
+        ],
+        "detection": "reverse-tunnel-detect",
+        "rules": [
+          "detections/network/zeek/reverse-tunnel.zeek"
+        ],
+        "proof": [
+          {
+            "plane": "network",
+            "fixture": "reverse-tunnel"
+          }
+        ]
+      },
+      {
+        "id": "schtask-persist",
+        "state": "closed",
+        "techniques": [
+          "T1053.005"
+        ],
+        "detection": "schtask-4698",
+        "rules": [
+          "scheduled_task_suspicious_4698",
+          "svcctl_atsvc_remote_pipe_sysmon_18"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "scheduled-task-4698"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "scheduled-task-4698-lolbin-userdir"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "scheduled-task-4698-lolbin-scriptlet"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "scheduled-task-4698-lolbin-unc"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "svcctl-atsvc-remote-pipe-18"
+          }
+        ]
+      },
+      {
+        "id": "service-stop-preransom",
+        "state": "closed",
+        "techniques": [
+          "T1489"
+        ],
+        "detection": "service-stop-7036",
+        "rules": [
+          "service_stop_protected_services"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "service-stop-protected-services"
+          }
+        ]
+      },
+      {
+        "id": "shadow-credentials-certipy",
+        "state": "closed",
+        "techniques": [
+          "T1556"
+        ],
+        "detection": "shadow-credentials-5136",
+        "rules": [
+          "shadow_credentials_keycredentiallink_5136"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "shadow-creds-5136"
+          }
+        ]
+      },
+      {
+        "id": "shadow-dump-credaccess",
+        "state": "closed",
+        "techniques": [
+          "T1003.008"
+        ],
+        "detection": "shadow-dump-auditd",
+        "rules": [
+          "shadow_file_read"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-shadow-read"
+          }
+        ]
+      },
+      {
+        "id": "silver-ticket",
+        "state": "unproven",
+        "techniques": [
+          "T1558.002"
+        ],
+        "detection": "silver-ticket-4769",
+        "rules": [
+          "detections/siem/sentinel/silver_ticket_4624.yaml",
+          "detections/siem/splunk/correlation_searches.conf"
+        ],
+        "why": "Sentinel analytics rule — KQL, no replay plane in this repo; Splunk correlation search — no replay plane in this repo"
+      },
+      {
+        "id": "slack-2fa-disable",
+        "state": "closed",
+        "techniques": [
+          "T1556.006"
+        ],
+        "detection": "slack-2fa-audit",
+        "rules": [
+          "slack_2fa_enforcement_disabled"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_slack_2fa_enforcement_disabled"
+          }
+        ]
+      },
+      {
+        "id": "slack-external-share",
+        "state": "closed",
+        "techniques": [
+          "T1567"
+        ],
+        "detection": "slack-external-share-audit",
+        "rules": [
+          "slack_external_shared_channel"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_slack_external_shared_channel"
+          }
+        ]
+      },
+      {
+        "id": "slack-malicious-app",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "slack-app-audit",
+        "rules": [
+          "slack_app_installed"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_slack_app_installed"
+          }
+        ]
+      },
+      {
+        "id": "smb-enum-nxc",
+        "state": "closed",
+        "techniques": [
+          "T1087.002",
+          "T1135"
+        ],
+        "detection": "smb-enum-5145",
+        "rules": [
+          "host_enum_srvsvc_wkssvc_5145"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "share-session-enum-5145"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "share-session-enum-5145-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "snowflake-exfil-stage",
+        "state": "closed",
+        "techniques": [
+          "T1567.002"
+        ],
+        "detection": "snowflake-exfil-audit",
+        "rules": [
+          "snowflake_data_unload"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_snowflake_data_unload"
+          }
+        ]
+      },
+      {
+        "id": "snowflake-network-policy",
+        "state": "closed",
+        "techniques": [
+          "T1686.001"
+        ],
+        "detection": "snowflake-network-policy-audit",
+        "rules": [
+          "snowflake_network_policy_change"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_snowflake_network_policy_change"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_snowflake_network_policy_change_describe_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "snowflake-rogue-user",
+        "state": "closed",
+        "techniques": [
+          "T1136.003"
+        ],
+        "detection": "snowflake-user-audit",
+        "rules": [
+          "snowflake_user_created"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_snowflake_user_created"
+          }
+        ]
+      },
+      {
+        "id": "sp-cred-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098.001"
+        ],
+        "detection": "sp-cred-auditlogs",
+        "rules": [
+          "entra_sp_credential_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "cloud_entra_sp_credential_backdoor"
+          }
+        ]
+      },
+      {
+        "id": "ssh-authkeys-persist",
+        "state": "closed",
+        "techniques": [
+          "T1098.004"
+        ],
+        "detection": "ssh-authkeys-auditd",
+        "rules": [
+          "ssh_authorized_keys_write"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-ssh-authkeys"
+          }
+        ]
+      },
+      {
+        "id": "ssh-key-theft-credaccess",
+        "state": "closed",
+        "techniques": [
+          "T1552.004"
+        ],
+        "detection": "ssh-key-theft-auditd",
+        "rules": [
+          "ssh_private_key_read"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-ssh-key-read"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "linux-ssh-key-read-legacy"
+          }
+        ]
+      },
+      {
+        "id": "sudo-abuse-privesc",
+        "state": "closed",
+        "techniques": [
+          "T1548.003"
+        ],
+        "detection": "sudo-abuse-auditd",
+        "rules": [
+          "sudo_root_shell"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-sudo-root-shell"
+          }
+        ]
+      },
+      {
+        "id": "suid-abuse-privesc",
+        "state": "closed",
+        "techniques": [
+          "T1548.001"
+        ],
+        "detection": "suid-abuse-auditd",
+        "rules": [
+          "suid_bit_set"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-suid-change"
+          }
+        ]
+      },
+      {
+        "id": "systemd-persist",
+        "state": "closed",
+        "techniques": [
+          "T1543.002"
+        ],
+        "detection": "systemd-persist-auditd",
+        "rules": [
+          "systemd_unit_persistence"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "linux-systemd-persist"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "linux-systemd-persist-systemctl-edit"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "linux-systemd-persist-runtime-generated"
+          }
+        ]
+      },
+      {
+        "id": "tfc-agent-hijack",
+        "state": "closed",
+        "techniques": [
+          "T1543"
+        ],
+        "detection": "tfc-agent-audit",
+        "rules": [
+          "tfc_rogue_agent_pool"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_tfc_rogue_agent_pool"
+          }
+        ]
+      },
+      {
+        "id": "tfc-token-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "tfc-token-audit",
+        "rules": [
+          "tfc_token_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_tfc_token_backdoor"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_tfc_token_backdoor_ci_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "tfc-var-injection",
+        "state": "closed",
+        "techniques": [
+          "T1072"
+        ],
+        "detection": "tfc-var-audit",
+        "rules": [
+          "tfc_variable_injection"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_tfc_variable_injection"
+          },
+          {
+            "plane": "cloud",
+            "fixture": "cloud_tfc_variable_injection_ci_suppressed"
+          }
+        ]
+      },
+      {
+        "id": "unconstrained-deleg-tgt",
+        "state": "closed",
+        "techniques": [
+          "T1558"
+        ],
+        "detection": "unconstrained-deleg-4624",
+        "rules": [
+          "unconstrained_delegation_4624"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "unconstrained-deleg-4624"
+          }
+        ]
+      },
+      {
+        "id": "valid-accounts-cloud",
+        "state": "unproven",
+        "techniques": [
+          "T1078.004"
+        ],
+        "detection": "valid-accounts-signin",
+        "rules": [
+          "detections/siem/sentinel/entra_valid_accounts_signin.yaml"
+        ],
+        "why": "Sentinel analytics rule — KQL, no replay plane in this repo"
+      },
+      {
+        "id": "vault-approle-backdoor",
+        "state": "closed",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "vault-approle-audit",
+        "rules": [
+          "vault_approle_backdoor"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_vault_approle_backdoor"
+          }
+        ]
+      },
+      {
+        "id": "vault-audit-disable",
+        "state": "closed",
+        "techniques": [
+          "T1685"
+        ],
+        "detection": "vault-audit-device-audit",
+        "rules": [
+          "vault_audit_device_disabled"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_vault_audit_device_disabled"
+          }
+        ]
+      },
+      {
+        "id": "vault-secret-exfil",
+        "state": "closed",
+        "techniques": [
+          "T1555"
+        ],
+        "detection": "vault-secret-read-audit",
+        "rules": [
+          "vault_bulk_secret_read"
+        ],
+        "proof": [
+          {
+            "plane": "cloud",
+            "fixture": "cloud_vault_bulk_secret_read"
+          }
+        ]
+      },
+      {
+        "id": "web-service-c2-telegram",
+        "state": "undetected",
+        "techniques": [
+          "T1102.002"
+        ],
+        "detection": "web-service-c2-beacon"
+      },
+      {
+        "id": "wmi-subscription",
+        "state": "closed",
+        "techniques": [
+          "T1546.003"
+        ],
+        "detection": "wmi-subscription-sysmon",
+        "rules": [
+          "wmi_event_subscription_consumer"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "wmi-consumer-20"
+          },
+          {
+            "plane": "sigma",
+            "fixture": "wmi-consumer-20-activescript"
+          }
+        ]
+      },
+      {
+        "id": "wmiexec-impacket",
+        "state": "closed",
+        "techniques": [
+          "T1047"
+        ],
+        "detection": "wmiexec-4688",
+        "rules": [
+          "wmiexec_wmiprvse_child_4688"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "wmiexec-4688"
+          }
+        ]
+      }
+    ]
+  }
 }

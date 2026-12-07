@@ -79,6 +79,7 @@ from the code they describe.
 | Start here | `/start-here` | A five-minute tour for recruiters and hiring managers |
 | Getting started | `/getting-started` | Per-platform install guide |
 | Architecture | `/architecture` | The layer model, subtree rationale, the loader, deep dives |
+| Coverage scoreboard | `/scoreboard` | Every htpx attack on an ATT&CK matrix: its rule in Defense and whether a replay fixture proves it fires, plus a Navigator layer |
 | Docs hub | `/docs` | Concepts, guides, reference, and a generated page per repo |
 | Changelog | `/changelog` | A mirror of each repo's `CHANGELOG.md` |
 
@@ -143,7 +144,7 @@ repos into `src/data/`:
 | `generated.json` | `collect-metrics.mjs` | the twelve dotfiles repos |
 | `snippets.json` | `collect-snippets.mjs` | eight curated files across six of them |
 | `corpus.json` | `collect-corpus.mjs` | `htpx` |
-| `coverage.json` | `collect-coverage.mjs` | `dotfiles-Defense` |
+| `coverage.json` | `collect-coverage.mjs` | `dotfiles-Defense` (Sigma rules + `detections/PURPLE-LOOP.md`) |
 
 Regenerate and commit whenever a source repo changes — run all four, not just one, or
 the untouched files quietly fall behind:

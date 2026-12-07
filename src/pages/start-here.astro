@@ -12,6 +12,7 @@ import { metrics } from '../data/metrics';
 import corpus from '../data/corpus.json';
 import coverage from '../data/coverage.json';
 import { withBase } from '../lib/url';
+import { loop } from '../lib/scoreboard';
 
 const gh = 'https://github.com/dotgibson';
 
@@ -55,7 +56,7 @@ const proofs = [
   {
     tone: 'purple',
     title: 'ATT&CK mapping',
-    body: `${corpus.totalPairs} attacks, each paired with the detection that should fire, across ${corpus.techniqueCount} techniques and ${corpus.tacticCount} tactics. The pairs are the source for both the Offense cheatsheets and the Purple page on this site.`,
+    body: `${corpus.totalPairs} attacks, each paired with the detection that should fire, across ${corpus.techniqueCount} techniques and ${corpus.tacticCount} tactics. The pairs are the source for both the Offense cheatsheets and the Purple page on this site${loop ? `; ${loop.counts.closed} of them are proven end-to-end by a replay fixture` : ''}.`,
   },
   {
     tone: 'green',
@@ -68,10 +69,10 @@ const proofs = [
 const looks = [
   {
     mins: '2 min',
-    title: 'The purple corpus',
-    href: withBase('/purple'),
+    title: 'The coverage scoreboard',
+    href: withBase('/scoreboard'),
     external: false,
-    body: 'Every attack beside the detection it trips, filterable by platform, generated straight from htpx and the Defense rules. This is the one table that sums up the project.',
+    body: 'Every attack on an ATT&CK matrix, coloured by whether its detection is proven to fire by a replay fixture, with the full attack → rule → proof trace one click away. This is the one picture that sums up the project.',
   },
   {
     mins: '2 min',
