@@ -110,6 +110,7 @@ export const nav = [
       { label: "Architecture", href: "/architecture" },
       { label: "Docs", href: "/docs" },
       { label: "Purple", href: "/purple" },
+      { label: "Scoreboard", href: "/scoreboard" },
     ],
   },
 ] as const;
