@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05",
+  "generatedAt": "2026-12-06",
   "generatedFrom": {
     "clean": true,
     "repos": {
@@ -22,13 +22,13 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "bd3736ed62caa4722d2a2f15a537a1e872366a21",
+        "commit": "c159a0932c0db9083bc86cdf83cd8db98b6995d2",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "e5e7d83b62f2df78eb6db1f149a0d3b84be87e39",
+        "commit": "4afeb4473e978833a211639e7e1aace805164240",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -687,6 +687,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "bootstrap.sh wired the field references and the prefix + e popup twice. The bootstrap_wire_pre_loader block that links ~/hacktheplanet/exploitdev/evasion/ ippsec, the companion and tmux-eng.sh was duplicated (harmless — blib_link is idempotent — but misleading). Collapsed to one block, which now also links ~/ad.",
+              "kind": "fix"
+            },
+            {
               "text": "aliases.md now gives an override location that works (#348). It told you to override $ENGAGEMENTS_DIR and the other data paths in 99-local.zsh. But this stage applies their := defaults at band 85, and 99-local.zsh loads at band 95, so the override came too late for anything the stage had already used. The doc now names ~/.zshenv or the environment. It also offered hethttp as its example of an unguarded helper, yet hethttp checks for python3 and refuses to serve from inside a git work tree unless HETHTTP_FORCE=1 is set. Its row now says so, and the example is lhost/ttyup. CLAUDE.md says twelve repos, not eleven.",
               "kind": "config"
             },
@@ -939,6 +943,14 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Lab-in-a-box: practice-box workspaces for daily HTB/cert prep. mklab <box> [target] [platform] creates a workspace under a new $LABS_DIR (default ~/labs, kept separate from $ENGAGEMENTS_DIR so client and practice data never share a tree) and seeds the single target into scope/scope.txt, so the scope guard passes that box with no edit while still failing closed for anything else. It also seeds a cert-tagged write-up scaffold from the new offensive/templates/writeup.md. labs is the fzf switcher (the practice twin of eng). vpnup [profile] / vpndown bring the HTB/PG OpenVPN tunnel up (reading $ATTACKBOX_VPN) and down, waiting for the tun and printing your attack IP. labbox wraps the attackbox launcher at the lab tree with --vpn under its own container name, so a lab box and a client box run side by side. All of it rides the existing $ENGAGEMENT machinery (scope guard, note, nmapsweep, mkreport). openvpn and attackbox added to install/tools.lst; labs/ added to .gitignore as a backstop.",
+              "kind": "fix"
+            },
+            {
+              "text": "AD & Entra ID attack-path field reference (ad). A fifth vim-folded reference, offensive/activedirectory (symlinked to ~/ad): recon → AS-REP/Kerberoast → ACL/DACL abuse → Shadow Credentials & delegation (constrained, RBCD) → AD CS ESC1–16 → NTLM relay & coercion → on-host credential access/DCSync → lateral/tickets → domain/forest trusts → the Entra/M365 tenant layer (device-code, PRT/token abuse, ROADtools). The flat superset that gathers the AD slice hacktheplanet and the companion corpus cover piecemeal; cross-links the companion ids and PURPLE-TEAM.md.",
+              "kind": "security"
+            },
             {
               "text": "The attack box image. image/Containerfile builds Kali rolling + dotfiles-Debian + this layer into one OCI image, published to ghcr.io/dotgibson/attackbox as slim (shell, references, scope guard, mkreport with its PDF toolchain, VPN clients, a small recon kit) and full (+ bootstrap.sh --install). Both stages call the repos' own bootstraps, so the image cannot drift from a bare-metal install. Runs as an unprivileged op user; zsh and nvim plugins are pre-fetched so the box works offline from the first prompt. image/attackbox is a host launcher for macOS, WSL and Linux (docker or podman: engagement mount, persistent history, --vpn, --host-net, -p, join a running box); attackbox-wire wires a distrobox home. test/check-image.sh (make image-test) runs the scope-guard and report gates inside the image, proves the real nmap refuses an out-of-scope target, and checks the build-time CA did not ship. .github/workflows/image.yml builds on native amd64 and arm64 runners, smoke-tests each, and on release tags, weekly and on demand publishes a manifest signed with cosign and carrying SBOM and SLSA provenance.",
               "kind": "fix"
@@ -1382,6 +1394,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Purple-loop harness — detections/purple-loop.sh + generated detections/PURPLE-LOOP.md. Closes the purple loop in one artifact: one row per htpx attack, traced the whole way round — attack → the detection it pairs with → the rule here that implements it → the replay fixture that proves the rule fires. It is a *join* of three things already in the tree (the red→blue pairing from the pinned corpus, the blue→rule claim from HTPX-COVERAGE.md, and the rule→proof manifests under docker/validation/), so it defines no new notion of a claim — the same concern check-htpx-pairing.sh documents. Each attack is classed *closed* (proven to fire), *claimed-but-unproven* (a detection exists but no replay fires it — the Sentinel/ Splunk analytics), *no detection here* (out of scope by design) or *declared unpaired upstream*. At the v3.3.0 pin: 96 of 103 pairable attacks proven end-to-end (93%). Drift- gated by sigma.yml and make htpx (--check), regenerated with make purple-loop; --run <attack> fires an attack's proof fixtures through the real validation runners (the three runners gained an overridable MANIFEST so a filtered subset can run with no copied logic), and --plan prints what it would fire. Tests in tests/test-purple-loop.sh (18 checks). The roadmap's purple-loop item.",
+              "kind": "fix"
+            },
             {
               "text": "dc_account_pkinit_non_dc_4768 — the ESC8 end state DEFENSE-METHODOLOGY.md recorded as an open gap. A 4768 for a domain controller's machine account with certificate pre-authentication (PreAuthType 16, PKINIT) from a client address that is not a DC. The invariant is that a DC's own account should only ever obtain a TGT from a DC address; a certificate issued to DC01$ and used from a member server is the coercion → relay → CA web enrollment chain reaching its goal, and the 4662 pair cannot see it (dcsync_replication_4662 drops $ subjects, dcsync_non_dc_machine_account_4662 allowlists the real DCs, and 4662 has no source address). Tagged T1649 only: the event is the certificate being used as a credential, not the DCSync that follows. experimental, high, with two DEPLOY-REQUIRED lists — the DC accounts in the selection (inert until filled, the unconstrained_delegation_4624 caveat) and the DC addresses in filter_dc_sources. Its false-positive profile is unmeasured: the lab has captured no DC-account PKINIT, so the falsepositives (RODCs, re-addressed DCs, DC-to-DC Kerberos through a load balancer, machine-certificate PKINIT on a DC) are stated as hypotheses to check, and the methodology now says the logon side is written and stays experimental until a lab run measures them. TP + TN fixtures are vendor-documented from Microsoft's 4768 reference; the certificate values are synthetic.",
               "kind": "security"
@@ -2061,6 +2077,14 @@
       "repo": "dotfiles-Offense",
       "version": "Unreleased",
       "category": "Fixed",
+      "kind": "fix",
+      "text": "bootstrap.sh wired the field references and the prefix + e popup twice. The bootstrap_wire_pre_loader block that links ~/hacktheplanet/exploitdev/evasion/ ippsec, the companion and tmux-eng.sh was duplicated (harmless — blib_link is idempotent — but misleading). Collapsed to one block, which now also links ~/ad.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
       "kind": "config",
       "text": "aliases.md now gives an override location that works (#348). It told you to override $ENGAGEMENTS_DIR and the other data paths in 99-local.zsh. But this stage applies their := defaults at band 85, and 99-local.zsh loads at band 95, so the override came too late for anything the stage had already used. The doc now names ~/.zshenv or the environment. It also offered hethttp as its example of an unguarded helper, yet hethttp checks for python3 and refuses to serve from inside a git work tree unless HETHTTP_FORCE=1 is set. Its row now says so, and the example is lhost/ttyup. CLAUDE.md says twelve repos, not eleven.",
       "core": false
@@ -2551,6 +2575,22 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "fix",
+      "text": "Lab-in-a-box: practice-box workspaces for daily HTB/cert prep. mklab <box> [target] [platform] creates a workspace under a new $LABS_DIR (default ~/labs, kept separate from $ENGAGEMENTS_DIR so client and practice data never share a tree) and seeds the single target into scope/scope.txt, so the scope guard passes that box with no edit while still failing closed for anything else. It also seeds a cert-tagged write-up scaffold from the new offensive/templates/writeup.md. labs is the fzf switcher (the practice twin of eng). vpnup [profile] / vpndown bring the HTB/PG OpenVPN tunnel up (reading $ATTACKBOX_VPN) and down, waiting for the tun and printing your attack IP. labbox wraps the attackbox launcher at the lab tree with --vpn under its own container name, so a lab box and a client box run side by side. All of it rides the existing $ENGAGEMENT machinery (scope guard, note, nmapsweep, mkreport). openvpn and attackbox added to install/tools.lst; labs/ added to .gitignore as a backstop.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "security",
+      "text": "AD & Entra ID attack-path field reference (ad). A fifth vim-folded reference, offensive/activedirectory (symlinked to ~/ad): recon → AS-REP/Kerberoast → ACL/DACL abuse → Shadow Credentials & delegation (constrained, RBCD) → AD CS ESC1–16 → NTLM relay & coercion → on-host credential access/DCSync → lateral/tickets → domain/forest trusts → the Entra/M365 tenant layer (device-code, PRT/token abuse, ROADtools). The flat superset that gathers the AD slice hacktheplanet and the companion corpus cover piecemeal; cross-links the companion ids and PURPLE-TEAM.md.",
       "core": false
     },
     {
@@ -3375,6 +3415,14 @@
       "category": "Changed",
       "kind": "fix",
       "text": "Four proposals from the same review were declined, in the rules themselves. A decline that lives only in an issue gets re-proposed next cycle. sudo_root_shell keeps comm and its interpreter list: exe resolves symlinks, so an exe|endswith list silently loses hosts where /bin/sh is dash or python3 is python3.14, and dropping the list turns a detection into a log of every command run through sudo — the GTFOBins escapes it is accused of missing exec a listed shell as a child and are caught there. k8s_clusteradmin_binding does not gain verb: [escalate, bind]: those are RBAC authorization verbs, never the verb of an audit event, so the selection would match nothing while reading as coverage. jenkins_job_backdoor does not add config.xml: the Audit Trail plugin's default pattern does not log it, and the logged line carries no HTTP method, so the branch could not separate the malicious POST from the routine GET. jenkins_api_token_created keeps no filter block: this corpus has no verified Jenkins actor field, and inventing one produces a filter that passes its own fixture and matches nothing in production — the hazard fixture-provenance.tsv exists to expose.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "fix",
+      "text": "Purple-loop harness — detections/purple-loop.sh + generated detections/PURPLE-LOOP.md. Closes the purple loop in one artifact: one row per htpx attack, traced the whole way round — attack → the detection it pairs with → the rule here that implements it → the replay fixture that proves the rule fires. It is a *join* of three things already in the tree (the red→blue pairing from the pinned corpus, the blue→rule claim from HTPX-COVERAGE.md, and the rule→proof manifests under docker/validation/), so it defines no new notion of a claim — the same concern check-htpx-pairing.sh documents. Each attack is classed *closed* (proven to fire), *claimed-but-unproven* (a detection exists but no replay fires it — the Sentinel/ Splunk analytics), *no detection here* (out of scope by design) or *declared unpaired upstream*. At the v3.3.0 pin: 96 of 103 pairable attacks proven end-to-end (93%). Drift- gated by sigma.yml and make htpx (--check), regenerated with make purple-loop; --run <attack> fires an attack's proof fixtures through the real validation runners (the three runners gained an overridable MANIFEST so a filtered subset can run with no copied logic), and --plan prints what it would fire. Tests in tests/test-purple-loop.sh (18 checks). The roadmap's purple-loop item.",
       "core": false
     },
     {
