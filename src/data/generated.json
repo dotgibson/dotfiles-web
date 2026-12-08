@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "7cda5ef2cec94c7acdbf1063b2ad730eb1d1842c",
+        "commit": "4a0f10028cec0ba5021e3de5426522557c13e577",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,13 +22,13 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "c159a0932c0db9083bc86cdf83cd8db98b6995d2",
+        "commit": "3b1978ebeefc5108a5dacb22441d5d6fd2635c24",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "4afeb4473e978833a211639e7e1aace805164240",
+        "commit": "b759168ce769dd6b77397e4b66e5a588c8502d4b",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -58,7 +58,7 @@
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "f0650c07fab428365656a2237c2f34d87d325d76",
+        "commit": "538607757e1f4d033b8aa42d677a100b6a163492",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -952,6 +952,10 @@
           "category": "Added",
           "items": [
             {
+              "text": "C2 quick-start pack: Sliver + AdaptixC2 team servers in one verb. c2up [sliver|adaptix] stands a C2 team server up inside the active engagement ($ENGAGEMENT/c2/<fw>/), logged and PID-tracked, and seeds its listener-profile starting points from the new offensive/templates/c2/ (sliver-listeners.sliver, adaptix-profile.json, adaptix-listener-{http,smb}.json); c2down [sliver|adaptix|all] tears it back down. Guarded by new HAVE_SLIVERSRV / HAVE_ADAPTIX probes (sliver-server, adaptixserver added to install/tools.lst); not scope-guarded, since a listener binds an interface and takes no target. A sixth vim-folded field reference, offensive/c2 (opener c2, symlinked ~/c2), covers channel choice, the per-framework quick-starts and listener-profile OPSEC, and cross-links the paired htpx C2 entries. The AdaptixC2 SMB named-pipe beacon (egress-less internal C2) is the channel the purple-loop proves end-to-end via htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe.",
+              "kind": "feature"
+            },
+            {
               "text": "Lab-in-a-box: practice-box workspaces for daily HTB/cert prep. mklab <box> [target] [platform] creates a workspace under a new $LABS_DIR (default ~/labs, kept separate from $ENGAGEMENTS_DIR so client and practice data never share a tree) and seeds the single target into scope/scope.txt, so the scope guard passes that box with no edit while still failing closed for anything else. It also seeds a cert-tagged write-up scaffold from the new offensive/templates/writeup.md. labs is the fzf switcher (the practice twin of eng). vpnup [profile] / vpndown bring the HTB/PG OpenVPN tunnel up (reading $ATTACKBOX_VPN) and down, waiting for the tun and printing your attack IP. labbox wraps the attackbox launcher at the lab tree with --vpn under its own container name, so a lab box and a client box run side by side. All of it rides the existing $ENGAGEMENT machinery (scope guard, note, nmapsweep, mkreport). openvpn and attackbox added to install/tools.lst; labs/ added to .gitignore as a backstop.",
               "kind": "fix"
             },
@@ -1402,6 +1406,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "SMB-named-pipe C2 beacon detection — the host-plane half of the C2 quick-start pack. detections/sigma/command_and_control/smb_beacon_named_pipe_sysmon_17_18.yml (the first rule under a new command_and_control/ tactic directory) reads Sysmon PipeEvent 17/18 for the default Cobalt-Strike-lineage beacon pipe names (postex_/msagent_/status_/MSSE-) that AdaptixC2 and other CS-derived SMB/TCP beacons reuse out of the box — the egress-less, peer-linked C2 channel. Pairs with htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe. It is deliberately the one IOC-shaped rule in the corpus: default pipe names are the highest-fidelity *start* and an operator defeats them with a custom name in the listener profile, so the rule's own description and falsepositives say so, and the durable topology signal is left to the 5145/proxy plane the blue entry describes. detections/sysmon/sysmonconfig-detection-lab.xml gains the four pipe-name patterns (or the rule sees nothing), with TP/TN replay fixtures under docker/validation/sigma-fixtures/ (rule fires on the default names, stays silent on benign near-misses). The two fixtures sit at unverified in fixture-provenance.tsv until a beacon is filmed on the lab (dotfiles-Offense c2up adaptix). SIEM, navigator coverage and the methodology map are regenerated/updated alongside. The htpx-pinned side (coverage roll-up, purple-loop closure) follows the next htpx.pin bump.",
+              "kind": "fix"
+            },
             {
               "text": "Purple-loop harness — detections/purple-loop.sh + generated detections/PURPLE-LOOP.md. Closes the purple loop in one artifact: one row per htpx attack, traced the whole way round — attack → the detection it pairs with → the rule here that implements it → the replay fixture that proves the rule fires. It is a *join* of three things already in the tree (the red→blue pairing from the pinned corpus, the blue→rule claim from HTPX-COVERAGE.md, and the rule→proof manifests under docker/validation/), so it defines no new notion of a claim — the same concern check-htpx-pairing.sh documents. Each attack is classed *closed* (proven to fire), *claimed-but-unproven* (a detection exists but no replay fires it — the Sentinel/ Splunk analytics), *no detection here* (out of scope by design) or *declared unpaired upstream*. At the v3.3.0 pin: 96 of 103 pairable attacks proven end-to-end (93%). Drift- gated by sigma.yml and make htpx (--check), regenerated with make purple-loop; --run <attack> fires an attack's proof fixtures through the real validation runners (the three runners gained an overridable MANIFEST so a filtered subset can run with no copied logic), and --plan prints what it would fire. Tests in tests/test-purple-loop.sh (18 checks). The roadmap's purple-loop item.",
               "kind": "fix"
@@ -2605,6 +2613,14 @@
       "repo": "dotfiles-Offense",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "feature",
+      "text": "C2 quick-start pack: Sliver + AdaptixC2 team servers in one verb. c2up [sliver|adaptix] stands a C2 team server up inside the active engagement ($ENGAGEMENT/c2/<fw>/), logged and PID-tracked, and seeds its listener-profile starting points from the new offensive/templates/c2/ (sliver-listeners.sliver, adaptix-profile.json, adaptix-listener-{http,smb}.json); c2down [sliver|adaptix|all] tears it back down. Guarded by new HAVE_SLIVERSRV / HAVE_ADAPTIX probes (sliver-server, adaptixserver added to install/tools.lst); not scope-guarded, since a listener binds an interface and takes no target. A sixth vim-folded field reference, offensive/c2 (opener c2, symlinked ~/c2), covers channel choice, the per-framework quick-starts and listener-profile OPSEC, and cross-links the paired htpx C2 entries. The AdaptixC2 SMB named-pipe beacon (egress-less internal C2) is the channel the purple-loop proves end-to-end via htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "fix",
       "text": "Lab-in-a-box: practice-box workspaces for daily HTB/cert prep. mklab <box> [target] [platform] creates a workspace under a new $LABS_DIR (default ~/labs, kept separate from $ENGAGEMENTS_DIR so client and practice data never share a tree) and seeds the single target into scope/scope.txt, so the scope guard passes that box with no edit while still failing closed for anything else. It also seeds a cert-tagged write-up scaffold from the new offensive/templates/writeup.md. labs is the fzf switcher (the practice twin of eng). vpnup [profile] / vpndown bring the HTB/PG OpenVPN tunnel up (reading $ATTACKBOX_VPN) and down, waiting for the tun and printing your attack IP. labbox wraps the attackbox launcher at the lab tree with --vpn under its own container name, so a lab box and a client box run side by side. All of it rides the existing $ENGAGEMENT machinery (scope guard, note, nmapsweep, mkreport). openvpn and attackbox added to install/tools.lst; labs/ added to .gitignore as a backstop.",
       "core": false
@@ -3439,6 +3455,14 @@
       "category": "Changed",
       "kind": "fix",
       "text": "Four proposals from the same review were declined, in the rules themselves. A decline that lives only in an issue gets re-proposed next cycle. sudo_root_shell keeps comm and its interpreter list: exe resolves symlinks, so an exe|endswith list silently loses hosts where /bin/sh is dash or python3 is python3.14, and dropping the list turns a detection into a log of every command run through sudo — the GTFOBins escapes it is accused of missing exec a listed shell as a child and are caught there. k8s_clusteradmin_binding does not gain verb: [escalate, bind]: those are RBAC authorization verbs, never the verb of an audit event, so the selection would match nothing while reading as coverage. jenkins_job_backdoor does not add config.xml: the Audit Trail plugin's default pattern does not log it, and the logged line carries no HTTP method, so the branch could not separate the malicious POST from the routine GET. jenkins_api_token_created keeps no filter block: this corpus has no verified Jenkins actor field, and inventing one produces a filter that passes its own fixture and matches nothing in production — the hazard fixture-provenance.tsv exists to expose.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "fix",
+      "text": "SMB-named-pipe C2 beacon detection — the host-plane half of the C2 quick-start pack. detections/sigma/command_and_control/smb_beacon_named_pipe_sysmon_17_18.yml (the first rule under a new command_and_control/ tactic directory) reads Sysmon PipeEvent 17/18 for the default Cobalt-Strike-lineage beacon pipe names (postex_/msagent_/status_/MSSE-) that AdaptixC2 and other CS-derived SMB/TCP beacons reuse out of the box — the egress-less, peer-linked C2 channel. Pairs with htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe. It is deliberately the one IOC-shaped rule in the corpus: default pipe names are the highest-fidelity *start* and an operator defeats them with a custom name in the listener profile, so the rule's own description and falsepositives say so, and the durable topology signal is left to the 5145/proxy plane the blue entry describes. detections/sysmon/sysmonconfig-detection-lab.xml gains the four pipe-name patterns (or the rule sees nothing), with TP/TN replay fixtures under docker/validation/sigma-fixtures/ (rule fires on the default names, stays silent on benign near-misses). The two fixtures sit at unverified in fixture-provenance.tsv until a beacon is filmed on the lab (dotfiles-Offense c2up adaptix). SIEM, navigator coverage and the methodology map are regenerated/updated alongside. The htpx-pinned side (coverage roll-up, purple-loop closure) follows the next htpx.pin bump.",
       "core": false
     },
     {

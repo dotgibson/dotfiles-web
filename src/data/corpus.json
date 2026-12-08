@@ -3,16 +3,16 @@
   "generatedFrom": {
     "repo": "htpx",
     "path": "entries",
-    "commit": "9b287d40a8b57e396540abc374a92e9de47091f7"
+    "commit": "863a7c2157aee7d4464a839d78537981ff409e19"
   },
-  "totalPairs": 107,
+  "totalPairs": 109,
   "groupCount": 16,
-  "techniqueCount": 75,
+  "techniqueCount": 76,
   "tacticCount": 13,
   "groups": [
     {
       "label": "On-prem AD / Windows",
-      "count": 47
+      "count": 49
     },
     {
       "label": "Cloud IAM (Entra · AWS · GCP)",
@@ -255,6 +255,17 @@
       ]
     },
     {
+      "id": "adaptix-smb-beacon",
+      "attack": "Egress-less internal C2 over an SMB named pipe (AdaptixC2 / Cobalt Strike SMB beacon)",
+      "detection": "Detect SMB-named-pipe C2 — pipe creation + peer-to-peer 445 (Sysmon 17/18)",
+      "group": "On-prem AD / Windows",
+      "phase": "Command & Control",
+      "tactic": "TA0011",
+      "techniques": [
+        "T1090.001"
+      ]
+    },
+    {
       "id": "golden-ticket",
       "attack": "Golden Ticket (forge a TGT from the krbtgt hash)",
       "detection": "Detect Golden Ticket (4769 with no preceding 4768)",
@@ -274,6 +285,17 @@
       "tactic": "TA0006",
       "techniques": [
         "T1552.006"
+      ]
+    },
+    {
+      "id": "adaptix-http-beacon",
+      "attack": "HTTP(S) beacon with a shaped profile (AdaptixC2 BeaconHTTP)",
+      "detection": "Detect HTTP C2 by default/unprofiled listener artifacts + rare destination (proxy)",
+      "group": "On-prem AD / Windows",
+      "phase": "Command & Control",
+      "tactic": "TA0011",
+      "techniques": [
+        "T1071.001"
       ]
     },
     {
