@@ -3,13 +3,13 @@
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "4afeb4473e978833a211639e7e1aace805164240"
+    "commit": "b759168ce769dd6b77397e4b66e5a588c8502d4b"
   },
-  "ruleCount": 126,
-  "documentCount": 150,
-  "techniqueCount": 90,
+  "ruleCount": 127,
+  "documentCount": 151,
+  "techniqueCount": 91,
   "tacticCount": 6,
-  "logsourceCount": 25,
+  "logsourceCount": 26,
   "tactics": [
     {
       "id": "TA0002",
@@ -264,6 +264,13 @@
         "ldap_recon_property_reads_4662",
         "ldap_recon_search_filter_1644",
         "sharphound_ldap_sweep_4662"
+      ]
+    },
+    {
+      "id": "T1090.001",
+      "rules": 1,
+      "ruleNames": [
+        "smb_beacon_named_pipe_sysmon_17_18"
       ]
     },
     {
@@ -778,6 +785,13 @@
       "rules": 2
     },
     {
+      "dir": "command_and_control",
+      "products": [
+        "windows"
+      ],
+      "rules": 1
+    },
+    {
       "dir": "credential_access",
       "products": [
         "windows"
@@ -936,14 +950,14 @@
     "path": "detections/PURPLE-LOOP.md",
     "corpus": {
       "repo": "dotgibson/htpx",
-      "commit": "d669f892000d",
-      "version": "v3.3.0"
+      "commit": "863a7c2157ae",
+      "version": "3.4.0+2 commits (untagged: adaptix-c2 pairs, htpx#152"
     },
-    "attackCount": 108,
+    "attackCount": 110,
     "counts": {
-      "closed": 96,
+      "closed": 97,
       "unproven": 7,
-      "undetected": 4,
+      "undetected": 5,
       "unpaired": 1
     },
     "provenPct": 93,
@@ -966,6 +980,31 @@
           {
             "plane": "sigma",
             "fixture": "account-access-removal-4725-outside-window"
+          }
+        ]
+      },
+      {
+        "id": "adaptix-http-beacon",
+        "state": "undetected",
+        "techniques": [
+          "T1071.001"
+        ],
+        "detection": "http-c2-default-profile"
+      },
+      {
+        "id": "adaptix-smb-beacon",
+        "state": "closed",
+        "techniques": [
+          "T1090.001"
+        ],
+        "detection": "smb-beacon-namedpipe",
+        "rules": [
+          "smb_beacon_named_pipe_sysmon_17_18"
+        ],
+        "proof": [
+          {
+            "plane": "sigma",
+            "fixture": "smb-beacon-named-pipe"
           }
         ]
       },
