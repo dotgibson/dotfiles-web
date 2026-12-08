@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-08",
   "generatedFrom": {
     "repo": "dotfiles-core",
     "path": "theme/palette.toml",
-    "commit": "6b9a3508d22b968951b65a7c737631022cdb50ae",
+    "commit": "7cda5ef2cec94c7acdbf1063b2ad730eb1d1842c",
     "branch": "main",
     "defaultBranch": "main",
     "dirty": false,
@@ -13,7 +13,7 @@
   "style": "storm",
   "source": {
     "plugin": "folke/tokyonight.nvim",
-    "commit": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6"
+    "commit": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89"
   },
   "colors": {
     "bg": "#24283b",
