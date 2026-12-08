@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-08",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "6b9a3508d22b968951b65a7c737631022cdb50ae",
+        "commit": "7cda5ef2cec94c7acdbf1063b2ad730eb1d1842c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,7 +16,7 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "ee8680772b1601e48acbedaaa310f0fcf70cfda1",
+        "commit": "b059725f012df25026168a1ff514583119554c13",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -40,7 +40,7 @@
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "12d840c9cb39f80dfa8e5aa8b059c79ffd8c1a88",
+        "commit": "477e8f0f1f5125abbebf774ab3a2cb41dc03fad9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,7 +52,7 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "8553cee6332a29aeed672148c6253b9f9f75246f",
+        "commit": "5f66d0c7794e24c94efdb0e9048bc766ce21b75f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -64,7 +64,7 @@
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "c1b155a5186abf8dafd81813e5033d9ebec16389",
+        "commit": "7aaf7d352b04332e07faffc3e9013ce06a5036ec",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -357,6 +357,14 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "psmux: drag, double-click and triple-click copy work again. mouse-selection and pwsh-mouse-selection were both off, which left no mouse copy inside psmux: psmux drew no selection, and Windows Terminal passes every unshifted click to psmux. Both are now on: a drag copies on release, double-click takes a word, triple-click a line, clipped to the pane. nvim, lazygit and htop keep their own mouse, because psmux only selects in panes that did not ask for mouse tracking. Shift+drag still gives Windows Terminal's own selection, inside nvim too.",
+              "kind": "fix"
+            },
+            {
+              "text": "psmux: G in copy mode goes to the bottom. Every psmux release up to 3.4.0 scrolls the view on history-bottom but leaves the copy cursor where it was, so G did nothing and gg V G y could not select the whole history. G is rebound to a long cursor-down run until a psmux release ships upstream's fix (psmux/psmux#1124).",
+              "kind": "fix"
+            },
             {
               "text": "The three sync bots go red when they cannot mint the fleet App token. nvim-sync, starship-sync and theme-sync already warned (#269) when the mint was skipped or failed, but a warning on a green scheduled run reaches nobody: the PR they then open with GITHUB_TOKEN gets no CI and sits BLOCKED, as #265 did. Each bot now ends with a step that fails the run in that case, after the PR step, so the PR still opens for a manual nudge. The error says whether the org secret/variable is not shared with this repo or the App is not installed on it. The same step closes dotfiles-core's and dotfiles-nvim's freshness.yml.",
               "kind": "security"
@@ -1991,6 +1999,22 @@
       "category": "Changed",
       "kind": "feature",
       "text": "The three sync bots are one workflow, vendor-sync.yml. nvim-sync.yml, starship-sync.yml and theme-sync.yml were ~190 lines each and differed only in the script they ran, the paths they judged, the runner and the PR wording. They are now three rows of one matrix, about 190 lines in total, with the same branches (automation/{nvim,starship,theme}-sync), PR titles, App-token handling and red-on-no-token step. All three rows run on Tuesdays at 08:00 UTC instead of a day apart. The .ps1 scripts are unchanged apart from comments naming the new file.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "psmux: drag, double-click and triple-click copy work again. mouse-selection and pwsh-mouse-selection were both off, which left no mouse copy inside psmux: psmux drew no selection, and Windows Terminal passes every unshifted click to psmux. Both are now on: a drag copies on release, double-click takes a word, triple-click a line, clipped to the pane. nvim, lazygit and htop keep their own mouse, because psmux only selects in panes that did not ask for mouse tracking. Shift+drag still gives Windows Terminal's own selection, inside nvim too.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "psmux: G in copy mode goes to the bottom. Every psmux release up to 3.4.0 scrolls the view on history-bottom but leaves the copy cursor where it was, so G did nothing and gg V G y could not select the whole history. G is rebound to a long cursor-down run until a psmux release ships upstream's fix (psmux/psmux#1124).",
       "core": false
     },
     {
