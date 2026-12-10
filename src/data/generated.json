@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "a042202e859418f53aef8be1acf9cd4ae1e342ea",
+        "commit": "1ff55696c9bc611df31a04c4accc960ced4b8efa",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "3b1978ebeefc5108a5dacb22441d5d6fd2635c24",
+        "commit": "975c5e37760afb16ce58d92043fc49d0a28854b0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.18.0",
+    "current": "v7.18.1",
     "channels": [
+      "v7.18.1",
       "v7.18.0",
       "v7.17.0",
-      "v7.16.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.18.0",
+    "coreVersion": "7.18.1",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.18.0",
         "carried": "7.18.0",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.18.0",
+    "version": "7.18.1",
     "sourcedModules": 14,
     "zshLoc": 7533,
     "gitAliases": 57,
@@ -187,6 +187,22 @@
     {
       "repo": "dotfiles-core",
       "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.1",
+      "date": "2026-12-10",
       "groups": [
         {
           "category": "Fixed",
@@ -331,22 +347,6 @@
             {
               "text": "The temporary ubuntu-26.04 audit leg is gone. ubuntu-latest now resolves to Ubuntu 26.04 (the audit (ubuntu-latest) job of main's 2026-12-01 ci.yml run reports 26.04.1 LTS), so the extra leg only duplicated the required one. ci.yml's audit matrix is back to ubuntu-latest and macos-latest, and .github/actionlint.yaml is deleted, since the ubuntu-26.04 label was its only entry. The luacheck cache key keeps matrix.os, so the cache is not busted for nothing (#1201).",
               "kind": "perf"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.16.0",
-      "date": "2026-10-14",
-      "groups": [
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "sync-core.sh refuses to vendor an unreleased commit. make sync defaults to main, so an ad-hoc run put one repo on a main tip no release pointed at (dotgibson/dotfiles-Arch#203, stamped v7.14.0-11-g200ebaa, 32 minutes before v7.15.0 was tagged): unreleased behaviour landed in one repo ahead of the fleet, core.version understated what core/ carried, and fleet-drift flagged it the next morning. The sync now classifies the resolved commit by the same alias-proof git describe it already stamps into core.lock and exits 1 unless the commit sits exactly at a vX.Y.Z tag. A tagless (greenfield) Core still syncs; a checkout that lacks the commit or its tags is told to fetch rather than called unreleased. The fan-out is unaffected (it passes the released SHA). SYNC_ALLOW_UNRELEASED=1 is the explicit, logged override. --dry-run refuses too, so a rehearsal says what the real run would.",
-              "kind": "config"
             }
           ]
         }
@@ -966,6 +966,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Operator MCP server. offensive/operator/operator-mcp.py exposes the engagement toolkit to an MCP client (Claude Code) over stdio — the agent-facing twin of the offensive.zsh helpers, with the same guards. Seven tools: htpx_search / htpx_get (read-only search + read of the ATT&CK-tagged red↔blue corpus), scope_show / scope_test (classify targets, never resolving DNS), engagement_status, note (append-only to $ENGAGEMENT/notes.md), and recon (runs a tool off a fixed allowlist — the set the scope guard wraps — only after scope-guard.py check clears every target in its argv). Fails closed: no active engagement disables note / recon, and recon takes an argv list, never a shell string, so there is no arbitrary-command tool. Stdlib-only (hand-rolled JSON-RPC, no mcp package), so it runs on a fresh Kali box. Gated by test/check-operator-mcp.sh (make operator, CI job operator-mcp), which proves an out-of-scope recon leaves a stub scanner on PATH unrun. See offensive/operator/README.md.",
+              "kind": "fix"
+            },
             {
               "text": "C2 quick-start pack: Sliver + AdaptixC2 team servers in one verb. c2up [sliver|adaptix] stands a C2 team server up inside the active engagement ($ENGAGEMENT/c2/<fw>/), logged and PID-tracked, and seeds its listener-profile starting points from the new offensive/templates/c2/ (sliver-listeners.sliver, adaptix-profile.json, adaptix-listener-{http,smb}.json); c2down [sliver|adaptix|all] tears it back down. Guarded by new HAVE_SLIVERSRV / HAVE_ADAPTIX probes (sliver-server, adaptixserver added to install/tools.lst); not scope-guarded, since a listener binds an interface and takes no target. A sixth vim-folded field reference, offensive/c2 (opener c2, symlinked ~/c2), covers channel choice, the per-framework quick-starts and listener-profile OPSEC, and cross-links the paired htpx C2 entries. The AdaptixC2 SMB named-pipe beacon (egress-less internal C2) is the channel the purple-loop proves end-to-end via htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe.",
               "kind": "feature"
@@ -2012,8 +2016,8 @@
       "repo": "dotfiles-core",
       "version": "Unreleased",
       "category": "Fixed",
-      "kind": "config",
-      "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
+      "kind": "fix",
+      "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
       "core": true
     },
     {
@@ -2630,6 +2634,14 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "fix",
+      "text": "Operator MCP server. offensive/operator/operator-mcp.py exposes the engagement toolkit to an MCP client (Claude Code) over stdio — the agent-facing twin of the offensive.zsh helpers, with the same guards. Seven tools: htpx_search / htpx_get (read-only search + read of the ATT&CK-tagged red↔blue corpus), scope_show / scope_test (classify targets, never resolving DNS), engagement_status, note (append-only to $ENGAGEMENT/notes.md), and recon (runs a tool off a fixed allowlist — the set the scope guard wraps — only after scope-guard.py check clears every target in its argv). Fails closed: no active engagement disables note / recon, and recon takes an argv list, never a shell string, so there is no arbitrary-command tool. Stdlib-only (hand-rolled JSON-RPC, no mcp package), so it runs on a fresh Kali box. Gated by test/check-operator-mcp.sh (make operator, CI job operator-mcp), which proves an out-of-scope recon leaves a stub scanner on PATH unrun. See offensive/operator/README.md.",
       "core": false
     },
     {
@@ -4498,6 +4510,15 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.18.1",
+      "date": "2026-12-10",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.18.0",
       "date": "2026-12-05",
       "category": "Added",
@@ -4692,15 +4713,6 @@
       "category": "Removed",
       "kind": "perf",
       "text": "The temporary ubuntu-26.04 audit leg is gone. ubuntu-latest now resolves to Ubuntu 26.04 (the audit (ubuntu-latest) job of main's 2026-12-01 ci.yml run reports 26.04.1 LTS), so the extra leg only duplicated the required one. ci.yml's audit matrix is back to ubuntu-latest and macos-latest, and .github/actionlint.yaml is deleted, since the ubuntu-26.04 label was its only entry. The luacheck cache key keeps matrix.os, so the cache is not busted for nothing (#1201).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.16.0",
-      "date": "2026-10-14",
-      "category": "Added",
-      "kind": "config",
-      "text": "sync-core.sh refuses to vendor an unreleased commit. make sync defaults to main, so an ad-hoc run put one repo on a main tip no release pointed at (dotgibson/dotfiles-Arch#203, stamped v7.14.0-11-g200ebaa, 32 minutes before v7.15.0 was tagged): unreleased behaviour landed in one repo ahead of the fleet, core.version understated what core/ carried, and fleet-drift flagged it the next morning. The sync now classifies the resolved commit by the same alias-proof git describe it already stamps into core.lock and exits 1 unless the commit sits exactly at a vX.Y.Z tag. A tagless (greenfield) Core still syncs; a checkout that lacks the commit or its tags is told to fetch rather than called unreleased. The fan-out is unaffected (it passes the released SHA). SYNC_ALLOW_UNRELEASED=1 is the explicit, logged override. --dry-run refuses too, so a rehearsal says what the real run would.",
       "core": true
     },
     {
