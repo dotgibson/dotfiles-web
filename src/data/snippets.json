@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-10",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "4a0f10028cec0ba5021e3de5426522557c13e577",
+        "commit": "a042202e859418f53aef8be1acf9cd4ae1e342ea",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "77fa7d8ba25d44741040f9f4b4753947581fc31d",
+        "commit": "c0cdf6934a724714b9904a830269672b54bbe2d0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false

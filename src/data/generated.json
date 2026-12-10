@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-10",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "4a0f10028cec0ba5021e3de5426522557c13e577",
+        "commit": "a042202e859418f53aef8be1acf9cd4ae1e342ea",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "77fa7d8ba25d44741040f9f4b4753947581fc31d",
+        "commit": "c0cdf6934a724714b9904a830269672b54bbe2d0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "b059725f012df25026168a1ff514583119554c13",
+        "commit": "80c8c6b9a4f7f378f4938dd53c2c7916b2c5ab74",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -184,6 +184,21 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.18.0",
@@ -1993,6 +2008,14 @@
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
+      "core": true
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
