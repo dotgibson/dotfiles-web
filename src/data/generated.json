@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-11",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "1ff55696c9bc611df31a04c4accc960ced4b8efa",
+        "commit": "f06bcc7772e7148b9e3ed34d3c209dc5af0d5f2a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "c0cdf6934a724714b9904a830269672b54bbe2d0",
+        "commit": "29cd7a06e3c300242ae2ead84827770b8d54883a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,55 +22,55 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "975c5e37760afb16ce58d92043fc49d0a28854b0",
+        "commit": "f971f667fed153ef6ea219781eb90b04499c7b9a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "b759168ce769dd6b77397e4b66e5a588c8502d4b",
+        "commit": "da266618b5ed8041c4e1c5a30d3d941a7ea497ba",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "085fb39bd7133f03e91a975d618c0e1cf17b888f",
+        "commit": "168032d906a3deff1eb445d6c91ccdf18a63d855",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "477e8f0f1f5125abbebf774ab3a2cb41dc03fad9",
+        "commit": "f7dc8bd1de205bba885b33a52fc03e94f2f7dd5f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "a511386bb25a5d4366dae67d1750dd2f72037eb6",
+        "commit": "37d80cbdd3e5e93e2d2af99c601ee526c04f43d8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "5f66d0c7794e24c94efdb0e9048bc766ce21b75f",
+        "commit": "8fefe1a5f5d8f23b8071ca2e0de7399a7f0fa469",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "538607757e1f4d033b8aa42d677a100b6a163492",
+        "commit": "12e6264beb51dfcea8940e1b4e5d0942ef94d1ae",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "7aaf7d352b04332e07faffc3e9013ce06a5036ec",
+        "commit": "ead5482c086bdfa307967e67764dbbcb02640095",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "878f97e0d8d358980da4aff1b9876552b4a4f18d",
+        "commit": "2f3e285a6c84c4d4a7dac7d55cc1891048dfbb31",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -94,9 +94,9 @@
     "coreVersion": "7.18.1",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -105,49 +105,49 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.18.0",
-        "carried": "7.18.0",
-        "status": "behind"
+        "ref": "v7.18.1",
+        "carried": "7.18.1",
+        "status": "current"
       }
     }
   },
@@ -188,6 +188,15 @@
       "repo": "dotfiles-core",
       "version": "Unreleased",
       "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "make fleet-health (scripts/fleet-health.sh): one live table of every fleet repo (the vendoring fleet plus Core, Windows, htpx, dotfiles-nvim and dotfiles-web) with its release, vendored Core vs the latest Core release, the CI verdict on the head of main (every check run on that commit folded into passing / failing / pending), and its open PRs, open issues and stale issues (untouched for 30 days, --stale-days N). Reads everything from the GitHub API through gh, so it needs no cloned fleet and runs in a few seconds. Exits 1 when a repo is failing CI or behind Core. The terminal twin of dotfiles-web's /status board, which reads the same signals the same way.",
+              "kind": "feature"
+            }
+          ]
+        },
         {
           "category": "Fixed",
           "items": [
@@ -966,6 +975,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Write-up pipeline. writeup [box] (backed by offensive/reporting/mkwriteup.py, the practice-box twin of mkreport) turns a finished lab's writeup.md into a page for dotfiles-web's /writeups, written to $DOTFILES_WEB/src/content/writeups/<slug>.md. The page's frontmatter carries the box's htpx: ids and the ATT&CK techniques they resolve to; the site joins them to each attack's paired detection and purple-loop proof state. The site repo is public, so the gate is strict: it refuses unless Status: is retired or own-lab, the required sections are filled, every htpx id is a red entry in the vendored corpus, and nothing in the body looks like a flag, an NT or LM:NT hash, a Kerberos hash, a private key or an AWS key id (write <redacted>). The writeup.md template gains the Status: and htpx: fields it reads. test/check-writeup.sh (make writeup, and the report CI job) builds the fictional offensive/reporting/example-lab/ and checks every refusal.",
+              "kind": "feature"
+            },
             {
               "text": "Operator MCP server. offensive/operator/operator-mcp.py exposes the engagement toolkit to an MCP client (Claude Code) over stdio — the agent-facing twin of the offensive.zsh helpers, with the same guards. Seven tools: htpx_search / htpx_get (read-only search + read of the ATT&CK-tagged red↔blue corpus), scope_show / scope_test (classify targets, never resolving DNS), engagement_status, note (append-only to $ENGAGEMENT/notes.md), and recon (runs a tool off a fixed allowlist — the set the scope guard wraps — only after scope-guard.py check clears every target in its argv). Fails closed: no active engagement disables note / recon, and recon takes an argv list, never a shell string, so there is no arbitrary-command tool. Stdlib-only (hand-rolled JSON-RPC, no mcp package), so it runs on a fresh Kali box. Gated by test/check-operator-mcp.sh (make operator, CI job operator-mcp), which proves an out-of-scope recon leaves a stub scanner on PATH unrun. See offensive/operator/README.md.",
               "kind": "fix"
@@ -2015,6 +2028,14 @@
     {
       "repo": "dotfiles-core",
       "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "make fleet-health (scripts/fleet-health.sh): one live table of every fleet repo (the vendoring fleet plus Core, Windows, htpx, dotfiles-nvim and dotfiles-web) with its release, vendored Core vs the latest Core release, the CI verdict on the head of main (every check run on that commit folded into passing / failing / pending), and its open PRs, open issues and stale issues (untouched for 30 days, --stale-days N). Reads everything from the GitHub API through gh, so it needs no cloned fleet and runs in a few seconds. Exits 1 when a repo is failing CI or behind Core. The terminal twin of dotfiles-web's /status board, which reads the same signals the same way.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
       "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
@@ -2634,6 +2655,14 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Write-up pipeline. writeup [box] (backed by offensive/reporting/mkwriteup.py, the practice-box twin of mkreport) turns a finished lab's writeup.md into a page for dotfiles-web's /writeups, written to $DOTFILES_WEB/src/content/writeups/<slug>.md. The page's frontmatter carries the box's htpx: ids and the ATT&CK techniques they resolve to; the site joins them to each attack's paired detection and purple-loop proof state. The site repo is public, so the gate is strict: it refuses unless Status: is retired or own-lab, the required sections are filled, every htpx id is a red entry in the vendored corpus, and nothing in the body looks like a flag, an NT or LM:NT hash, a Kerberos hash, a private key or an AWS key id (write <redacted>). The writeup.md template gains the Status: and htpx: fields it reads. test/check-writeup.sh (make writeup, and the report CI job) builds the fictional offensive/reporting/example-lab/ and checks every refusal.",
       "core": false
     },
     {
