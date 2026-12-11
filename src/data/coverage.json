@@ -3,7 +3,7 @@
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "da266618b5ed8041c4e1c5a30d3d941a7ea497ba"
+    "commit": "d73913750954e0897cccfc17a42fbb63b28c9e04"
   },
   "ruleCount": 127,
   "documentCount": 151,
@@ -950,14 +950,14 @@
     "path": "detections/PURPLE-LOOP.md",
     "corpus": {
       "repo": "dotgibson/htpx",
-      "commit": "863a7c2157ae",
-      "version": "3.4.0+2 commits (untagged: adaptix-c2 pairs, htpx#152"
+      "commit": "1df2f577c459",
+      "version": "3.4.0+4 commits (untagged: cloud attack track, htpx#154"
     },
-    "attackCount": 110,
+    "attackCount": 118,
     "counts": {
       "closed": 97,
       "unproven": 7,
-      "undetected": 5,
+      "undetected": 13,
       "unpaired": 1
     },
     "provenPct": 93,
@@ -1055,6 +1055,14 @@
         ]
       },
       {
+        "id": "aws-cloudtrail-disable",
+        "state": "undetected",
+        "techniques": [
+          "T1685.002"
+        ],
+        "detection": "aws-cloudtrail-disable-audit"
+      },
+      {
         "id": "aws-console-login-profile",
         "state": "closed",
         "techniques": [
@@ -1106,6 +1114,14 @@
         ]
       },
       {
+        "id": "aws-imds-creds",
+        "state": "undetected",
+        "techniques": [
+          "T1552.005"
+        ],
+        "detection": "aws-imds-cloudtrail"
+      },
+      {
         "id": "aws-s3-mass-exfil",
         "state": "closed",
         "techniques": [
@@ -1121,6 +1137,14 @@
             "fixture": "cloud_aws_s3_bulk_exfil"
           }
         ]
+      },
+      {
+        "id": "aws-secrets-manager-dump",
+        "state": "undetected",
+        "techniques": [
+          "T1555.006"
+        ],
+        "detection": "aws-secrets-cloudtrail"
       },
       {
         "id": "aws-snapshot-share-exfil",
@@ -1140,6 +1164,22 @@
         ]
       },
       {
+        "id": "aws-ssm-command-exec",
+        "state": "undetected",
+        "techniques": [
+          "T1651"
+        ],
+        "detection": "aws-ssm-command-cloudtrail"
+      },
+      {
+        "id": "azure-automation-runbook",
+        "state": "undetected",
+        "techniques": [
+          "T1648"
+        ],
+        "detection": "azure-automation-activity"
+      },
+      {
         "id": "azure-keyvault-secret-dump",
         "state": "closed",
         "techniques": [
@@ -1157,6 +1197,22 @@
         ]
       },
       {
+        "id": "azure-managed-identity-token",
+        "state": "undetected",
+        "techniques": [
+          "T1552.005"
+        ],
+        "detection": "azure-managed-identity-activity"
+      },
+      {
+        "id": "azure-storage-key-exfil",
+        "state": "undetected",
+        "techniques": [
+          "T1530"
+        ],
+        "detection": "azure-storage-activity"
+      },
+      {
         "id": "azure-vm-runcommand",
         "state": "closed",
         "techniques": [
@@ -1172,6 +1228,16 @@
             "fixture": "cloud_azure_vm_run_command"
           }
         ]
+      },
+      {
+        "id": "azuread-azurehound",
+        "state": "undetected",
+        "techniques": [
+          "T1069.003",
+          "T1087.004",
+          "T1526"
+        ],
+        "detection": "azuread-azurehound-signin"
       },
       {
         "id": "bloodhound-collect",
