@@ -1,0 +1,132 @@
+name: digest
+
+# The monthly fleet digest (/digest). On the 1st of each month this regenerates the
+# PREVIOUS month from the fleet's git history (scripts/collect-digest.mjs) and opens a PR
+# adding src/data/digest/<YYYY-MM>.json. Merging it publishes the month — deploy.yml
+# rebuilds the site — so a human reads every digest before it goes public.
+#
+# workflow_dispatch takes an optional month, to backfill or regenerate one: the collector is
+# a pure function of git history, so re-running a past month gives the same file.
+#
+# AUTH is fleet-sync.yml's, for fleet-sync.yml's reason (see its header): a PR opened with
+# the built-in GITHUB_TOKEN never triggers the build, so the branch is pushed and the PR
+# opened with the fleet GitHub App's token when it is configured, GITHUB_TOKEN otherwise.
+
+on:
+  schedule:
+    - cron: "17 6 1 * *" # 06:17 UTC on the 1st — after the month has closed everywhere
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to generate (YYYY-MM). Empty = the previous calendar month."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push the digest branch
+      pull-requests: write # open the PR
+    env:
+      OWNER: ${{ github.repository_owner }}
+      REPO: ${{ github.event.repository.name }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      HAS_APP_KEY: ${{ secrets.FLEET_APP_PRIVATE_KEY != '' }}
+      MONTH_IN: ${{ inputs.month }}
+    steps:
+      # Into a subdir, with the fleet beside it as siblings (resolveFleetRoot's layout).
+      # Full history: the digest diffs the tree at the month's start against its end and
+      # reads this repo's own write-ups the same way.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: dotfiles-web
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Mint a scoped installation token (if the fleet App is configured)
+        id: app
+        if: vars.FLEET_APP_CLIENT_ID != '' && env.HAS_APP_KEY == 'true'
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.FLEET_APP_CLIENT_ID }}
+          private-key: ${{ secrets.FLEET_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+      - name: Clone the fleet as siblings
+        uses: ./dotfiles-web/.github/actions/clone-fleet
+        with:
+          dest: ${{ github.workspace }}
+      # dotfiles-nvim is in no other collector's slice, so it is not in fleet-repos.txt;
+      # the digest reads it as an optional extra (collect-digest.mjs OPTIONAL).
+      - name: Clone dotfiles-nvim beside the fleet
+        run: git clone --quiet "https://github.com/${OWNER}/dotfiles-nvim.git" "${GITHUB_WORKSPACE}/dotfiles-nvim"
+      # clone-fleet is shallow; the month's start commit lies behind that horizon.
+      - name: Deepen every clone to full history
+        run: |
+          set -euo pipefail
+          for dir in "${GITHUB_WORKSPACE}"/*/; do
+            [ -d "${dir}.git" ] || continue
+            if [ "$(git -C "$dir" rev-parse --is-shallow-repository)" = true ]; then
+              git -C "$dir" fetch --quiet --unshallow
+            fi
+          done
+      - name: Generate the digest
+        id: gen
+        working-directory: dotfiles-web
+        run: |
+          set -euo pipefail
+          if [ -n "$MONTH_IN" ]; then
+            node scripts/collect-digest.mjs --strict --month "$MONTH_IN"
+            month="$MONTH_IN"
+          else
+            node scripts/collect-digest.mjs --strict
+            month="$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)"
+          fi
+          file="src/data/digest/${month}.json"
+          if jq -e '.partial' "$file" >/dev/null; then
+            echo "::error::${month} has not ended — a month-to-date digest is a local preview, never published"
+            exit 1
+          fi
+          echo "month=${month}" >>"$GITHUB_OUTPUT"
+          echo "file=${file}" >>"$GITHUB_OUTPUT"
+          echo "📰 $(jq -r '"\(.month): \(.totals.prs) PRs, \(.totals.features) feat / \(.totals.fixes) fix, \(.totals.releases) releases"' "$file")" >>"$GITHUB_STEP_SUMMARY"
+      - name: Open (or update) the digest PR
+        working-directory: dotfiles-web
+        env:
+          FLEET_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          MONTH: ${{ steps.gen.outputs.month }}
+          FILE: ${{ steps.gen.outputs.file }}
+        run: |
+          set -euo pipefail
+          git add -N "$FILE"
+          if git diff --quiet -- "$FILE"; then
+            echo "✅ ${MONTH} digest already committed and unchanged" >>"$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="automation/digest-${MONTH}"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${FLEET_TOKEN}@github.com/${OWNER}/${REPO}.git"
+          git switch -C "$branch"
+          git add "$FILE"
+          git commit -m "docs(digest): fleet digest for ${MONTH} (digest bot)"
+          git push -f -u origin "$branch"
+          if [ -z "$(gh pr list --repo "${OWNER}/${REPO}" --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --repo "${OWNER}/${REPO}" --head "$branch" --base "$DEFAULT_BRANCH" \
+              --title "docs(digest): fleet digest for ${MONTH}" \
+              --body "Automated by the digest workflow. Adds \`${FILE}\`, generated from the fleet's git history by \`scripts/collect-digest.mjs\`: merged PRs and their feat/fix highlights per repo, dated CHANGELOG releases, htpx red/blue entries and Sigma rules added, purple-loop closures, and new write-ups. Skim the per-repo highlights (they are the PR titles, published as-is), let the build run, then merge — deploy.yml publishes /digest/${MONTH}."
+          fi
+          echo "📰 opened/updated PR on \`${branch}\`" >>"$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.app.outputs.token != '' }}" != true ]; then
+            echo "::warning::opened with GITHUB_TOKEN (fleet App not configured): the PR's checks will not start on their own"
+          fi

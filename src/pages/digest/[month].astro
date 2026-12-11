@@ -1,0 +1,297 @@
+---
+// /digest/<YYYY-MM> — one month of the fleet, from src/data/digest/<YYYY-MM>.json.
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/url';
+import { site } from '../../data/site';
+import { digests, headline, monthName, otherTypes, prUrl, type Digest } from '../../lib/digest';
+
+export function getStaticPaths() {
+  return digests.map((d) => ({ params: { month: d.month }, props: { d } }));
+}
+
+const { d } = Astro.props as { d: Digest };
+const i = digests.findIndex((x) => x.month === d.month);
+const newer = digests[i - 1];
+const older = digests[i + 1];
+const t = d.totals;
+const cov = d.coverage;
+const loop = cov.loopClosed;
+const loopDelta = loop && loop.start !== null ? loop.end - loop.start : null;
+
+const stats = [
+  { n: t.prs, label: `PRs merged (+${t.botPrs} by bots)` },
+  { n: t.features, label: 'features', tone: 'green' },
+  { n: t.fixes, label: 'fixes', tone: 'cyan' },
+  { n: t.releases, label: 'releases', tone: 'purple' },
+];
+// Open the busiest few repos; a 140-highlight Core month would bury the rest otherwise.
+const OPEN = 3;
+const typeTone: Record<string, string> = { feat: 'green', fix: 'cyan', perf: 'orange' };
+---
+
+<Base title={`Digest — ${monthName(d.month)}`} description={`${monthName(d.month)} across the dotfiles fleet: ${headline(d)}.`}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><a href={withBase('/digest')}>Monthly digest</a></span>
+        <h1>{monthName(d.month)}</h1>
+        <p class="lead">{headline(d)}.</p>
+      </div>
+
+      <div class="dg-stats">
+        {
+          stats.map((s) => (
+            <div class={`stat ${s.tone ? `stat--${s.tone}` : ''}`}>
+              <span class="stat__n">{s.n}</span>
+              <span class="stat__label">{s.label}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="dg-grid">
+        <div class="dg-panel">
+          <h2>Releases</h2>
+          {
+            d.releases.length === 0 ? (
+              <p class="dg-none">No releases this month.</p>
+            ) : (
+              <ul class="dg-list">
+                {d.releases.map((r) => (
+                  <li>
+                    <a class="text-mono" href={`${site.githubBase}/${r.repo}/releases/tag/${r.version}`} target="_blank" rel="noopener">
+                      {r.repo} {r.version}
+                    </a>
+                    <span class="dg-date">{r.date}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+        <div class="dg-panel">
+          <h2>Coverage</h2>
+          <ul class="dg-list">
+            <li>
+              <span class="dg-n dg-n--red">+{cov.htpx.redAdded}</span> red htpx entries
+              {cov.htpx.redRemoved > 0 && <span class="dg-date">(−{cov.htpx.redRemoved})</span>}
+            </li>
+            <li>
+              <span class="dg-n dg-n--blue">+{cov.htpx.blueAdded}</span> blue htpx entries
+              {cov.htpx.blueRemoved > 0 && <span class="dg-date">(−{cov.htpx.blueRemoved})</span>}
+            </li>
+            <li>
+              <span class="dg-n dg-n--cyan">+{cov.sigma.added}</span> Sigma rules in dotfiles-Defense
+              {cov.sigma.removed > 0 && <span class="dg-date">(−{cov.sigma.removed})</span>}
+            </li>
+            {
+              loop && (
+                <li>
+                  <span class="dg-n dg-n--green">{loop.end}</span>
+                  <a href={withBase('/scoreboard')}>purple loops closed</a>
+                  {loopDelta !== null ? (
+                    <span class="dg-date">{`(${loopDelta >= 0 ? '+' : '−'}${Math.abs(loopDelta)} this month)`}</span>
+                  ) : (
+                    <span class="dg-date">(first month of the report)</span>
+                  )}
+                </li>
+              )
+            }
+          </ul>
+        </div>
+        {
+          d.writeups.length > 0 && (
+            <div class="dg-panel">
+              <h2>New write-ups</h2>
+              <ul class="dg-list">
+                {d.writeups.map((w) => (
+                  <li>
+                    <a href={withBase(`/writeups/${w.slug}`)}>{w.title}</a>
+                    {w.date && <span class="dg-date">{w.date}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+
+      <h2 class="dg-h">By repo</h2>
+      {
+        d.repos.map((r, idx) => (
+          <details class="dg-repo" open={idx < OPEN}>
+            <summary>
+              <span class="dg-repo__name text-mono">{r.repo}</span>
+              <span class="dg-repo__meta">
+                {r.prs} PR{r.prs === 1 ? '' : 's'}
+                {r.botPrs > 0 && <> · {r.botPrs} bot</>}
+                {r.directCommits > 0 && <> · {r.directCommits} direct</>}
+              </span>
+            </summary>
+            {r.highlights.length > 0 ? (
+              <ul class="dg-list">
+                {r.highlights.map((h) => (
+                  <li class="dg-hl">
+                    <span class:list={['badge', `tone-${typeTone[h.type] ?? 'red'}`]}>
+                      <span class="dot" />
+                      {h.breaking ? `${h.type}!` : h.type}
+                    </span>
+                    {h.scope && <span class="dg-scope text-mono">{h.scope}</span>}
+                    <span class="dg-hl__text">{h.subject}</span>
+                    <a class="dg-hl__pr text-mono" href={prUrl(r.repo, h.pr, h.sha, site.githubBase)} target="_blank" rel="noopener">
+                      {h.pr ? `#${h.pr}` : h.sha.slice(0, 7)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="dg-none">No features or fixes — maintenance only.</p>
+            )}
+            {otherTypes(r) && <p class="dg-other">Also: {otherTypes(r)}</p>}
+          </details>
+        ))
+      }
+
+      <nav class="dg-nav" aria-label="Other months">
+        {older ? <a href={withBase(`/digest/${older.month}`)}>← {monthName(older.month)}</a> : <span />}
+        {newer ? <a href={withBase(`/digest/${newer.month}`)}>{monthName(newer.month)} →</a> : <span />}
+      </nav>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dg-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 720px) {
+    .dg-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--tn-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .stat__n {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--tn-blue);
+    line-height: 1;
+  }
+  .stat--green .stat__n {
+    color: var(--tn-green);
+  }
+  .stat--cyan .stat__n {
+    color: var(--tn-cyan);
+  }
+  .stat--purple .stat__n {
+    color: var(--tn-purple);
+  }
+  .stat__label {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+  .dg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .dg-panel {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .dg-panel h2,
+  .dg-h {
+    font-size: 1.05rem;
+    margin: 0 0 0.75rem;
+  }
+  .dg-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .dg-n {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+  .dg-n--red {
+    color: var(--tn-red);
+  }
+  .dg-n--blue {
+    color: var(--tn-blue);
+  }
+  .dg-n--cyan {
+    color: var(--tn-cyan);
+  }
+  .dg-n--green {
+    color: var(--tn-green);
+  }
+  .dg-date {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-left: 0.35rem;
+  }
+  .dg-none,
+  .dg-other {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin: 0.5rem 0 0;
+  }
+  .dg-repo {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .dg-repo summary {
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .dg-repo[open] summary {
+    margin-bottom: 0.75rem;
+  }
+  .dg-repo__name {
+    font-weight: 700;
+  }
+  .dg-repo__meta {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+  .dg-hl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+  .dg-scope {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+  .dg-hl__text {
+    flex: 1 1 20rem;
+  }
+  .dg-hl__pr {
+    font-size: 0.8rem;
+  }
+  .dg-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+  }
+</style>
