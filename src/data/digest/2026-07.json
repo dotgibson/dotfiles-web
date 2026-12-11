@@ -1,0 +1,782 @@
+{
+  "month": "2026-07",
+  "partial": false,
+  "window": {
+    "from": "2026-07-01T00:00:00.000Z",
+    "to": "2026-08-01T00:00:00.000Z"
+  },
+  "totals": {
+    "prs": 92,
+    "botPrs": 21,
+    "directCommits": 813,
+    "reposTouched": 13,
+    "features": 35,
+    "fixes": 20,
+    "releases": 10
+  },
+  "releases": [
+    {
+      "repo": "htpx",
+      "version": "v2.0.0",
+      "date": "2026-07-06"
+    },
+    {
+      "repo": "htpx",
+      "version": "v2.1.0",
+      "date": "2026-07-08"
+    },
+    {
+      "repo": "htpx",
+      "version": "v2.2.0",
+      "date": "2026-07-09"
+    },
+    {
+      "repo": "htpx",
+      "version": "v2.3.0",
+      "date": "2026-07-10"
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.2.0",
+      "date": "2026-07-14"
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.3.0",
+      "date": "2026-07-16"
+    },
+    {
+      "repo": "htpx",
+      "version": "v2.4.0",
+      "date": "2026-07-16"
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.4.0",
+      "date": "2026-07-23"
+    },
+    {
+      "repo": "htpx",
+      "version": "v2.5.0",
+      "date": "2026-07-23"
+    },
+    {
+      "repo": "htpx",
+      "version": "v2.6.0",
+      "date": "2026-07-24"
+    }
+  ],
+  "coverage": {
+    "htpx": {
+      "redAdded": 54,
+      "redRemoved": 0,
+      "blueAdded": 53,
+      "blueRemoved": 0
+    },
+    "sigma": {
+      "added": 49,
+      "removed": 0
+    },
+    "loopClosed": null
+  },
+  "writeups": [],
+  "repos": [
+    {
+      "repo": "dotfiles-Windows",
+      "prs": 52,
+      "botPrs": 13,
+      "directCommits": 35,
+      "types": {
+        "fix": 10,
+        "psmux": 1,
+        "other": 38,
+        "feat": 18,
+        "chore": 6,
+        "ci": 3,
+        "docs": 9,
+        "perf": 2
+      },
+      "highlights": [
+        {
+          "sha": "96ad41199303",
+          "date": "2026-07-31",
+          "pr": 159,
+          "type": "fix",
+          "scope": "zebar",
+          "breaking": false,
+          "subject": "match sketchybar's workspace highlight + tighten item spacing"
+        },
+        {
+          "sha": "a970916546b1",
+          "date": "2026-07-31",
+          "pr": 158,
+          "type": "fix",
+          "scope": null,
+          "breaking": false,
+          "subject": "revert GlazeWM bind_to_monitor (broke config) + psmux spacing"
+        },
+        {
+          "sha": "d6e5599e6455",
+          "date": "2026-07-30",
+          "pr": 155,
+          "type": "feat",
+          "scope": "zebar",
+          "breaking": false,
+          "subject": "adopt sketchybar's floating-islands design + reconcile PARITY contract"
+        },
+        {
+          "sha": "c6e96b6dd39b",
+          "date": "2026-07-21",
+          "pr": 141,
+          "type": "fix",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "compare versions numerically in the freshness check"
+        },
+        {
+          "sha": "6381c9ca9c15",
+          "date": "2026-07-20",
+          "pr": 139,
+          "type": "feat",
+          "scope": "mise",
+          "breaking": false,
+          "subject": "give mise node, and only node"
+        },
+        {
+          "sha": "718566d653bd",
+          "date": "2026-07-20",
+          "pr": 135,
+          "type": "fix",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "align manifests with scoop/winget ownership"
+        },
+        {
+          "sha": "b2bc408ee522",
+          "date": "2026-07-17",
+          "pr": 130,
+          "type": "perf",
+          "scope": "pwsh",
+          "breaking": false,
+          "subject": "startup-perf triage P1-P3/P6 (#129)"
+        },
+        {
+          "sha": "4451cf0b9510",
+          "date": "2026-07-17",
+          "pr": 126,
+          "type": "fix",
+          "scope": "psmux",
+          "breaking": false,
+          "subject": "crash-proof splits + host-layer triage (packages/git/pwsh)"
+        },
+        {
+          "sha": "db88489c7a6e",
+          "date": "2026-07-15",
+          "pr": 121,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add tailscale, syncthing, ollama, ShareX (deferred sweep picks)"
+        },
+        {
+          "sha": "430f9f18bd74",
+          "date": "2026-07-15",
+          "pr": 120,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add yt-dlp, restic, mpv from awesome-windows sweep"
+        },
+        {
+          "sha": "7bb019e2622d",
+          "date": "2026-07-15",
+          "pr": 119,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add host CLI gaps; fix psmux cheatsheet flattening"
+        },
+        {
+          "sha": "a179fd1befc2",
+          "date": "2026-07-13",
+          "pr": 114,
+          "type": "fix",
+          "scope": "install,doctor",
+          "breaking": false,
+          "subject": "group the WT settings flavors so absent ones skip quietly"
+        },
+        {
+          "sha": "032f505e36e9",
+          "date": "2026-07-13",
+          "pr": 113,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add QuickLook to the optional gui winget group"
+        },
+        {
+          "sha": "22bbef1ef974",
+          "date": "2026-07-13",
+          "pr": 112,
+          "type": "feat",
+          "scope": "windows",
+          "breaking": false,
+          "subject": "add Everything search (+es CLI) and a tracked defaults.ps1"
+        },
+        {
+          "sha": "b72b04dd208a",
+          "date": "2026-07-13",
+          "pr": 111,
+          "type": "feat",
+          "scope": "jj",
+          "breaking": false,
+          "subject": "seed a host jujutsu config + wire it into the link plan"
+        },
+        {
+          "sha": "6e592bf19e30",
+          "date": "2026-07-13",
+          "pr": 110,
+          "type": "feat",
+          "scope": "parity",
+          "breaking": false,
+          "subject": "bring PowerShell/psmux/Windows Terminal up to the Core zsh baseline"
+        },
+        {
+          "sha": "7d21cc171d59",
+          "date": "2026-07-13",
+          "pr": 109,
+          "type": "feat",
+          "scope": "windows",
+          "breaking": false,
+          "subject": "winget import automation + host optimization pass"
+        },
+        {
+          "sha": "ffcea30b0cc3",
+          "date": "2026-07-13",
+          "pr": 108,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "drop now-playing widget + centralize Zebar bar tuning knobs"
+        },
+        {
+          "sha": "0a8d5d2d8a4a",
+          "date": "2026-07-12",
+          "pr": 105,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "reach design parity with the macOS sketchybar bar"
+        },
+        {
+          "sha": "e876622c4c0e",
+          "date": "2026-07-12",
+          "pr": 106,
+          "type": "feat",
+          "scope": "glazewm",
+          "breaking": false,
+          "subject": "reconcile keymap with AeroSpace into one shared cross-OS map"
+        },
+        {
+          "sha": "a93b25db589c",
+          "date": "2026-07-12",
+          "pr": 103,
+          "type": "fix",
+          "scope": "install",
+          "breaking": false,
+          "subject": "correct GlazeWM/Zebar winget IDs + bootstrap $null-splat handoff"
+        },
+        {
+          "sha": "5e881ed42ecf",
+          "date": "2026-07-12",
+          "pr": 102,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "port YASB pomodoro, media controls & power menu into the Zebar bar"
+        },
+        {
+          "sha": "4eb3d320e803",
+          "date": "2026-07-12",
+          "pr": 101,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "opt-in tiling-desktop layer (GlazeWM + Zebar + PowerToys + TranslucentTB)"
+        },
+        {
+          "sha": "3ce7522f1c5a",
+          "date": "2026-07-11",
+          "pr": 100,
+          "type": "fix",
+          "scope": "module",
+          "breaking": false,
+          "subject": "run the Dotfiles helper surface under StrictMode"
+        },
+        {
+          "sha": "085924bfb6b2",
+          "date": "2026-07-10",
+          "pr": 99,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add duf to the scoop manifest"
+        },
+        {
+          "sha": "ea3dd0d9e048",
+          "date": "2026-07-10",
+          "pr": 98,
+          "type": "feat",
+          "scope": "core",
+          "breaking": false,
+          "subject": "add a native `core` front door for cross-fleet command parity"
+        },
+        {
+          "sha": "5c5d320548a6",
+          "date": "2026-07-10",
+          "pr": 97,
+          "type": "fix",
+          "scope": "profile",
+          "breaking": false,
+          "subject": "compare PSModulePath dedup guard literally, not as a wildcard"
+        },
+        {
+          "sha": "5df8f2751b70",
+          "date": "2026-07-09",
+          "pr": 92,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "add /release-readiness + /release-notes routines (recommend the next version)"
+        },
+        {
+          "sha": "009ff5f79bf6",
+          "date": "2026-07-07",
+          "pr": 90,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "notify-web dispatcher mints a GitHub App token, WEBHOOK_SECRET fallback (G2)"
+        },
+        {
+          "sha": "84d74391be8e",
+          "date": "2026-07-01",
+          "pr": 78,
+          "type": "perf",
+          "scope": "pwsh/psmux",
+          "breaking": false,
+          "subject": "cut per-pane cold-start cost in splits"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-core",
+      "prs": 16,
+      "botPrs": 0,
+      "directCommits": 126,
+      "types": {
+        "other": 127,
+        "feat": 3,
+        "chore": 1,
+        "fix": 3,
+        "docs": 4,
+        "tmux": 1,
+        "nvim": 1,
+        "ci": 1,
+        "refactor": 1
+      },
+      "highlights": [
+        {
+          "sha": "f4707921ba3e",
+          "date": "2026-07-26",
+          "pr": 294,
+          "type": "feat",
+          "scope": "zsh",
+          "breaking": false,
+          "subject": "wire a terminal web browser (w3m) into the shell"
+        },
+        {
+          "sha": "5652b34930d6",
+          "date": "2026-07-25",
+          "pr": 291,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": true,
+          "subject": "remove Nix language support"
+        },
+        {
+          "sha": "dc5b2c74134d",
+          "date": "2026-07-25",
+          "pr": 290,
+          "type": "fix",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "bump rustaceanvim to clear a deprecation warning"
+        },
+        {
+          "sha": "5e387a6a9a58",
+          "date": "2026-07-25",
+          "pr": 289,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "lint on file open, not only on save"
+        },
+        {
+          "sha": "15124d1720d5",
+          "date": "2026-07-25",
+          "pr": 288,
+          "type": "fix",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "stop Mason-installing nil (Nix LSP) — needs the nix binary to build"
+        },
+        {
+          "sha": "202d9d06b265",
+          "date": "2026-07-17",
+          "pr": 235,
+          "type": "fix",
+          "scope": "security",
+          "breaking": false,
+          "subject": "verify hook tool downloads and least-privilege the routine tools"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "prs": 6,
+      "botPrs": 0,
+      "directCommits": 37,
+      "types": {
+        "other": 31,
+        "feat": 3,
+        "fix": 4,
+        "nvim": 1,
+        "chore": 1,
+        "refactor": 1
+      },
+      "highlights": [
+        {
+          "sha": "7e1397f73baf",
+          "date": "2026-07-25",
+          "pr": 291,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": true,
+          "subject": "remove Nix language support"
+        },
+        {
+          "sha": "a3333fddda9b",
+          "date": "2026-07-25",
+          "pr": 290,
+          "type": "fix",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "bump rustaceanvim to clear a deprecation warning"
+        },
+        {
+          "sha": "79412840919c",
+          "date": "2026-07-25",
+          "pr": 289,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "lint on file open, not only on save"
+        },
+        {
+          "sha": "19c51cd8dc4f",
+          "date": "2026-07-25",
+          "pr": 288,
+          "type": "fix",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "stop Mason-installing nil (Nix LSP) — needs the nix binary to build"
+        },
+        {
+          "sha": "c4bc19e3959b",
+          "date": "2026-07-20",
+          "pr": null,
+          "type": "fix",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "drop duplicated <C-s> cheatsheet row; correct the width = {} note"
+        },
+        {
+          "sha": "5d7d9e812dbd",
+          "date": "2026-07-17",
+          "pr": null,
+          "type": "feat",
+          "scope": "nvim,starship",
+          "breaking": false,
+          "subject": "cross-fleet fixes — Windows DAP/clipboard, venv/package prompt, robustness"
+        },
+        {
+          "sha": "13f8b4a3018c",
+          "date": "2026-07-10",
+          "pr": null,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "low-severity portability + polish fixes from the audit"
+        }
+      ]
+    },
+    {
+      "repo": "htpx",
+      "prs": 6,
+      "botPrs": 1,
+      "directCommits": 33,
+      "types": {
+        "docs": 2,
+        "fix": 2,
+        "other": 33,
+        "feat": 2
+      },
+      "highlights": [
+        {
+          "sha": "aab616eb42ba",
+          "date": "2026-07-24",
+          "pr": 57,
+          "type": "fix",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "use apt binary name `printerbug` (drop stale `.py`)"
+        },
+        {
+          "sha": "5f39a5aa03f5",
+          "date": "2026-07-23",
+          "pr": 55,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "address corpus-review #54 — detection quality + S3 exfil pair"
+        },
+        {
+          "sha": "fbbb77069dd1",
+          "date": "2026-07-03",
+          "pr": 24,
+          "type": "feat",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "add PyPI registry supply-chain platform (3 red↔blue pairs)"
+        },
+        {
+          "sha": "5bb9b0a5baff",
+          "date": "2026-07-03",
+          "pr": 23,
+          "type": "feat",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "add npm registry supply-chain platform (3 red↔blue pairs)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "prs": 4,
+      "botPrs": 0,
+      "directCommits": 92,
+      "types": {
+        "chore": 7,
+        "other": 86,
+        "feat": 1,
+        "docs": 2
+      },
+      "highlights": [
+        {
+          "sha": "b81ab873eb05",
+          "date": "2026-07-26",
+          "pr": 158,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-MacBook",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 79,
+      "types": {
+        "chore": 6,
+        "other": 71,
+        "fix": 1,
+        "feat": 2
+      },
+      "highlights": [
+        {
+          "sha": "2658749cc543",
+          "date": "2026-07-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "equal ghostty padding + tmux right-edge margin"
+        },
+        {
+          "sha": "b745f3ba649b",
+          "date": "2026-07-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "ghostty polish + sketchybar floating islands"
+        },
+        {
+          "sha": "3610731e15f6",
+          "date": "2026-07-26",
+          "pr": 102,
+          "type": "feat",
+          "scope": "brewfile",
+          "breaking": false,
+          "subject": "add w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Alpine",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 58,
+      "types": {
+        "chore": 6,
+        "other": 52,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "d736bc7489aa",
+          "date": "2026-07-26",
+          "pr": 72,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 56,
+      "types": {
+        "chore": 6,
+        "other": 50,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "13e088802bc7",
+          "date": "2026-07-26",
+          "pr": 69,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 94,
+      "types": {
+        "chore": 6,
+        "other": 88,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "d418e07377dc",
+          "date": "2026-07-03",
+          "pr": 32,
+          "type": "feat",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "add Slack SaaS-collaboration Sigma rules (3) + regenerate SIEM/navigator"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 55,
+      "types": {
+        "chore": 6,
+        "other": 49,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "70d0bfe693ac",
+          "date": "2026-07-26",
+          "pr": 69,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Gentoo",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 54,
+      "types": {
+        "chore": 6,
+        "other": 48,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "62d256356a91",
+          "date": "2026-07-26",
+          "pr": 67,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add www-client/w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-openSUSE",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 55,
+      "types": {
+        "chore": 6,
+        "other": 49,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "3e4be46b4193",
+          "date": "2026-07-26",
+          "pr": 69,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "add w3m terminal web browser"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-web",
+      "prs": 1,
+      "botPrs": 7,
+      "directCommits": 39,
+      "types": {
+        "other": 39,
+        "chore": 1
+      },
+      "highlights": []
+    }
+  ]
+}

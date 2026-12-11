@@ -17,6 +17,7 @@
     "corpus": "node scripts/collect-corpus.mjs",
     "coverage": "node scripts/collect-coverage.mjs",
     "palette": "node scripts/collect-palette.mjs",
+    "digest": "node scripts/collect-digest.mjs",
     "data": "node scripts/collect-metrics.mjs --strict && node scripts/collect-snippets.mjs --strict && node scripts/collect-corpus.mjs --strict && node scripts/collect-coverage.mjs --strict && node scripts/collect-palette.mjs --strict",
     "data:strict": "npm run data",
     "data:lenient": "npm run metrics && npm run snippets && npm run corpus && npm run coverage && npm run palette",

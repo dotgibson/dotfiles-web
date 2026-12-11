@@ -121,6 +121,7 @@ export const footerNav = [
   { label: "Repos", href: "/#repos" },
   { label: "Status", href: "/status" },
   { label: "Changelog", href: "/changelog" },
+  { label: "Digest", href: "/digest" },
 ] as const;
 
 // One leaf link in the footer sitemap: a label and a root-relative path.

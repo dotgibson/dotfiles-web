@@ -1,0 +1,567 @@
+{
+  "month": "2026-10",
+  "partial": false,
+  "window": {
+    "from": "2026-10-01T00:00:00.000Z",
+    "to": "2026-11-01T00:00:00.000Z"
+  },
+  "totals": {
+    "prs": 57,
+    "botPrs": 74,
+    "directCommits": 0,
+    "reposTouched": 15,
+    "features": 9,
+    "fixes": 29,
+    "releases": 4
+  },
+  "releases": [
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.15.0",
+      "date": "2026-10-11"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.16.0",
+      "date": "2026-10-14"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.15.1",
+      "date": "2026-10-14"
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.8.1",
+      "date": "2026-10-14"
+    }
+  ],
+  "coverage": {
+    "htpx": {
+      "redAdded": 0,
+      "redRemoved": 0,
+      "blueAdded": 0,
+      "blueRemoved": 0
+    },
+    "sigma": {
+      "added": 2,
+      "removed": 0
+    },
+    "loopClosed": null
+  },
+  "writeups": [],
+  "repos": [
+    {
+      "repo": "dotfiles-core",
+      "prs": 12,
+      "botPrs": 7,
+      "directCommits": 0,
+      "types": {
+        "fix": 2,
+        "other": 3,
+        "docs": 6,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "b2fe65e2dd44",
+          "date": "2026-10-15",
+          "pr": 1276,
+          "type": "fix",
+          "scope": null,
+          "breaking": false,
+          "subject": "work the open issue backlog — mise shims, gate-delta guard, cache-mode rule, hyperfine 2.0, matrix footnotes, pins"
+        },
+        {
+          "sha": "2c610764bb67",
+          "date": "2026-10-14",
+          "pr": 1274,
+          "type": "fix",
+          "scope": "sync-core",
+          "breaking": false,
+          "subject": "refuse to vendor a commit no release tag points at"
+        },
+        {
+          "sha": "9f74b9182acf",
+          "date": "2026-10-11",
+          "pr": 1259,
+          "type": "feat",
+          "scope": "doctor",
+          "breaking": false,
+          "subject": "TOOLS_OPTIN=none declares that nothing is opt-in"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "prs": 8,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {
+        "fix": 5,
+        "other": 1,
+        "chore": 1,
+        "test": 1
+      },
+      "highlights": [
+        {
+          "sha": "3405e586422f",
+          "date": "2026-10-29",
+          "pr": 299,
+          "type": "fix",
+          "scope": "profile",
+          "breaking": false,
+          "subject": "re-append the registry PATH so psmux panes see env_add_path tools"
+        },
+        {
+          "sha": "f005d4919811",
+          "date": "2026-10-14",
+          "pr": 296,
+          "type": "fix",
+          "scope": "init-cache",
+          "breaking": false,
+          "subject": "own the fallback so a tool that prints no init cannot fail the fragment (#294)"
+        },
+        {
+          "sha": "7897e566bf01",
+          "date": "2026-10-14",
+          "pr": 292,
+          "type": "fix",
+          "scope": "init-cache",
+          "breaking": false,
+          "subject": "publish atomically so a contended write is silent (#287)"
+        },
+        {
+          "sha": "be506826a4b5",
+          "date": "2026-10-14",
+          "pr": 291,
+          "type": "fix",
+          "scope": "psreadline",
+          "breaking": false,
+          "subject": "never import over the host's loaded copy; pin is a floor (#286)"
+        },
+        {
+          "sha": "dfb4c92db9be",
+          "date": "2026-10-14",
+          "pr": 293,
+          "type": "fix",
+          "scope": "dsc",
+          "breaking": false,
+          "subject": "allowPrerelease, not allowPrerequisites, so Step 0 runs on a fresh box"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Alpine",
+      "prs": 7,
+      "botPrs": 4,
+      "directCommits": 0,
+      "types": {
+        "feat": 2,
+        "fix": 4,
+        "docs": 1
+      },
+      "highlights": [
+        {
+          "sha": "a6bccc4ef98b",
+          "date": "2026-10-14",
+          "pr": 224,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "lean mise runtime set by default; sweep stale run dirs"
+        },
+        {
+          "sha": "c9a0298a3cfa",
+          "date": "2026-10-12",
+          "pr": 223,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "minimal rustup profile for mise's rust; free-disk check"
+        },
+        {
+          "sha": "4086f5e1c12d",
+          "date": "2026-10-12",
+          "pr": 222,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "stop mise install from OOM-hanging small VMs"
+        },
+        {
+          "sha": "1b2fcc40b9d4",
+          "date": "2026-10-12",
+          "pr": 219,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "exclude foundry system-wide and make mise runtimes opt-in"
+        },
+        {
+          "sha": "01715bd55aa1",
+          "date": "2026-10-11",
+          "pr": 217,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "build cargo crates on disk and sweep failed builds"
+        },
+        {
+          "sha": "903dfa1e1b36",
+          "date": "2026-10-11",
+          "pr": 216,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install Go via mise before the go-install fallback"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "prs": 6,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "fix": 3,
+        "feat": 2,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "e72c61fc1c07",
+          "date": "2026-10-14",
+          "pr": 366,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "reconcile potato runbook + 4688 rule desc with SID-keyed rule (#338)"
+        },
+        {
+          "sha": "3ab4fc0e5b18",
+          "date": "2026-10-14",
+          "pr": 365,
+          "type": "feat",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "first LOLBin proxy-execution rule opens stealth/ — T1218.005/.010/.011 (#352)"
+        },
+        {
+          "sha": "9ff2455344be",
+          "date": "2026-10-14",
+          "pr": 362,
+          "type": "feat",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "ESC8 end-state, DC account PKINIT from non-DC address (4768)"
+        },
+        {
+          "sha": "c8d03eb7fa1d",
+          "date": "2026-10-14",
+          "pr": 361,
+          "type": "fix",
+          "scope": "validation",
+          "breaking": false,
+          "subject": "pin pysigma-backend-sqlite back to 2.0.0 — 2.1.0 needs pysigma 2 (#354)"
+        },
+        {
+          "sha": "d016355351b5",
+          "date": "2026-10-14",
+          "pr": 359,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "act on the #351 detection review — /identity anchored, three filter_ci stubs, 4698 LOLBins gated"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Gentoo",
+      "prs": 6,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "fix": 4,
+        "docs": 1,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "b7cf454b1d89",
+          "date": "2026-10-15",
+          "pr": 225,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "keep the per-run TMPDIR reachable by the portage verifier"
+        },
+        {
+          "sha": "e657efe975b6",
+          "date": "2026-10-11",
+          "pr": 218,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "go-install gum on the privileged path"
+        },
+        {
+          "sha": "d2ec7911efe8",
+          "date": "2026-10-11",
+          "pr": 220,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install gh (dev-util/github-cli)"
+        },
+        {
+          "sha": "ba107d52c8b5",
+          "date": "2026-10-11",
+          "pr": 217,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "build cargo crates on disk and sweep failed builds"
+        },
+        {
+          "sha": "59ab6cd79dff",
+          "date": "2026-10-11",
+          "pr": 216,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install Go via mise before the go-install fallback"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "prs": 5,
+      "botPrs": 3,
+      "directCommits": 0,
+      "types": {
+        "fix": 3,
+        "docs": 1,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "46930a48eec9",
+          "date": "2026-10-11",
+          "pr": 213,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "add Flathub remote under BLIB_SU, report a miss"
+        },
+        {
+          "sha": "772371a27482",
+          "date": "2026-10-11",
+          "pr": 211,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "sweep failed cargo builds and name curl write failures (#208)"
+        },
+        {
+          "sha": "430130f9aa01",
+          "date": "2026-10-11",
+          "pr": 212,
+          "type": "fix",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare TOOLS_OPTIN=none — nothing is opt-in here"
+        },
+        {
+          "sha": "8469fc30b16f",
+          "date": "2026-10-11",
+          "pr": 209,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install the doctor's opt-in and dev tools"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "prs": 4,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "chore": 1,
+        "feat": 1,
+        "fix": 2
+      },
+      "highlights": [
+        {
+          "sha": "d9bdb4e7b636",
+          "date": "2026-10-11",
+          "pr": 201,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jujutsu, difftastic, ast-grep"
+        },
+        {
+          "sha": "39e69a4197ef",
+          "date": "2026-10-11",
+          "pr": 202,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "add Flathub remote under BLIB_SU (#199)"
+        },
+        {
+          "sha": "6d8cf4516773",
+          "date": "2026-10-11",
+          "pr": 200,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install Go via mise before the go-install fallback"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-openSUSE",
+      "prs": 4,
+      "botPrs": 7,
+      "directCommits": 0,
+      "types": {
+        "feat": 1,
+        "docs": 1,
+        "fix": 2
+      },
+      "highlights": [
+        {
+          "sha": "9db8dec0e847",
+          "date": "2026-10-11",
+          "pr": 229,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jujutsu, difftastic and Core's opt-in tool set"
+        },
+        {
+          "sha": "23f6b70de60d",
+          "date": "2026-10-11",
+          "pr": 227,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "build cargo crates on disk and sweep failed builds"
+        },
+        {
+          "sha": "2e76215d56fc",
+          "date": "2026-10-11",
+          "pr": 226,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install Go via mise before the go-install fallback"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-NixOS",
+      "prs": 3,
+      "botPrs": 3,
+      "directCommits": 0,
+      "types": {
+        "fix": 3
+      },
+      "highlights": [
+        {
+          "sha": "367acbdbba80",
+          "date": "2026-10-12",
+          "pr": 21,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "pin ZDOTDIR in the check-links sandbox"
+        },
+        {
+          "sha": "c2b60691af92",
+          "date": "2026-10-12",
+          "pr": 20,
+          "type": "fix",
+          "scope": "home",
+          "breaking": false,
+          "subject": "install the nine tools core doctor expects (#16)"
+        },
+        {
+          "sha": "b96339063cc7",
+          "date": "2026-10-12",
+          "pr": 19,
+          "type": "fix",
+          "scope": "nixos",
+          "breaking": false,
+          "subject": "enable nix-ld so prebuilt binaries run"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "prs": 1,
+      "botPrs": 3,
+      "directCommits": 0,
+      "types": {
+        "fix": 1
+      },
+      "highlights": [
+        {
+          "sha": "7fb787d46c84",
+          "date": "2026-10-11",
+          "pr": 97,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "name a curl write failure as a write failure"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "prs": 1,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "docs": 1
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-MacBook",
+      "prs": 0,
+      "botPrs": 3,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "prs": 0,
+      "botPrs": 5,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-web",
+      "prs": 0,
+      "botPrs": 13,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    },
+    {
+      "repo": "htpx",
+      "prs": 0,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    }
+  ]
+}
