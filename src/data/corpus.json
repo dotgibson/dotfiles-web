@@ -3,11 +3,11 @@
   "generatedFrom": {
     "repo": "htpx",
     "path": "entries",
-    "commit": "8052186d43f1a8840c822d2940466cea1163fe4a"
+    "commit": "1df2f577c459683796bdd304e5cfd44186ba1716"
   },
-  "totalPairs": 109,
+  "totalPairs": 117,
   "groupCount": 16,
-  "techniqueCount": 76,
+  "techniqueCount": 80,
   "tacticCount": 13,
   "certTrackCount": 7,
   "groups": [
@@ -17,7 +17,7 @@
     },
     {
       "label": "Cloud IAM (Entra · AWS · GCP)",
-      "count": 18
+      "count": 26
     },
     {
       "label": "Okta",
@@ -899,6 +899,18 @@
       ]
     },
     {
+      "id": "aws-cloudtrail-disable",
+      "attack": "AWS CloudTrail tampering (StopLogging / DeleteTrail / event-selector gutting)",
+      "detection": "Detect CloudTrail tampering (StopLogging / DeleteTrail / event-selector change)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Defense Impairment",
+      "tactic": "TA0112",
+      "techniques": [
+        "T1685.002"
+      ],
+      "certs": []
+    },
+    {
       "id": "aws-console-login-profile",
       "attack": "AWS console takeover (Create/UpdateLoginProfile)",
       "detection": "Detect console takeover (CloudTrail Create/UpdateLoginProfile)",
@@ -947,6 +959,18 @@
       "certs": []
     },
     {
+      "id": "aws-imds-creds",
+      "attack": "AWS instance-metadata credential theft (IMDSv1 SSRF → STS role creds)",
+      "detection": "Detect instance-credential exfil (role session used off-instance)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Credential Access",
+      "tactic": "TA0006",
+      "techniques": [
+        "T1552.005"
+      ],
+      "certs": []
+    },
+    {
       "id": "aws-s3-mass-exfil",
       "attack": "AWS S3 bulk object exfil (mass GetObject / CopyObject)",
       "detection": "Detect S3 bulk exfil (CloudTrail data events + access logs)",
@@ -957,6 +981,44 @@
         "T1530"
       ],
       "certs": []
+    },
+    {
+      "id": "aws-secrets-manager-dump",
+      "attack": "AWS Secrets Manager / SSM Parameter Store bulk secret dump",
+      "detection": "Detect Secrets Manager / Parameter Store dumping (CloudTrail GetSecretValue burst)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Credential Access",
+      "tactic": "TA0006",
+      "techniques": [
+        "T1555.006"
+      ],
+      "certs": []
+    },
+    {
+      "id": "aws-ssm-command-exec",
+      "attack": "AWS SSM command execution (SendCommand / StartSession on EC2)",
+      "detection": "Detect SSM command execution (CloudTrail SendCommand / StartSession)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Execution",
+      "tactic": "TA0002",
+      "techniques": [
+        "T1651"
+      ],
+      "certs": []
+    },
+    {
+      "id": "azure-automation-runbook",
+      "attack": "Azure Automation runbook execution (serverless code as the RunAs identity)",
+      "detection": "Detect Automation runbook abuse (runbook write + job start in Activity Log)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Execution",
+      "tactic": "TA0002",
+      "techniques": [
+        "T1648"
+      ],
+      "certs": [
+        "cartp"
+      ]
     },
     {
       "id": "azure-keyvault-secret-dump",
@@ -973,6 +1035,34 @@
       ]
     },
     {
+      "id": "azure-managed-identity-token",
+      "attack": "Azure Managed Identity token theft (IMDS → ARM / Graph as the resource)",
+      "detection": "Detect Managed Identity abuse (ARM actions by an MI off its resource)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Credential Access",
+      "tactic": "TA0006",
+      "techniques": [
+        "T1552.005"
+      ],
+      "certs": [
+        "cartp"
+      ]
+    },
+    {
+      "id": "azure-storage-key-exfil",
+      "attack": "Azure Storage key / SAS-token blob exfiltration",
+      "detection": "Detect Storage key / SAS exfil (listKeys on the control plane; StorageRead on data)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Collection",
+      "tactic": "TA0009",
+      "techniques": [
+        "T1530"
+      ],
+      "certs": [
+        "cartp"
+      ]
+    },
+    {
       "id": "azure-vm-runcommand",
       "attack": "Azure VM Run Command (execute on the guest from ARM)",
       "detection": "Detect Azure VM Run Command (Activity Log, runCommand action)",
@@ -981,6 +1071,22 @@
       "tactic": "TA0002",
       "techniques": [
         "T1651"
+      ],
+      "certs": [
+        "cartp"
+      ]
+    },
+    {
+      "id": "azuread-azurehound",
+      "attack": "AzureHound collection (Entra ID + Azure RM attack-path graph)",
+      "detection": "Detect AzureHound collection (Graph activity burst; non-interactive SP sign-in)",
+      "group": "Cloud IAM (Entra · AWS · GCP)",
+      "phase": "Discovery",
+      "tactic": "TA0007",
+      "techniques": [
+        "T1087.004",
+        "T1069.003",
+        "T1526"
       ],
       "certs": [
         "cartp"
