@@ -1,7 +1,9 @@
 // Build-time fleet status for the /status board. For each repo it reads two version
 // lines from GitHub: the repo's OWN latest release tag, and — for the Core-vendoring
 // layers — the Core tag it vendors (from the committed core.lock), compared against
-// Core's latest release to surface drift.
+// Core's latest release to surface drift. Beside those it reads three health signals:
+// the CI verdict on the head of main, the open-PR count, and the open / stale issue
+// counts — so one table answers "is anything in the fleet on fire?".
 //
 // Fetched once per build, exactly like src/lib/github.ts (Astro frontmatter runs at
 // build time for static output): token-aware, time-boxed, and ALWAYS null-safe, so a
@@ -11,12 +13,27 @@
 import { site } from '../data/site';
 import { repos, type Layer } from '../data/repos';
 
+// The three repos outside the layer model (CLAUDE.fleet.md, "Outside the layers").
+// They carry no core.lock, but their CI and backlog are fleet health all the same.
+export type StatusLayer = Layer | 'aux';
+const auxRepos = ['htpx', 'dotfiles-nvim', 'dotfiles-web'];
+
+// An issue untouched for this long counts as stale.
+export const STALE_DAYS = 30;
+
+export type CiState = 'passing' | 'failing' | 'pending' | 'none';
+
 export interface FleetRepoStatus {
   name: string;
-  layer: Layer;
+  layer: StatusLayer;
   release: string | null; // this repo's own latest release tag (its second version line)
   vendoredCore: string | null; // the Core tag it vendors (core.lock core_tag) — os/role only
   drift: 'current' | 'behind' | 'unknown' | null; // vendoredCore vs Core's latest release
+  ci: CiState | null; // check runs on the head of main, aggregated; null = unreachable
+  openPrs: number | null;
+  openIssues: number | null; // issues only, PRs excluded
+  staleIssues: number | null; // open issues not updated in STALE_DAYS
+  capped: boolean; // the backlog hit the 100-item page, so the counts are a floor
 }
 
 export interface FleetStatus {
@@ -76,6 +93,40 @@ async function vendoredCore(name: string): Promise<string | null> {
   return t ? t[1].trim() : null;
 }
 
+// Every check run on the head of main, folded into one verdict. A single red run
+// (failure, timeout, startup failure, or one waiting on approval) makes the commit
+// failing; anything still queued or running makes it pending. Cancelled and skipped
+// runs are neutral. This reads the commit rather than "the latest workflow run",
+// because the latest run is often one scheduled job and says nothing about the rest.
+const RED = new Set(['failure', 'timed_out', 'startup_failure', 'action_required']);
+async function ciOnMain(name: string): Promise<CiState | null> {
+  const j = await fetchJson(api(name, '/commits/main/check-runs?per_page=100'));
+  if (!j || !Array.isArray(j.check_runs)) return null;
+  const runs: any[] = j.check_runs;
+  if (runs.length === 0) return 'none';
+  if (runs.some((r) => RED.has(r.conclusion))) return 'failing';
+  if (runs.some((r) => r.status !== 'completed')) return 'pending';
+  return 'passing';
+}
+
+// Open PRs, open issues and stale issues from ONE call: the issues endpoint lists
+// PRs too (they carry a `pull_request` key). A page of 100 covers every repo in the
+// fleet today; if one ever fills it, `capped` says the numbers are a floor.
+async function backlog(name: string) {
+  const j = await fetchJson(api(name, '/issues?state=open&per_page=100'));
+  if (!Array.isArray(j)) return { openPrs: null, openIssues: null, staleIssues: null, capped: false };
+  const cutoff = Date.now() - STALE_DAYS * 86_400_000;
+  const prs = j.filter((i) => i.pull_request);
+  const issues = j.filter((i) => !i.pull_request);
+  const stale = issues.filter((i) => new Date(i.updated_at).getTime() < cutoff);
+  return {
+    openPrs: prs.length,
+    openIssues: issues.length,
+    staleIssues: stale.length,
+    capped: j.length >= 100,
+  };
+}
+
 // The bare X.Y.Z base of a version/tag/describe string, for an apples-to-apples
 // compare: "v3.1.0", "3.1.0", and "v3.1.0-2-g8acc1c0" all → "3.1.0".
 const baseVer = (t: string | null): string | null =>
@@ -84,15 +135,21 @@ const baseVer = (t: string | null): string | null =>
 // Only the Core-vendoring layers (os + role) carry a core.lock. `core` is the
 // reference itself; `host` (Windows) replicates Core rather than vendoring it — so
 // neither shows a drift status.
-const vendorsCore = (layer: Layer) => layer === 'os' || layer === 'role';
+const vendorsCore = (layer: StatusLayer) => layer === 'os' || layer === 'role';
 
 export async function getFleetStatus(): Promise<FleetStatus> {
   const coreLatest = await latestRelease('dotfiles-core');
+  const all: { name: string; layer: StatusLayer }[] = [
+    ...repos.map((r) => ({ name: r.name, layer: r.layer as StatusLayer })),
+    ...auxRepos.map((name) => ({ name, layer: 'aux' as const })),
+  ];
   const statuses = await Promise.all(
-    repos.map(async (r): Promise<FleetRepoStatus> => {
-      const [release, core] = await Promise.all([
+    all.map(async (r): Promise<FleetRepoStatus> => {
+      const [release, core, ci, bl] = await Promise.all([
         latestRelease(r.name),
         vendorsCore(r.layer) ? vendoredCore(r.name) : Promise.resolve(null),
+        ciOnMain(r.name),
+        backlog(r.name),
       ]);
       let drift: FleetRepoStatus['drift'] = null;
       if (vendorsCore(r.layer)) {
@@ -100,7 +157,7 @@ export async function getFleetStatus(): Promise<FleetStatus> {
         const cb = baseVer(coreLatest);
         drift = vb && cb ? (vb === cb ? 'current' : 'behind') : 'unknown';
       }
-      return { name: r.name, layer: r.layer, release, vendoredCore: core, drift };
+      return { name: r.name, layer: r.layer, release, vendoredCore: core, drift, ci, ...bl };
     })
   );
   return { coreLatest, generatedAt: new Date().toISOString(), repos: statuses };
