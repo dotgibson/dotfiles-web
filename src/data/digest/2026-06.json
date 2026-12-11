@@ -1,0 +1,439 @@
+{
+  "month": "2026-06",
+  "partial": false,
+  "window": {
+    "from": "2026-06-01T00:00:00.000Z",
+    "to": "2026-07-01T00:00:00.000Z"
+  },
+  "totals": {
+    "prs": 3,
+    "botPrs": 0,
+    "directCommits": 1111,
+    "reposTouched": 13,
+    "features": 15,
+    "fixes": 10,
+    "releases": 4
+  },
+  "releases": [
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.1.0",
+      "date": "2026-06-29"
+    },
+    {
+      "repo": "htpx",
+      "version": "v1.4.0",
+      "date": "2026-06-30"
+    },
+    {
+      "repo": "htpx",
+      "version": "v1.3.0",
+      "date": "2026-06-30"
+    },
+    {
+      "repo": "htpx",
+      "version": "v1.2.0",
+      "date": "2026-06-30"
+    }
+  ],
+  "coverage": {
+    "htpx": {
+      "redAdded": 36,
+      "redRemoved": 0,
+      "blueAdded": 35,
+      "blueRemoved": 0
+    },
+    "sigma": {
+      "added": 28,
+      "removed": 0
+    },
+    "loopClosed": null
+  },
+  "writeups": [],
+  "repos": [
+    {
+      "repo": "dotfiles-MacBook",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 187,
+      "types": {
+        "other": 170,
+        "chore": 15,
+        "feat": 1,
+        "nvim": 1,
+        "bootstrap": 1
+      },
+      "highlights": [
+        {
+          "sha": "596eb614122e",
+          "date": "2026-06-27",
+          "pr": 33,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "route --only/--skip to the shared module selector (Track B)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 102,
+      "types": {
+        "other": 88,
+        "chore": 14,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "78c170812a55",
+          "date": "2026-06-27",
+          "pr": 33,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "route --only/--skip to the shared module selector (Track B)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-web",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 48,
+      "types": {
+        "other": 47,
+        "feat": 1,
+        "release": 1
+      },
+      "highlights": [
+        {
+          "sha": "f8c8e03a5184",
+          "date": "2026-06-27",
+          "pr": 34,
+          "type": "feat",
+          "scope": "generator",
+          "breaking": false,
+          "subject": "enable module selection for Kali + macOS (Track B complete)"
+        }
+      ]
+    },
+    {
+      "repo": "htpx",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 36,
+      "types": {
+        "other": 12,
+        "sync": 1,
+        "chore": 1,
+        "fix": 10,
+        "feat": 11,
+        "docs": 1
+      },
+      "highlights": [
+        {
+          "sha": "1aaaba5124ea",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "KQL/doc accuracy on the device-code pair"
+        },
+        {
+          "sha": "27b6c085fcf5",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "device-code phishing pair — first cloud/Entra pair (corpus 15 -> 16)"
+        },
+        {
+          "sha": "26421216c5d0",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "use repo-standard 4688 fields in the Potato detection"
+        },
+        {
+          "sha": "0ca7135eedb3",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "SeImpersonate/Potato privesc pair (corpus 14 -> 15)"
+        },
+        {
+          "sha": "dad289384970",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "canonical host field, IPC$ filter, slot-fill unconstrained-deleg"
+        },
+        {
+          "sha": "04eec7de860e",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "unconstrained-deleg + DPAPI backup-key pairs (corpus 12 -> 14)"
+        },
+        {
+          "sha": "0128879d917d",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "placeholder the RBCD machine creds; add \"write\" to RBCD row"
+        },
+        {
+          "sha": "72864e374328",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "net-new delegation/key-trust pairs (corpus 10 -> 12)"
+        },
+        {
+          "sha": "190c90b4ed7f",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "tighten LSASS pair to one technique; add network platform"
+        },
+        {
+          "sha": "ab5a97bbdf84",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "add LSASS-dump and RDP-hijack pairs (corpus 8 -> 10)"
+        },
+        {
+          "sha": "5daf5e3b1f30",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "cite upstream in blue source: (drop circular PURPLE-TEAM pointer)"
+        },
+        {
+          "sha": "7a50ab3fc676",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "add password-spray and AD CS ESC1 pairs (corpus 6 -> 8)"
+        },
+        {
+          "sha": "2b3e1574e67b",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "address review on relay/coercion pairs"
+        },
+        {
+          "sha": "7ca2839e68aa",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "add NTLM-relay and coercion pairs (corpus 4 -> 6)"
+        },
+        {
+          "sha": "08638e3feb77",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "map {{lhost}} to <your-ip>; fix README fence in list item"
+        },
+        {
+          "sha": "b47a7d24af06",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "wire the red side — generate hacktheplanet blocks from entries"
+        },
+        {
+          "sha": "18f8b865bbde",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "harden gen-views id lookup; drop redundant shellcheck step"
+        },
+        {
+          "sha": "44cbe1ea3b98",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "resolve source-of-truth via generated+gated overlap"
+        },
+        {
+          "sha": "b3ce8d0d8753",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "wire htpx into the shell + grow the corpus to 4 paired concepts"
+        },
+        {
+          "sha": "fb0bca7413e1",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "fix",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "parse only frontmatter in _field; flag unfilled slots before copy"
+        },
+        {
+          "sha": "1bac849ccec5",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": "companion",
+          "breaking": false,
+          "subject": "MVP of the structured red<->blue pentest companion"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 24,
+      "types": {
+        "other": 18,
+        "chore": 4,
+        "ci": 1,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "75d746ef835e",
+          "date": "2026-06-27",
+          "pr": null,
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "subject": "scaffold dotfiles-Defense (blue Role)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Alpine",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 65,
+      "types": {
+        "other": 51,
+        "chore": 14
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 62,
+      "types": {
+        "other": 49,
+        "chore": 13
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-core",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 195,
+      "types": {
+        "other": 194,
+        "chore": 1
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 63,
+      "types": {
+        "other": 50,
+        "chore": 13
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Gentoo",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 64,
+      "types": {
+        "other": 50,
+        "chore": 14
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 36,
+      "types": {
+        "other": 35,
+        "chore": 1
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-openSUSE",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 65,
+      "types": {
+        "other": 51,
+        "chore": 14
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "prs": 0,
+      "botPrs": 0,
+      "directCommits": 164,
+      "types": {
+        "other": 162,
+        "b4": 2
+      },
+      "highlights": []
+    }
+  ]
+}

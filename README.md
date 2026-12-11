@@ -82,6 +82,7 @@ from the code they describe.
 | Coverage scoreboard | `/scoreboard` | Every htpx attack on an ATT&CK matrix: its rule in Defense and whether a replay fixture proves it fires, plus a Navigator layer |
 | Docs hub | `/docs` | Concepts, guides, reference, and a generated page per repo |
 | Changelog | `/changelog` | A mirror of each repo's `CHANGELOG.md` |
+| Monthly digest | `/digest` | What the fleet shipped each month — PRs, releases, new htpx/Sigma coverage, write-ups — built from git history by `scripts/collect-digest.mjs` and landed by a bot PR on the 1st (`.github/workflows/digest.yml`), with an RSS feed |
 
 ### Languages
 
