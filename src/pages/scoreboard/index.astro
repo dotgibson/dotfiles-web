@@ -9,6 +9,7 @@ import {
   loop,
   columns,
   techniques,
+  certTracks,
   STATES,
   stateMeta,
   attackUrl,
@@ -18,6 +19,7 @@ import {
 
 const cols = loop ? columns(loop) : [];
 const techs = loop ? techniques(loop) : [];
+const certs = loop ? certTracks(loop) : [];
 
 const layerPath = withBase('/scoreboard/navigator-layer.json');
 const layerAbs = new URL(layerPath, Astro.site).href;
@@ -188,6 +190,59 @@ const detail = Object.fromEntries(cols.flatMap((c) => c.cells.map((a) => [a.id, 
                 </tbody>
               </table>
             </div>
+
+            {certs.length > 0 && (
+              <>
+                <div class="sb-table-head">
+                  <h2>By certification track</h2>
+                  <p class="lead">
+                    The same attacks grouped by the offensive certification whose syllabus they fall
+                    under, tagged in the htpx entry's <code>certs:</code> field. <strong>Proven</strong> is
+                    how many of a track's attacks are closed end-to-end — the same bar as everywhere else
+                    on this page. The cloud / SaaS / CI-CD slice carries no track and is not counted here.
+                  </p>
+                </div>
+                <div class="table-wrap">
+                  <table class="sb-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Track</th>
+                        <th scope="col">Proven</th>
+                        <th scope="col">htpx attacks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {certs.map((t) => (
+                        <tr>
+                          <td>
+                            <span class="sb-cert__name">{t.name}</span>
+                            <span class="sb-cert__meta">
+                              <code>{t.slug}</code> · {t.vendor}
+                            </span>
+                          </td>
+                          <td class="sb-num">
+                            {t.closed}/{t.total}
+                          </td>
+                          <td class="sb-attacks">
+                            {t.attacks.map((a) => (
+                              <a
+                                href={htpxUrl(a.id)}
+                                target="_blank"
+                                rel="noopener"
+                                class={`sb-tag sb-tag--${a.state}`}
+                                title={`${a.title ?? a.id} — ${stateMeta[a.state].label}`}
+                              >
+                                {a.id}
+                              </a>
+                            ))}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
 
             <p class="sb-foot">
               Generated from dotfiles-Defense's drift-gated
@@ -554,6 +609,18 @@ const detail = Object.fromEntries(cols.flatMap((c) => c.cells.map((a) => [a.id, 
   .sb-num {
     font-family: var(--font-mono);
     white-space: nowrap;
+  }
+  .sb-cert__name {
+    display: block;
+  }
+  .sb-cert__meta {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .sb-cert__meta code {
+    text-transform: uppercase;
   }
   .sb-pill {
     display: inline-block;
