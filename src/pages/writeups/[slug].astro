@@ -1,0 +1,254 @@
+---
+// /writeups/<box> — one write-up. The technique panel above the prose is the point: each
+// htpx attack the box used, its ATT&CK tactic and techniques, the detection it is paired
+// with, and that detection's purple-loop state. Data model in src/lib/writeups.ts.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/url';
+import { attackUrl, fmtDate, provenCount, rows, techniques } from '../../lib/writeups';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writeups');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const r = rows(entry);
+const techs = techniques(entry);
+const pc = provenCount(entry);
+const d = entry.data;
+const description = d.summary || `${d.title} (${d.platform}) — a write-up mapped to ATT&CK through htpx.`;
+---
+
+<Base title={`${d.title} — write-up`} description={description}>
+  <section class="section">
+    <div class="container wu">
+      <a class="wu-back" href={withBase('/writeups')}>← All write-ups</a>
+      <div class="section-head">
+        <span class="eyebrow">{d.platform}{d.status === 'own-lab' ? ' · own lab' : ' · retired'}</span>
+        <h1>{d.title}</h1>
+        <p class="wu-meta">
+          {d.os && <span>{d.os}</span>}
+          {d.difficulty && <span>{d.difficulty}</span>}
+          <span>{fmtDate(d.date)}</span>
+          {d.certs.map((c) => <span class="wu-cert">{c}</span>)}
+        </p>
+      </div>
+
+      {
+        r.length > 0 && (
+          <div class="wu-panel">
+            <div class="wu-panel__head">
+              <h2>The path, on ATT&CK</h2>
+              <p>
+                Each step beside its paired detection. <strong>{pc.proven} of {pc.total}</strong> have a
+                rule the <a href={withBase('/scoreboard')}>purple loop</a> has proved fires.
+              </p>
+            </div>
+            <div class="table-wrap">
+              <table class="wu-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Tactic</th>
+                    <th scope="col">Attack (htpx)</th>
+                    <th scope="col">Techniques</th>
+                    <th scope="col">Caught by</th>
+                    <th scope="col">Loop</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {r.map((x) => (
+                    <tr>
+                      <td class="wu-tactic">{x.phase}</td>
+                      <td>
+                        <a href={x.url} target="_blank" rel="noopener">{x.title}</a>
+                        <code class="wu-id">{x.id}</code>
+                      </td>
+                      <td class="wu-techs">
+                        {x.techniques.map((t) => (
+                          <a href={attackUrl(t)} target="_blank" rel="noopener">
+                            <code>{t}</code>
+                          </a>
+                        ))}
+                      </td>
+                      <td>{x.detection}</td>
+                      <td>
+                        <span class={`wu-pill wu-pill--${x.state ?? 'none'}`}>{x.stateLabel}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {
+              techs.length > r.flatMap((x) => x.techniques).length && (
+                <p class="wu-extra">
+                  Also cited:{' '}
+                  {techs
+                    .filter((t) => !r.some((x) => x.techniques.includes(t)))
+                    .map((t) => (
+                      <a href={attackUrl(t)} target="_blank" rel="noopener">
+                        <code>{t}</code>
+                      </a>
+                    ))}
+                </p>
+              )
+            }
+          </div>
+        )
+      }
+
+      <article class="wu-prose">
+        <Content />
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wu {
+    max-width: 52rem;
+  }
+  .wu-back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .wu-back:hover {
+    color: var(--accent);
+  }
+  .wu-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .wu-cert {
+    font-size: 0.76rem;
+    padding: 0 0.45rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .wu-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem 0.6rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .wu-panel__head h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.3rem;
+  }
+  .wu-panel__head p {
+    color: var(--text-dim);
+    margin: 0 0 0.9rem;
+    font-size: 0.92rem;
+  }
+  .wu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .wu-table th,
+  .wu-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .wu-table th {
+    color: var(--text-dim);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .wu-table a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .wu-tactic {
+    white-space: nowrap;
+    color: var(--text-dim);
+  }
+  .wu-id {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .wu-techs {
+    white-space: nowrap;
+  }
+  .wu-techs a {
+    display: block;
+  }
+  .wu-pill {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    color: var(--st);
+    border: 1px solid color-mix(in srgb, var(--st) 55%, transparent);
+  }
+  .wu-pill--closed { --st: var(--tn-green); }
+  .wu-pill--unproven { --st: var(--tn-yellow); }
+  .wu-pill--undetected { --st: var(--tn-red); }
+  .wu-pill--unpaired,
+  .wu-pill--none { --st: var(--tn-comment); }
+  .wu-extra {
+    color: var(--text-dim);
+    font-size: 0.86rem;
+  }
+  .wu-extra a {
+    margin-right: 0.4rem;
+  }
+
+  /* Rendered Markdown — the same reading rhythm as the docs hub. */
+  .wu-prose :global(h2) {
+    font-size: 1.45rem;
+    margin: 2.25rem 0 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .wu-prose :global(h3) {
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .wu-prose :global(p),
+  .wu-prose :global(li) {
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .wu-prose :global(a) {
+    color: var(--accent);
+  }
+  .wu-prose :global(strong) {
+    color: var(--text);
+  }
+  .wu-prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.1rem 0.35rem;
+  }
+  .wu-prose :global(pre) {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+  }
+  .wu-prose :global(pre code) {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+</style>
