@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getFleetStatus } from '../lib/fleet-status';
+import { getFleetStatus, STALE_DAYS } from '../lib/fleet-status';
 import { layerMeta } from '../data/repos';
 import { fleetCounts } from '../data/metrics';
 import { withBase } from '../lib/url';
@@ -8,7 +8,7 @@ import { withBase } from '../lib/url';
 const fleet = await getFleetStatus();
 
 // Layer-model order: Core first, then OS-native, Role, Host.
-const layerOrder: Record<string, number> = { core: 0, os: 1, role: 2, host: 3 };
+const layerOrder: Record<string, number> = { core: 0, os: 1, role: 2, host: 3, aux: 4 };
 const rows = [...fleet.repos].sort(
   (a, b) => (layerOrder[a.layer] ?? 9) - (layerOrder[b.layer] ?? 9) || a.name.localeCompare(b.name)
 );
@@ -19,6 +19,20 @@ const driftText = (d: string | null) =>
 const vendoredText = (r: (typeof rows)[number]) =>
   r.vendoredCore ?? (r.layer === 'core' ? 'reference' : r.layer === 'host' ? 'replicated' : '—');
 
+const layerText = (l: string) => (l === 'aux' ? 'Outside layers' : (layerMeta[l as keyof typeof layerMeta]?.label ?? l));
+
+// A count, or "—" when GitHub didn't answer; "100+" when the one-page read filled up.
+const n = (v: number | null, capped = false) => (v == null ? '—' : capped ? `${v}+` : String(v));
+
+const failing = rows.filter((r) => r.ci === 'failing').length;
+const totalPrs = rows.reduce((a, r) => a + (r.openPrs ?? 0), 0);
+const totalStale = rows.reduce((a, r) => a + (r.staleIssues ?? 0), 0);
+const health = [
+  failing ? `${failing} failing CI` : 'CI green',
+  `${totalPrs} open PR${totalPrs === 1 ? '' : 's'}`,
+  `${totalStale} stale issue${totalStale === 1 ? '' : 's'}`,
+].join(' · ');
+
 const generated = new Date(fleet.generatedAt).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'short',
@@ -27,7 +41,8 @@ const generated = new Date(fleet.generatedAt).toLocaleDateString('en-US', {
 
 // If GitHub was unreachable at build time everything is null — say so plainly
 // rather than render an empty, misleading board.
-const anyData = fleet.coreLatest != null || fleet.repos.some((r) => r.release || r.vendoredCore);
+const anyData =
+  fleet.coreLatest != null || fleet.repos.some((r) => r.release || r.vendoredCore || r.ci);
 const behind = rows.filter((r) => r.drift === 'behind').length;
 const unknown = rows.filter((r) => r.drift === 'unknown').length;
 // Only claim "all current" when nothing is behind AND nothing is unresolved — an
@@ -49,12 +64,13 @@ const summary =
       <h1>Fleet status</h1>
       <p class="lede">
         Every repo carries two version lines — its own release tag and the Core it vendors. This
-        board reads both from GitHub when the site is built and flags any repo behind the latest
-        Core release.
+        board reads both from GitHub when the site is built, flags any repo behind the latest
+        Core release, and shows each repo's health: CI on the head of <code>main</code>, open PRs,
+        and open issues (stale = untouched for {STALE_DAYS} days).
       </p>
       <p class="meta">
         Reference: Core <strong>{fleet.coreLatest ?? '—'}</strong>
-        {anyData && <> · {summary}</>}
+        {anyData && <> · {summary} · {health}</>}
         · as of {generated}
       </p>
     </header>
@@ -78,6 +94,10 @@ const summary =
                 <th>Release</th>
                 <th>Vendored Core</th>
                 <th>Status</th>
+                <th>CI</th>
+                <th class="num">PRs</th>
+                <th class="num">Issues</th>
+                <th class="num">Stale</th>
               </tr>
             </thead>
             <tbody>
@@ -88,12 +108,33 @@ const summary =
                       {r.name}
                     </a>
                   </td>
-                  <td>{layerMeta[r.layer]?.label ?? r.layer}</td>
+                  <td>{layerText(r.layer)}</td>
                   <td class="mono">{r.release ?? '—'}</td>
                   <td class="mono">{vendoredText(r)}</td>
                   <td>
                     <span class:list={['badge', r.drift ?? 'none']}>{driftText(r.drift)}</span>
                   </td>
+                  <td>
+                    <a
+                      class:list={['badge', `ci-${r.ci ?? 'none'}`]}
+                      href={`https://github.com/dotgibson/${r.name}/actions?query=branch%3Amain`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {r.ci ?? '—'}
+                    </a>
+                  </td>
+                  <td class="num">
+                    <a href={`https://github.com/dotgibson/${r.name}/pulls`} target="_blank" rel="noopener noreferrer">
+                      {n(r.openPrs, r.capped)}
+                    </a>
+                  </td>
+                  <td class="num">
+                    <a href={`https://github.com/dotgibson/${r.name}/issues`} target="_blank" rel="noopener noreferrer">
+                      {n(r.openIssues, r.capped)}
+                    </a>
+                  </td>
+                  <td class:list={['num', { warn: (r.staleIssues ?? 0) > 0 }]}>{n(r.staleIssues, r.capped)}</td>
                 </tr>
               ))}
             </tbody>
@@ -104,7 +145,8 @@ const summary =
 
     <p class="note">
       Drift, integrity, and pin freshness are <em>enforced</em> in CI (fleet-drift, core-integrity,
-      freshness); this page is the read-only glance. See the
+      freshness); this page is the read-only glance, rebuilt daily. The same table prints live in a
+      terminal with <code>make fleet-health</code> in dotfiles-core. See the
       <a href={withBase('/architecture')}>architecture</a> for how Core vendoring works.
     </p>
   </section>
@@ -186,6 +228,32 @@ const summary =
   }
   .badge.unknown,
   .badge.none {
+    color: var(--text-dim);
+    background: var(--bg-code);
+  }
+  .num {
+    text-align: right;
+  }
+  td.warn {
+    color: var(--tn-orange);
+    font-weight: 600;
+  }
+  a.badge {
+    text-decoration: none;
+  }
+  .badge.ci-passing {
+    color: var(--tn-green);
+    background: color-mix(in srgb, var(--tn-green) 15%, transparent);
+  }
+  .badge.ci-failing {
+    color: var(--tn-red);
+    background: color-mix(in srgb, var(--tn-red) 15%, transparent);
+  }
+  .badge.ci-pending {
+    color: var(--tn-yellow);
+    background: color-mix(in srgb, var(--tn-yellow) 15%, transparent);
+  }
+  .badge.ci-none {
     color: var(--text-dim);
     background: var(--bg-code);
   }
