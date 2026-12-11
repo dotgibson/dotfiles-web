@@ -1,0 +1,200 @@
+{
+  "month": "2026-11",
+  "partial": false,
+  "window": {
+    "from": "2026-11-01T00:00:00.000Z",
+    "to": "2026-12-01T00:00:00.000Z"
+  },
+  "totals": {
+    "prs": 10,
+    "botPrs": 23,
+    "directCommits": 0,
+    "reposTouched": 11,
+    "features": 0,
+    "fixes": 6,
+    "releases": 0
+  },
+  "releases": [],
+  "coverage": {
+    "htpx": {
+      "redAdded": 0,
+      "redRemoved": 0,
+      "blueAdded": 0,
+      "blueRemoved": 0
+    },
+    "sigma": {
+      "added": 0,
+      "removed": 0
+    },
+    "loopClosed": null
+  },
+  "writeups": [],
+  "repos": [
+    {
+      "repo": "dotfiles-nvim",
+      "prs": 2,
+      "botPrs": 4,
+      "directCommits": 0,
+      "types": {
+        "nvim": 1,
+        "fix": 1
+      },
+      "highlights": [
+        {
+          "sha": "df179472ab7b",
+          "date": "2026-11-23",
+          "pr": 18,
+          "type": "fix",
+          "scope": "freshness",
+          "breaking": false,
+          "subject": "fail the run when no App token was minted"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "prs": 2,
+      "botPrs": 2,
+      "directCommits": 0,
+      "types": {
+        "fix": 1,
+        "chore": 1
+      },
+      "highlights": [
+        {
+          "sha": "b0246c6df341",
+          "date": "2026-11-23",
+          "pr": 376,
+          "type": "fix",
+          "scope": "companion-freshness",
+          "breaking": false,
+          "subject": "compare against htpx's latest release, not main"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-core",
+      "prs": 1,
+      "botPrs": 3,
+      "directCommits": 0,
+      "types": {
+        "fix": 1
+      },
+      "highlights": [
+        {
+          "sha": "3d5a5e5b0046",
+          "date": "2026-11-23",
+          "pr": 1290,
+          "type": "fix",
+          "scope": "fleet-app",
+          "breaking": false,
+          "subject": "fail a self-PR bot that cannot mint, and register dotfiles-nvim"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 0,
+      "types": {
+        "fix": 1
+      },
+      "highlights": [
+        {
+          "sha": "4ebcdc28f44f",
+          "date": "2026-11-23",
+          "pr": 218,
+          "type": "fix",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "keep the resolve gate green on F45, and go-install shfmt there"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-web",
+      "prs": 1,
+      "botPrs": 7,
+      "directCommits": 0,
+      "types": {
+        "fix": 1
+      },
+      "highlights": [
+        {
+          "sha": "094b19fabc73",
+          "date": "2026-11-23",
+          "pr": 346,
+          "type": "fix",
+          "scope": "fleet-sync",
+          "breaking": false,
+          "subject": "fail the run when no App token was minted, and mint with client-id"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "prs": 1,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {
+        "fix": 1
+      },
+      "highlights": [
+        {
+          "sha": "85bfe3945829",
+          "date": "2026-11-23",
+          "pr": 301,
+          "type": "fix",
+          "scope": "sync-bots",
+          "breaking": false,
+          "subject": "fail the run when no fleet App token was minted"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "prs": 1,
+      "botPrs": 0,
+      "directCommits": 0,
+      "types": {
+        "ci": 1
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-openSUSE",
+      "prs": 1,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {
+        "ci": 1
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Alpine",
+      "prs": 0,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "prs": 0,
+      "botPrs": 3,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Gentoo",
+      "prs": 0,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {},
+      "highlights": []
+    }
+  ]
+}

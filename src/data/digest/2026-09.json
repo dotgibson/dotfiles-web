@@ -1,0 +1,3081 @@
+{
+  "month": "2026-09",
+  "partial": false,
+  "window": {
+    "from": "2026-09-01T00:00:00.000Z",
+    "to": "2026-10-01T00:00:00.000Z"
+  },
+  "totals": {
+    "prs": 620,
+    "botPrs": 314,
+    "directCommits": 16,
+    "reposTouched": 15,
+    "features": 102,
+    "fixes": 188,
+    "releases": 28
+  },
+  "releases": [
+    {
+      "repo": "dotfiles-core",
+      "version": "v6.0.1",
+      "date": "2026-09-01"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v6.1.0",
+      "date": "2026-09-02"
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.7.0",
+      "date": "2026-09-03"
+    },
+    {
+      "repo": "htpx",
+      "version": "v3.2.0",
+      "date": "2026-09-03"
+    },
+    {
+      "repo": "htpx",
+      "version": "v3.1.0",
+      "date": "2026-09-03"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.0.0",
+      "date": "2026-09-04"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.1.0",
+      "date": "2026-09-06"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.1.2",
+      "date": "2026-09-07"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.2.0",
+      "date": "2026-09-08"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.3.0",
+      "date": "2026-09-09"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.4.4",
+      "date": "2026-09-13"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.4.3",
+      "date": "2026-09-13"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.4.2",
+      "date": "2026-09-13"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.4.1",
+      "date": "2026-09-13"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.4.0",
+      "date": "2026-09-13"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.5.0",
+      "date": "2026-09-14"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.8.0",
+      "date": "2026-09-15"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.7.0",
+      "date": "2026-09-15"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.6.0",
+      "date": "2026-09-15"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.9.0",
+      "date": "2026-09-16"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.10.0",
+      "date": "2026-09-17"
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "version": "v1.0.0",
+      "date": "2026-09-17"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.11.0",
+      "date": "2026-09-18"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.12.0",
+      "date": "2026-09-24"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.13.0",
+      "date": "2026-09-25"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.14.0",
+      "date": "2026-09-29"
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "v1.8.0",
+      "date": "2026-09-29"
+    },
+    {
+      "repo": "htpx",
+      "version": "v3.3.0",
+      "date": "2026-09-29"
+    }
+  ],
+  "coverage": {
+    "htpx": {
+      "redAdded": 5,
+      "redRemoved": 0,
+      "blueAdded": 6,
+      "blueRemoved": 1
+    },
+    "sigma": {
+      "added": 13,
+      "removed": 0
+    },
+    "loopClosed": null
+  },
+  "writeups": [],
+  "repos": [
+    {
+      "repo": "dotfiles-core",
+      "prs": 280,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "feat": 60,
+        "fix": 79,
+        "docs": 54,
+        "other": 23,
+        "chore": 16,
+        "ci": 4,
+        "test": 3,
+        "refactor": 7,
+        "research": 30,
+        "perf": 4
+      },
+      "highlights": [
+        {
+          "sha": "8fd6d48b9dc7",
+          "date": "2026-09-30",
+          "pr": 1243,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "run the fleet-wide gates against the real siblings on every Core PR"
+        },
+        {
+          "sha": "0aad7a49a291",
+          "date": "2026-09-30",
+          "pr": 1247,
+          "type": "fix",
+          "scope": "release-readiness",
+          "breaking": false,
+          "subject": "name the fleet-state commands exactly as the job grants them"
+        },
+        {
+          "sha": "ac6dccf36d4c",
+          "date": "2026-09-30",
+          "pr": 1242,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "enforce and gate SHA-pin requirement fleet-wide (#1226)"
+        },
+        {
+          "sha": "23de8b100da8",
+          "date": "2026-09-30",
+          "pr": 1241,
+          "type": "feat",
+          "scope": "release-readiness",
+          "breaking": false,
+          "subject": "gate the fleet-wide checks against the siblings before a tag"
+        },
+        {
+          "sha": "8d71329aae23",
+          "date": "2026-09-30",
+          "pr": 1230,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "scrub Core knobs read arithmetically too (#1229)"
+        },
+        {
+          "sha": "f6dff883e882",
+          "date": "2026-09-30",
+          "pr": 1224,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "keep the newer Core on a box with two checkouts (#1211)"
+        },
+        {
+          "sha": "83067cbc7640",
+          "date": "2026-09-29",
+          "pr": 1205,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "scrub every Core shell knob from the suite's host env (#1204)"
+        },
+        {
+          "sha": "175a158fd97c",
+          "date": "2026-09-30",
+          "pr": 1199,
+          "type": "fix",
+          "scope": "matrix",
+          "breaking": false,
+          "subject": "Tumbleweed's tree-sitter is 0.27.0, and its lib is libtree-sitter0_27"
+        },
+        {
+          "sha": "398baab59715",
+          "date": "2026-09-30",
+          "pr": 1209,
+          "type": "fix",
+          "scope": "routines",
+          "breaking": false,
+          "subject": "let freshness-triage read upstream releases for CLI pins (#1203)"
+        },
+        {
+          "sha": "b994e97f3e58",
+          "date": "2026-09-30",
+          "pr": 1228,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "fleet-protection reports each repo's SHA-pin enforcement"
+        },
+        {
+          "sha": "49c4afab3247",
+          "date": "2026-09-30",
+          "pr": 1236,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "lint-call carries the pull_request_target ban to the fleet"
+        },
+        {
+          "sha": "9d0acf1ef543",
+          "date": "2026-09-30",
+          "pr": 1227,
+          "type": "feat",
+          "scope": "tools",
+          "breaking": false,
+          "subject": "jc turns command output into JSON"
+        },
+        {
+          "sha": "116a91e8b04e",
+          "date": "2026-09-30",
+          "pr": 1216,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "ban the pull_request_target trigger in the modern floor"
+        },
+        {
+          "sha": "a9b55fb5773d",
+          "date": "2026-09-30",
+          "pr": 1232,
+          "type": "fix",
+          "scope": "doctor",
+          "breaking": false,
+          "subject": "quote the relink remedy's path whenever it needs it (#1231)"
+        },
+        {
+          "sha": "69fe5a6db497",
+          "date": "2026-09-29",
+          "pr": 1214,
+          "type": "fix",
+          "scope": "doctor",
+          "breaking": false,
+          "subject": "name the checkout's bootstrap in every relink remedy (#1213, #1218)"
+        },
+        {
+          "sha": "ed118d08c290",
+          "date": "2026-09-25",
+          "pr": 1189,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "scrub BROWSER and ATUIN_* so a fleet shell's audit matches CI"
+        },
+        {
+          "sha": "acdf39c3c9e7",
+          "date": "2026-09-25",
+          "pr": 1187,
+          "type": "feat",
+          "scope": "aliases",
+          "breaking": false,
+          "subject": "CORE_SHADOW_CLASSICS=0 opts out of classic-name shadows"
+        },
+        {
+          "sha": "5def34ccec23",
+          "date": "2026-09-25",
+          "pr": 1186,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "a per-box relink stamp, read by core-doctor and a shell-start nudge"
+        },
+        {
+          "sha": "5972efdc42e8",
+          "date": "2026-09-24",
+          "pr": 1183,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "the suite no longer writes the developer's real ZDOTDIR; the fan-out gate skips binaries"
+        },
+        {
+          "sha": "40322a714118",
+          "date": "2026-09-24",
+          "pr": 1175,
+          "type": "fix",
+          "scope": "scaffold",
+          "breaking": false,
+          "subject": "new-os-repo.sh writes the LICENSE its README shield advertises"
+        },
+        {
+          "sha": "64875df67d7d",
+          "date": "2026-09-24",
+          "pr": 1178,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "floor rule 9 bans secrets: inherit; the routine caller maps its secret"
+        },
+        {
+          "sha": "fd201458a7b6",
+          "date": "2026-09-24",
+          "pr": 1171,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "rule 7 bans github.ref_name/base_ref, and workflow-scoped inputs.* (7b)"
+        },
+        {
+          "sha": "947ca99f1ca4",
+          "date": "2026-09-19",
+          "pr": 1152,
+          "type": "feat",
+          "scope": "scaffold",
+          "breaking": false,
+          "subject": "new-os-repo.sh writes the fleet's shield row into the README it scaffolds"
+        },
+        {
+          "sha": "17ca98f0cfec",
+          "date": "2026-09-18",
+          "pr": 1139,
+          "type": "fix",
+          "scope": "workflows",
+          "breaking": false,
+          "subject": "notify-web-call.yml promised a tolerance v7.0.0 withdrew (#1127)"
+        },
+        {
+          "sha": "fd4161a20479",
+          "date": "2026-09-17",
+          "pr": 1137,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "install neovim for the axis the #829 test actually belongs to (#1136)"
+        },
+        {
+          "sha": "1e27db487390",
+          "date": "2026-09-17",
+          "pr": 1134,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "the Windows drift row is a two-lock compare, not a subtree walk (#1124)"
+        },
+        {
+          "sha": "a52103dea1f5",
+          "date": "2026-09-17",
+          "pr": 1133,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "Core vendors dotfiles-nvim behind nvim.lock (#1123)"
+        },
+        {
+          "sha": "0d66291eed33",
+          "date": "2026-09-17",
+          "pr": 1117,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "a missing self-PR install is not the fan-out's 403 (#1116)"
+        },
+        {
+          "sha": "cd2101f6e175",
+          "date": "2026-09-17",
+          "pr": 1114,
+          "type": "feat",
+          "scope": "matrix",
+          "breaking": false,
+          "subject": "footnotes 5 and 33 enumerate from the TSV, not from prose (#1082)"
+        },
+        {
+          "sha": "c8672747822d",
+          "date": "2026-09-17",
+          "pr": 1113,
+          "type": "fix",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "the guard-verify report still described the stand-down #1102 removed (#1112)"
+        },
+        {
+          "sha": "d0042105e04d",
+          "date": "2026-09-17",
+          "pr": 1111,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "dotfiles-Windows is a justified App install, not a surplus one (#1110)"
+        },
+        {
+          "sha": "6e69ea01d661",
+          "date": "2026-09-17",
+          "pr": 1103,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "PKG_UNLISTED_TOOLS — a declaration says which verb binaries its package list deliberately does not name (#1087)"
+        },
+        {
+          "sha": "1ff5ec5764e1",
+          "date": "2026-09-17",
+          "pr": 1106,
+          "type": "fix",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "stop standing down under autostart — probe, and warn without disabling (#1102)"
+        },
+        {
+          "sha": "9537a98ef19f",
+          "date": "2026-09-17",
+          "pr": 1107,
+          "type": "fix",
+          "scope": "porting-matrix",
+          "breaking": false,
+          "subject": "--list was silent about a third of the document, and the test said otherwise (#1096)"
+        },
+        {
+          "sha": "5469eb038a5b",
+          "date": "2026-09-17",
+          "pr": 1101,
+          "type": "feat",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "measure the wedged daemon the autostart harness could not see (#1091)"
+        },
+        {
+          "sha": "430e10e4c306",
+          "date": "2026-09-17",
+          "pr": 1105,
+          "type": "feat",
+          "scope": "audit",
+          "breaking": false,
+          "subject": "teach rule 4 the shell-assignment surface"
+        },
+        {
+          "sha": "abd3cb72f4a3",
+          "date": "2026-09-17",
+          "pr": 1108,
+          "type": "fix",
+          "scope": "audit",
+          "breaking": false,
+          "subject": "§5f's ledger documented a nine-repo fleet — every stated ratio was one behind"
+        },
+        {
+          "sha": "998867086718",
+          "date": "2026-09-17",
+          "pr": 1083,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "fleet-protection files an issue when a repo loses its ruleset"
+        },
+        {
+          "sha": "40b0ced00004",
+          "date": "2026-09-17",
+          "pr": 1092,
+          "type": "fix",
+          "scope": "audit",
+          "breaking": false,
+          "subject": "gate the PORTING-MATRIX block CI never checked, and retire three stale claims"
+        },
+        {
+          "sha": "79010cb77cd6",
+          "date": "2026-09-17",
+          "pr": 1100,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "digest-pin the research matrix's three images (#1099)"
+        },
+        {
+          "sha": "562ff64a3a4e",
+          "date": "2026-09-16",
+          "pr": 1098,
+          "type": "fix",
+          "scope": "research",
+          "breaking": false,
+          "subject": "the R4 patches promised a dropped package and could brick dnf; r6's relative --out split its report (#1090)"
+        },
+        {
+          "sha": "0d446286a4b3",
+          "date": "2026-09-16",
+          "pr": 1085,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "act on the weekly shell-review — the hidden dry-run backup, the ungated relaxation, the octal exit status (#1057)"
+        },
+        {
+          "sha": "beb54df39fc1",
+          "date": "2026-09-16",
+          "pr": 1089,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "record Fedora's real neovim/tree-sitter lanes, and stop reading an EOL image as the distro"
+        },
+        {
+          "sha": "269f46c83e94",
+          "date": "2026-09-16",
+          "pr": 1088,
+          "type": "fix",
+          "scope": "zsh",
+          "breaking": false,
+          "subject": "extract pins ouch's pre-0.8.0 unpack location (#1086)"
+        },
+        {
+          "sha": "de594351783d",
+          "date": "2026-09-16",
+          "pr": 1076,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "gate the fan-out App's installation scope"
+        },
+        {
+          "sha": "d3931a8e0a32",
+          "date": "2026-09-16",
+          "pr": 1078,
+          "type": "fix",
+          "scope": "research",
+          "breaking": false,
+          "subject": "the nixos r1cells leg built gen2 as a real machine, and died on it"
+        },
+        {
+          "sha": "1521f7798628",
+          "date": "2026-09-16",
+          "pr": 1077,
+          "type": "feat",
+          "scope": "audit",
+          "breaking": false,
+          "subject": "gate the bash 3.2 parse failure §5k could not see"
+        },
+        {
+          "sha": "3adf46faf2f9",
+          "date": "2026-09-16",
+          "pr": 1073,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "sync-fanout proves the App installation covers the fleet before the first clone"
+        },
+        {
+          "sha": "62da1c3021a2",
+          "date": "2026-09-16",
+          "pr": 1066,
+          "type": "fix",
+          "scope": "vendor",
+          "breaking": false,
+          "subject": "resolve a remote ref to its PEELED commit, not the tag object"
+        },
+        {
+          "sha": "66ff1dfeb98b",
+          "date": "2026-09-16",
+          "pr": 1068,
+          "type": "feat",
+          "scope": "porting-matrix",
+          "breaking": false,
+          "subject": "render the atomic and declarative editions"
+        },
+        {
+          "sha": "ea62ed83b75a",
+          "date": "2026-09-16",
+          "pr": 1064,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "dotfiles-NixOS — the fleet is ten"
+        },
+        {
+          "sha": "5c2b494a8586",
+          "date": "2026-09-15",
+          "pr": 1060,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "bootstrap-test.yml `provisioner:` input, the sweep's VM-only skip, the register's `real-bootstrap` gate and the scaffold's stamps (#1050)"
+        },
+        {
+          "sha": "7f8e273a9071",
+          "date": "2026-09-15",
+          "pr": 1054,
+          "type": "feat",
+          "scope": "update",
+          "breaking": false,
+          "subject": "`up`, the nudge, the maint runner and `core-doctor` learn the staged host (#1049)"
+        },
+        {
+          "sha": "1576334435c9",
+          "date": "2026-09-14",
+          "pr": 1029,
+          "type": "fix",
+          "scope": "bootstrap-lib",
+          "breaking": false,
+          "subject": "count the ~/.zshrc loader's backup — the tally said \"0 backed up\" beside the backup it had just made (closes #1026)"
+        },
+        {
+          "sha": "ff91e6dfbc95",
+          "date": "2026-09-14",
+          "pr": 1020,
+          "type": "fix",
+          "scope": "bootstrap-lib",
+          "breaking": false,
+          "subject": "prime the sudo keepalive by how the run can answer — a NOPASSWD user whom `sudo -v` would prompt no longer dies at provisioning (closes #1018)"
+        },
+        {
+          "sha": "d20bb7dde2e5",
+          "date": "2026-09-13",
+          "pr": 1007,
+          "type": "fix",
+          "scope": "changelog",
+          "breaking": false,
+          "subject": "the #999 entries belong under [Unreleased], not [v7.4.3]"
+        },
+        {
+          "sha": "a4fe2fd824f1",
+          "date": "2026-09-14",
+          "pr": 1002,
+          "type": "feat",
+          "scope": "scaffold",
+          "breaking": false,
+          "subject": "new-os-repo.sh writes the starter bootstrap in the driver form — and a second bootstrap run invokes no mutating command (closes #999)"
+        },
+        {
+          "sha": "b016e80036a9",
+          "date": "2026-09-13",
+          "pr": 1000,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Alpine calls blib_main and MacBook is exempt by design — the §5f driver row closes at 8/9 + 1 exempt (closes #986)"
+        },
+        {
+          "sha": "2a6d1efb2a06",
+          "date": "2026-09-13",
+          "pr": 998,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Arch calls blib_main — the §5f driver row reads 7/9 (#986)"
+        },
+        {
+          "sha": "df6b32b155e7",
+          "date": "2026-09-13",
+          "pr": 997,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Offense and Gentoo call blib_main — the §5f driver row reads 6/9 (#986)"
+        },
+        {
+          "sha": "70eba909a25c",
+          "date": "2026-09-13",
+          "pr": 994,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "openSUSE is recorded on the blib_install_core_guard row — the row closes at 9/9 (#986)"
+        },
+        {
+          "sha": "0477f0475bff",
+          "date": "2026-09-14",
+          "pr": 992,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "openSUSE calls blib_main — the §5f driver row reads 4/9 (#986)"
+        },
+        {
+          "sha": "b59e4fff9f00",
+          "date": "2026-09-14",
+          "pr": 990,
+          "type": "fix",
+          "scope": "bootstrap-lib",
+          "breaking": false,
+          "subject": "blib_main always exports BLIB_DRY as 0 or 1 — a bare ((BLIB_DRY)) in a hook died under set -u on a real run"
+        },
+        {
+          "sha": "5dc3747b83cc",
+          "date": "2026-09-14",
+          "pr": 991,
+          "type": "fix",
+          "scope": "bootstrap-lib",
+          "breaking": false,
+          "subject": "BOOTSTRAP_SU=lazy also skips the driver's sudo keepalive — the hook owns escalation end to end"
+        },
+        {
+          "sha": "065e71182be0",
+          "date": "2026-09-13",
+          "pr": 989,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Fedora and Debian call blib_main — the §5f driver row reads 3/9 (#986)"
+        },
+        {
+          "sha": "6d8e0caf3dc1",
+          "date": "2026-09-13",
+          "pr": 988,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Defense is the first blib_main caller — the §5f ledger records it, and its guard row is satisfied (#986)"
+        },
+        {
+          "sha": "15820372b98b",
+          "date": "2026-09-13",
+          "pr": 985,
+          "type": "feat",
+          "scope": "bootstrap-lib",
+          "breaking": false,
+          "subject": "blib_main — the bootstrap driver, the per-repo hook V8 §4.2(3) named (#976)"
+        },
+        {
+          "sha": "95c5859b62ce",
+          "date": "2026-09-13",
+          "pr": 984,
+          "type": "feat",
+          "scope": "audit",
+          "breaking": false,
+          "subject": "§5l — a vendored scripts/*.sh entry must have a consumer that actually runs it (#975)"
+        },
+        {
+          "sha": "b5a8a7aa3c7b",
+          "date": "2026-09-13",
+          "pr": 983,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Defense closes the last §5f row — the four bootstrap-lib helpers are compliant fleet-wide (#973)"
+        },
+        {
+          "sha": "f318cc32cf98",
+          "date": "2026-09-13",
+          "pr": 982,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "MacBook adopts the ledger helpers — the §5f rows go 7/9 → 8/9, keepalive exempt with the reason (#973)"
+        },
+        {
+          "sha": "350bf199a640",
+          "date": "2026-09-13",
+          "pr": 981,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Offense adopts the four bootstrap-lib helpers — the §5f rows go 6/9 → 7/9, and its keepalive exemption is retired (#973)"
+        },
+        {
+          "sha": "59e3e1969d03",
+          "date": "2026-09-13",
+          "pr": 980,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Arch adopts the four bootstrap-lib helpers — the §5f rows go 5/9 → 6/9 (#973)"
+        },
+        {
+          "sha": "5216937a39c7",
+          "date": "2026-09-13",
+          "pr": 979,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Alpine adopts the four bootstrap-lib helpers — the §5f rows go 4/9 → 5/9 (#973)"
+        },
+        {
+          "sha": "a4ecedbf1f90",
+          "date": "2026-09-13",
+          "pr": 978,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "openSUSE adopts the four bootstrap-lib helpers — the §5f rows go 3/9 → 4/9 (#973)"
+        },
+        {
+          "sha": "1c92d7e975e7",
+          "date": "2026-09-13",
+          "pr": 977,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "Debian and Fedora adopt the four bootstrap-lib helpers — the §5f rows go 1/9 → 3/9 (#867, #973)"
+        },
+        {
+          "sha": "d7ec650f01f0",
+          "date": "2026-09-13",
+          "pr": 968,
+          "type": "fix",
+          "scope": "lint",
+          "breaking": false,
+          "subject": "the owned-block remediation text names 00-tools.zsh for all four blocks"
+        },
+        {
+          "sha": "e07e68a0f9a2",
+          "date": "2026-09-13",
+          "pr": 963,
+          "type": "feat",
+          "scope": "lint",
+          "breaking": false,
+          "subject": "the Core-owned block leg blocks — all eight callers measured clean (#961)"
+        },
+        {
+          "sha": "a2be026ade3f",
+          "date": "2026-09-12",
+          "pr": 960,
+          "type": "feat",
+          "scope": "lint",
+          "breaking": false,
+          "subject": "the HAVE_* and os.capabilities legs block — the fleet was measured, not assumed"
+        },
+        {
+          "sha": "5efef1cf4d61",
+          "date": "2026-09-12",
+          "pr": 959,
+          "type": "feat",
+          "scope": "assets",
+          "breaking": false,
+          "subject": "drop the README hero ceiling to 1.5 MiB (#698)"
+        },
+        {
+          "sha": "105e991e553b",
+          "date": "2026-09-12",
+          "pr": 957,
+          "type": "perf",
+          "scope": "test",
+          "breaking": false,
+          "subject": "scope-gate the cross-cutting tooling fragments — `--scope none` is 86% faster (#467)"
+        },
+        {
+          "sha": "cd9f784d56f2",
+          "date": "2026-09-09",
+          "pr": 954,
+          "type": "fix",
+          "scope": "starship",
+          "breaking": false,
+          "subject": "give Kali an os symbol — its default is a dragon emoji (#948)"
+        },
+        {
+          "sha": "07940285a857",
+          "date": "2026-09-09",
+          "pr": 952,
+          "type": "feat",
+          "scope": "assets",
+          "breaking": false,
+          "subject": "film the sibling README heroes — seven of nine, on rootless chroots of each distro (#948)"
+        },
+        {
+          "sha": "691071f2b1ed",
+          "date": "2026-09-09",
+          "pr": 951,
+          "type": "fix",
+          "scope": "plugins",
+          "breaking": false,
+          "subject": "initialise zsh-vi-mode at load, so the transient prompt owns zle-line-finish (#948)"
+        },
+        {
+          "sha": "c87a6925307a",
+          "date": "2026-09-09",
+          "pr": 950,
+          "type": "fix",
+          "scope": "update",
+          "breaking": false,
+          "subject": "stop painting a healthy `up -n` red, and give starship an openSUSE glyph (#948)"
+        },
+        {
+          "sha": "fdab9e9baf47",
+          "date": "2026-09-09",
+          "pr": 943,
+          "type": "feat",
+          "scope": "vocabulary",
+          "breaking": false,
+          "subject": "the register reads dotfiles-Windows — the same seven verbs, spelled .\\task.ps1 <verb> (#855)"
+        },
+        {
+          "sha": "f00a482d8bd1",
+          "date": "2026-09-09",
+          "pr": 944,
+          "type": "fix",
+          "scope": "assets",
+          "breaking": false,
+          "subject": "re-render the README hero from the current tape, and wire --check-render in as §9l (#877)"
+        },
+        {
+          "sha": "380e705b98b6",
+          "date": "2026-09-09",
+          "pr": 936,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "ban blanket permissions grants, close rule 2's runs-on mapping leak, date the node20 ban (#816)"
+        },
+        {
+          "sha": "737421289b67",
+          "date": "2026-09-09",
+          "pr": 947,
+          "type": "fix",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "probe the /tmp socket the 18.21.0 client gained, and re-date the anchors (#941)"
+        },
+        {
+          "sha": "e40a949bd30d",
+          "date": "2026-09-09",
+          "pr": 942,
+          "type": "fix",
+          "scope": "routines",
+          "breaking": false,
+          "subject": "stop filing a stub as the weekly report when the subagent outlives the turn (#932)"
+        },
+        {
+          "sha": "8ce65d041046",
+          "date": "2026-09-08",
+          "pr": 940,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "act on the weekly shell-review — gen-theme, Alt+C, freshness, matrix (#933)"
+        },
+        {
+          "sha": "cf72453e1bdb",
+          "date": "2026-09-08",
+          "pr": 930,
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "subject": "the marker grammar learns a second comment syntax, so CSS consumers can be gated (#926)"
+        },
+        {
+          "sha": "a95b1857e551",
+          "date": "2026-09-08",
+          "pr": 928,
+          "type": "feat",
+          "scope": "bindings",
+          "breaking": false,
+          "subject": "Alt+C — cd into a subdirectory, on both shells at last (#808)"
+        },
+        {
+          "sha": "93e9534adcda",
+          "date": "2026-09-08",
+          "pr": 927,
+          "type": "fix",
+          "scope": "matrix",
+          "breaking": false,
+          "subject": "the fleet-versions block was not a prettier fixed point, so two gates fought over it (#836)"
+        },
+        {
+          "sha": "29a6a74dc4e1",
+          "date": "2026-09-08",
+          "pr": 929,
+          "type": "feat",
+          "scope": "core",
+          "breaking": false,
+          "subject": "`core status --deep` — verify the COMMITTED core/ against upstream (#797)"
+        },
+        {
+          "sha": "e667c0581581",
+          "date": "2026-09-08",
+          "pr": 925,
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "subject": "gen-theme.sh reaches the sketchybar palette, ending the last hand-authored copy (#857)"
+        },
+        {
+          "sha": "d5a3f5d88824",
+          "date": "2026-09-08",
+          "pr": 924,
+          "type": "fix",
+          "scope": "freshness",
+          "breaking": false,
+          "subject": "the fleet-versions job could never finish on a runner (#917)"
+        },
+        {
+          "sha": "0c5dc557951d",
+          "date": "2026-09-07",
+          "pr": 920,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "maint-status could not report absence, and a newline-less step swallowed the next log record (#918, #919)"
+        },
+        {
+          "sha": "8fb88cd9977f",
+          "date": "2026-09-07",
+          "pr": 912,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "the runner's stdin claim counted one site and there were two, and three network steps had no ceiling (#899)"
+        },
+        {
+          "sha": "9ec8a38a1d16",
+          "date": "2026-09-07",
+          "pr": 913,
+          "type": "fix",
+          "scope": "parity",
+          "breaking": false,
+          "subject": "one row, one claim — the coverage gate was row-level and the contract wasn't (#809)"
+        },
+        {
+          "sha": "7e8f4d277b8d",
+          "date": "2026-09-07",
+          "pr": 914,
+          "type": "feat",
+          "scope": "freshness",
+          "breaking": false,
+          "subject": "re-verify the recorded fleet versions instead of trusting them"
+        },
+        {
+          "sha": "e13fe5a22029",
+          "date": "2026-09-07",
+          "pr": 911,
+          "type": "fix",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "§1c walked other sessions' worktrees — `make audit` reported 1002 findings about files no commit here owns (#905)"
+        },
+        {
+          "sha": "652f32216f70",
+          "date": "2026-09-07",
+          "pr": 909,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "register that holds every repo's core/ vendoring hint to the current tag"
+        },
+        {
+          "sha": "dfaed59d37ed",
+          "date": "2026-09-07",
+          "pr": 910,
+          "type": "feat",
+          "scope": "matrix",
+          "breaking": false,
+          "subject": "generate footnote 34's fleet enumeration instead of asserting it"
+        },
+        {
+          "sha": "3c84a66a700e",
+          "date": "2026-09-06",
+          "pr": 906,
+          "type": "fix",
+          "scope": "gen-theme",
+          "breaking": false,
+          "subject": "the reverse scan walked the filesystem, so it audited other repos"
+        },
+        {
+          "sha": "5d7696a7bc05",
+          "date": "2026-09-06",
+          "pr": 898,
+          "type": "fix",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "two silent-failure shapes in the gate scripts (#820 F2, F3)"
+        },
+        {
+          "sha": "3b1aac74d5df",
+          "date": "2026-09-06",
+          "pr": 884,
+          "type": "fix",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "check-links.sh verified loader.zsh and none of the modules it loads (#854)"
+        },
+        {
+          "sha": "512813195b0a",
+          "date": "2026-09-06",
+          "pr": 892,
+          "type": "feat",
+          "scope": "lint",
+          "breaking": false,
+          "subject": "enforce the HAVE_* contract caller-side via a vendored zsh/have-api.txt (#866)"
+        },
+        {
+          "sha": "bb3650814af9",
+          "date": "2026-09-06",
+          "pr": 894,
+          "type": "feat",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "audit-core.sh §9o — `core/` described as a git subtree is a checked fact (#891)"
+        },
+        {
+          "sha": "41bb456b840e",
+          "date": "2026-09-06",
+          "pr": 896,
+          "type": "feat",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "audit-core.sh §9p — TOOLS_OPTIN was the third copy of one set, and the only ungated one (#890)"
+        },
+        {
+          "sha": "e660469496f8",
+          "date": "2026-09-06",
+          "pr": 893,
+          "type": "fix",
+          "scope": "auth",
+          "breaking": false,
+          "subject": "scope every minted token's verbs, not just its reach (#830)"
+        },
+        {
+          "sha": "5f2ee159557d",
+          "date": "2026-09-06",
+          "pr": 882,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "the fleet's repo count contradicted itself, and §9m makes it a gate (#770)"
+        },
+        {
+          "sha": "73a265d047f0",
+          "date": "2026-09-06",
+          "pr": 880,
+          "type": "fix",
+          "scope": "parity",
+          "breaking": false,
+          "subject": "word nav's pwsh half stops being a skip — the gate's last unasserted row (#849)"
+        },
+        {
+          "sha": "256c00aadbd5",
+          "date": "2026-09-06",
+          "pr": 887,
+          "type": "fix",
+          "scope": "scaffold",
+          "breaking": false,
+          "subject": "raise new-os-repo.sh's pin floor to v4.15.1 — the scaffold and its own recipe disagreed (#851)"
+        },
+        {
+          "sha": "3d9e55d24d6b",
+          "date": "2026-09-06",
+          "pr": 888,
+          "type": "feat",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "audit-core.sh §9n — the fleet's caller pins are checked, not remembered (#804)"
+        },
+        {
+          "sha": "baf09c5179df",
+          "date": "2026-09-05",
+          "pr": 879,
+          "type": "feat",
+          "scope": "bootstrap-lib",
+          "breaking": false,
+          "subject": "blib_resolve_su --prefer TOOL — the escalator order is not a universal fact (#867)"
+        },
+        {
+          "sha": "cd59f3fa387e",
+          "date": "2026-09-06",
+          "pr": 878,
+          "type": "feat",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "_core_make_gate_hits R5 — a local markdown gate must run the PINNED linter (#876)"
+        },
+        {
+          "sha": "47308a57d51c",
+          "date": "2026-09-06",
+          "pr": 875,
+          "type": "feat",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "audit-core.sh §5k — the bash 3.2 floor is a gate now, not ten comments (#874)"
+        },
+        {
+          "sha": "029413fa9ab2",
+          "date": "2026-09-05",
+          "pr": 872,
+          "type": "fix",
+          "scope": "sync",
+          "breaking": false,
+          "subject": "a linked-worktree OS repo is a clone, not a skip (#850)"
+        },
+        {
+          "sha": "9cd5dc9d793c",
+          "date": "2026-09-05",
+          "pr": 871,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "the neovim step reports the session's outcome, not nvim's exit status (#829)"
+        },
+        {
+          "sha": "d67fec7d90eb",
+          "date": "2026-09-05",
+          "pr": 870,
+          "type": "feat",
+          "scope": "assets",
+          "breaking": false,
+          "subject": "date the README hero against the tape that renders it (#698)"
+        },
+        {
+          "sha": "6543891678b0",
+          "date": "2026-09-04",
+          "pr": 868,
+          "type": "perf",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "stop a scripts/ change from dragging the atuin harness onto every leg (#699 leftover)"
+        },
+        {
+          "sha": "4f7307aa2967",
+          "date": "2026-09-04",
+          "pr": 859,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "OS repos release their own work, and can bump past patch (#696)"
+        },
+        {
+          "sha": "202d63214be9",
+          "date": "2026-09-04",
+          "pr": 862,
+          "type": "feat",
+          "scope": "assets",
+          "breaking": false,
+          "subject": "generate every README hero from one tape, and cap its bytes (#698)"
+        },
+        {
+          "sha": "818343a9cb3d",
+          "date": "2026-09-04",
+          "pr": 861,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "ratchet bootstrap-lib helper adoption instead of counting it (#748)"
+        },
+        {
+          "sha": "99a5bdd5ef04",
+          "date": "2026-09-04",
+          "pr": 865,
+          "type": "perf",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "split test-core.sh into scripts/test/, halving the shellcheck gate (#699)"
+        },
+        {
+          "sha": "33542433787b",
+          "date": "2026-09-04",
+          "pr": 860,
+          "type": "feat",
+          "scope": "tools",
+          "breaking": true,
+          "subject": "declare the `HAVE_*` contract, drop the fourteen nobody reads (#694)"
+        },
+        {
+          "sha": "ee7de5d43768",
+          "date": "2026-09-04",
+          "pr": 863,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "pr-link-check gates feat( too — the scope that let #852 sit open"
+        },
+        {
+          "sha": "965f4e2b3ee2",
+          "date": "2026-09-04",
+          "pr": 856,
+          "type": "fix",
+          "scope": "parity",
+          "breaking": false,
+          "subject": "generate the desktop PARITY.md pair from one source, and gate it (#693)"
+        },
+        {
+          "sha": "3b25d6d1202f",
+          "date": "2026-09-04",
+          "pr": 853,
+          "type": "feat",
+          "scope": "check",
+          "breaking": false,
+          "subject": "one Core-owned hermetic links gate, replacing four copied recipes"
+        },
+        {
+          "sha": "a694544cf31a",
+          "date": "2026-09-03",
+          "pr": 847,
+          "type": "feat",
+          "scope": "scaffold",
+          "breaking": false,
+          "subject": "stamp the make vocabulary and test floor into new OS repos (#691)"
+        },
+        {
+          "sha": "f1770d7a8615",
+          "date": "2026-09-03",
+          "pr": 848,
+          "type": "fix",
+          "scope": "scaffold",
+          "breaking": false,
+          "subject": "default the first-vendor pin to v6, and hold it to core.version (#691 follow-up)"
+        },
+        {
+          "sha": "efdda20018fb",
+          "date": "2026-09-03",
+          "pr": 846,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "one Makefile vocabulary and a test floor, reported by §5h (#691)"
+        },
+        {
+          "sha": "b7785365331c",
+          "date": "2026-09-03",
+          "pr": 845,
+          "type": "fix",
+          "scope": "clip",
+          "breaking": false,
+          "subject": "add --sensitive so optoken leaves no TOTP in a tmux paste buffer (#690)"
+        },
+        {
+          "sha": "9869b631684b",
+          "date": "2026-09-03",
+          "pr": 841,
+          "type": "perf",
+          "scope": "bench",
+          "breaking": false,
+          "subject": "ratchet the startup budget to a committed 2x baseline (#688)"
+        },
+        {
+          "sha": "2b82376624e4",
+          "date": "2026-09-03",
+          "pr": 840,
+          "type": "fix",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "let atuin-guard-verify report a verdict past the anchor (#826)"
+        },
+        {
+          "sha": "90ccafa55fc5",
+          "date": "2026-09-02",
+          "pr": 835,
+          "type": "feat",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "generate PORTING-MATRIX.md's two tables from the OS repos (#686)"
+        },
+        {
+          "sha": "ce41d70cca82",
+          "date": "2026-09-01",
+          "pr": 834,
+          "type": "feat",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "generate aliases.md from the zsh sources (#685)"
+        },
+        {
+          "sha": "3bfe9edd1db5",
+          "date": "2026-09-01",
+          "pr": 833,
+          "type": "feat",
+          "scope": "core",
+          "breaking": false,
+          "subject": "reach maint-*, update-check and gsync through the core front door (#684)"
+        },
+        {
+          "sha": "7c83a5e65b65",
+          "date": "2026-09-01",
+          "pr": 827,
+          "type": "feat",
+          "scope": "audit",
+          "breaking": false,
+          "subject": "gate the documented caller examples' major (#821)"
+        },
+        {
+          "sha": "cec3801866bf",
+          "date": "2026-09-01",
+          "pr": 824,
+          "type": "fix",
+          "scope": "auth",
+          "breaking": false,
+          "subject": "the dispatch warning names the missing credential, not the App (#823)"
+        },
+        {
+          "sha": "bfae2afeaf4e",
+          "date": "2026-09-01",
+          "pr": 818,
+          "type": "fix",
+          "scope": "auth",
+          "breaking": false,
+          "subject": "finish the PAT retirement in Core and make the docs agree (#683)"
+        },
+        {
+          "sha": "155b9aedd3a9",
+          "date": "2026-08-31",
+          "pr": 810,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "show step output on a tty, and EOF the mise bump probe"
+        },
+        {
+          "sha": "8bccdbcb02f1",
+          "date": "2026-09-01",
+          "pr": 807,
+          "type": "fix",
+          "scope": "parity",
+          "breaking": false,
+          "subject": "prove the one-to-one claim instead of asserting it (#682)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "prs": 46,
+      "botPrs": 22,
+      "directCommits": 0,
+      "types": {
+        "fix": 17,
+        "docs": 9,
+        "feat": 7,
+        "test": 1,
+        "ci": 5,
+        "chore": 5,
+        "refactor": 2
+      },
+      "highlights": [
+        {
+          "sha": "a624f927b276",
+          "date": "2026-09-29",
+          "pr": 349,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "github_credential_backdoor selects personal_access_token.request_created (#348)"
+        },
+        {
+          "sha": "1f2160bf16c2",
+          "date": "2026-09-29",
+          "pr": 347,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "retag npm/slack 2FA-disable rules T1685 -> T1556.006 (#346)"
+        },
+        {
+          "sha": "549a0d57626d",
+          "date": "2026-09-29",
+          "pr": 345,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "bump htpx.pin to v3.3.0, repoint both DPAPI rules at dpapi-backupkey-4662 (#336)"
+        },
+        {
+          "sha": "e943398e4d61",
+          "date": "2026-09-29",
+          "pr": 343,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "detection review 3 section C + review 8 (4698 regex)"
+        },
+        {
+          "sha": "99cb8dae0a00",
+          "date": "2026-09-29",
+          "pr": 342,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "detection review 3 A+B - defects in the review-2 rewrite"
+        },
+        {
+          "sha": "adae29bd7aad",
+          "date": "2026-09-28",
+          "pr": 340,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "detection review 2 section B - rules blind to the attack they claim"
+        },
+        {
+          "sha": "8275e7b5dc51",
+          "date": "2026-09-28",
+          "pr": 339,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "detection review section C8-C13"
+        },
+        {
+          "sha": "d05073d3407c",
+          "date": "2026-09-28",
+          "pr": 338,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "detection review C1-C7 - dead terms, evasions, attacker-named allowlists"
+        },
+        {
+          "sha": "f192b97040c4",
+          "date": "2026-09-28",
+          "pr": 337,
+          "type": "feat",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "detection review B - registry plane, non-DC DCSync, AD CS claims, PsExec shapes"
+        },
+        {
+          "sha": "b0cca1ab2651",
+          "date": "2026-09-27",
+          "pr": 335,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "13 rules keyed on vendor names/fields that don't exist (detection review A)"
+        },
+        {
+          "sha": "11584b07cd2d",
+          "date": "2026-09-24",
+          "pr": 328,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "act on the #324 detection review — ccache keys on the path, five scoping fixes"
+        },
+        {
+          "sha": "acd1dac12872",
+          "date": "2026-09-22",
+          "pr": 321,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "pin pyparsing beside pySigma, bump to 1.5.1 — 3.3.3 broke condition parsing"
+        },
+        {
+          "sha": "87680b6a39ce",
+          "date": "2026-09-17",
+          "pr": 315,
+          "type": "feat",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "gate the README rule and deploy-time tables against the corpus (#314)"
+        },
+        {
+          "sha": "68888b752809",
+          "date": "2026-09-17",
+          "pr": 313,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "anchor service_stop_protected_services' keywords, require the disable on Set-Service (#307)"
+        },
+        {
+          "sha": "4ccef9968e24",
+          "date": "2026-09-17",
+          "pr": 312,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "give vault_secret_read the allowlist its prose promises, key entra on the object id (#306)"
+        },
+        {
+          "sha": "1e36d64ab2ab",
+          "date": "2026-09-16",
+          "pr": 311,
+          "type": "feat",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "cover T1651 on GCP's resource plane, correct the plane ledger (#305)"
+        },
+        {
+          "sha": "bc5b08d0c0de",
+          "date": "2026-09-16",
+          "pr": 308,
+          "type": "fix",
+          "scope": "sigma",
+          "breaking": false,
+          "subject": "stop allowlisting systemctl in systemd_unit_persistence (#302)"
+        },
+        {
+          "sha": "4230ed665cae",
+          "date": "2026-09-09",
+          "pr": 286,
+          "type": "feat",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "cover targeted LDAP recon on 1644 search filters, 4662 fallback (#284)"
+        },
+        {
+          "sha": "360496eb7b99",
+          "date": "2026-09-07",
+          "pr": 282,
+          "type": "feat",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "cover T1555.006 Key Vault bulk secret read (#280)"
+        },
+        {
+          "sha": "6902ec68a1f8",
+          "date": "2026-09-06",
+          "pr": 275,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "drift bot told maintainers to run the one command core.lock forbids"
+        },
+        {
+          "sha": "7599fed38f0f",
+          "date": "2026-09-04",
+          "pr": 271,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release this repo's own work, and make a non-patch bump reachable (dotfiles-core#696)"
+        },
+        {
+          "sha": "273ae569a3c3",
+          "date": "2026-09-03",
+          "pr": 270,
+          "type": "feat",
+          "scope": "make",
+          "breaking": false,
+          "subject": "speak the fleet's canonical verbs — check, dry-run, packages-check, core-verify (dotgibson/dotfiles-core#691)"
+        },
+        {
+          "sha": "b078317071f9",
+          "date": "2026-09-03",
+          "pr": 268,
+          "type": "feat",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "cover T1537 Transfer Data to Cloud Account (#262)"
+        },
+        {
+          "sha": "1022133e52e5",
+          "date": "2026-09-03",
+          "pr": 265,
+          "type": "fix",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "the SUID tripwire tested the wrong argument for fchmodat (#261)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "prs": 35,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "ci": 3,
+        "other": 2,
+        "chore": 13,
+        "docs": 4,
+        "feat": 6,
+        "fix": 7
+      },
+      "highlights": [
+        {
+          "sha": "79e0a24a7dd8",
+          "date": "2026-09-17",
+          "pr": 271,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "vendor the editor from dotfiles-nvim, pinned by nvim.lock"
+        },
+        {
+          "sha": "783ec7da478c",
+          "date": "2026-09-17",
+          "pr": 270,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "make a sync bot's empty App token a visible outcome"
+        },
+        {
+          "sha": "8f8fe2a3de38",
+          "date": "2026-09-17",
+          "pr": 268,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "open the sync bots' PRs as the fleet App so CI runs on them"
+        },
+        {
+          "sha": "65a2a7fd5247",
+          "date": "2026-09-16",
+          "pr": 267,
+          "type": "fix",
+          "scope": "remote",
+          "breaking": false,
+          "subject": "guard DefaultShell, the third consumer of a version-pinned pwsh"
+        },
+        {
+          "sha": "b4798e8e32e0",
+          "date": "2026-09-17",
+          "pr": 266,
+          "type": "feat",
+          "scope": "remote",
+          "breaking": false,
+          "subject": "run the host sshd as a service that restarts itself"
+        },
+        {
+          "sha": "843cb7c62629",
+          "date": "2026-09-16",
+          "pr": 263,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "report per-app scoop upgrade failures instead of logging ok"
+        },
+        {
+          "sha": "2f1b8d4a6376",
+          "date": "2026-09-09",
+          "pr": 255,
+          "type": "fix",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "make the freshness check directional so a lock ahead of its source is not \"behind\""
+        },
+        {
+          "sha": "28e174961f0a",
+          "date": "2026-09-08",
+          "pr": 253,
+          "type": "feat",
+          "scope": "task",
+          "breaking": false,
+          "subject": "task.ps1 — the fleet's make verbs, for a host without make (dotfiles-core#855)"
+        },
+        {
+          "sha": "fc089e2823c5",
+          "date": "2026-09-07",
+          "pr": 246,
+          "type": "feat",
+          "scope": "fzf",
+          "breaking": false,
+          "subject": "bind Alt+C to PSFzf's directory picker"
+        },
+        {
+          "sha": "a43d5930f2cf",
+          "date": "2026-09-04",
+          "pr": 242,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "take PARITY.md's shared half from Core's generated block (#693)"
+        },
+        {
+          "sha": "e4d94efb9445",
+          "date": "2026-09-03",
+          "pr": 238,
+          "type": "fix",
+          "scope": "psreadline",
+          "breaking": false,
+          "subject": "bind Ctrl+arrow word movement instead of resting on a default (#231)"
+        },
+        {
+          "sha": "082ade6377f0",
+          "date": "2026-09-03",
+          "pr": 237,
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "subject": "generate windows-terminal's scheme from theme/palette.toml (#230)"
+        },
+        {
+          "sha": "2888e7ee7b2e",
+          "date": "2026-09-01",
+          "pr": 236,
+          "type": "feat",
+          "scope": "core",
+          "breaking": false,
+          "subject": "reach update-check and maint-* through the core front door (dotfiles-core#684)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-openSUSE",
+      "prs": 32,
+      "botPrs": 29,
+      "directCommits": 0,
+      "types": {
+        "feat": 4,
+        "docs": 8,
+        "ci": 5,
+        "fix": 10,
+        "refactor": 2,
+        "chore": 3
+      },
+      "highlights": [
+        {
+          "sha": "9ec45d5adcff",
+          "date": "2026-09-29",
+          "pr": 221,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "d7e0a93c172b",
+          "date": "2026-09-17",
+          "pr": 204,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "the transactional split has a fourth category — divergent, but not a verb"
+        },
+        {
+          "sha": "c97cccb4c2f2",
+          "date": "2026-09-17",
+          "pr": 203,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare the base-system binaries packages.txt does not name"
+        },
+        {
+          "sha": "79c828538b6d",
+          "date": "2026-09-16",
+          "pr": 201,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "the login-shell writes ride the pending snapshot on the transactional edition (#199)"
+        },
+        {
+          "sha": "dfcb6144b220",
+          "date": "2026-09-15",
+          "pr": 196,
+          "type": "feat",
+          "scope": "os",
+          "breaking": false,
+          "subject": "the zypper aliases speak transactional-update on the transactional edition"
+        },
+        {
+          "sha": "d54be002dd3d",
+          "date": "2026-09-15",
+          "pr": 195,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "the transactional edition (MicroOS / Aeon / Kalpa) as a variant (#191)"
+        },
+        {
+          "sha": "fa3044e6e251",
+          "date": "2026-09-12",
+          "pr": 180,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "ask Core whether this is WSL — drop the local predicate and the completion block (#179)"
+        },
+        {
+          "sha": "e9c4753ea200",
+          "date": "2026-09-12",
+          "pr": 181,
+          "type": "fix",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "declare neovim's 0.12 floor — Leap 16.0 ships 0.11.3 (#178)"
+        },
+        {
+          "sha": "80ebed808118",
+          "date": "2026-09-06",
+          "pr": 170,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hint vendored from `main` and told users to `git subtree pull`"
+        },
+        {
+          "sha": "ec28894d1322",
+          "date": "2026-09-06",
+          "pr": 167,
+          "type": "fix",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare TOOLS_OPTIN — core-doctor showed a false ✗ uv on every box (dotfiles-core#836)"
+        },
+        {
+          "sha": "f7ffb6f1d9ae",
+          "date": "2026-09-05",
+          "pr": 165,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "`make lint-md` probed for a global, unpinned markdownlint-cli2 — it never ran (dotfiles-core#873)"
+        },
+        {
+          "sha": "3ae324ce6e87",
+          "date": "2026-09-04",
+          "pr": 160,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "make a deliberate non-patch bump reachable"
+        },
+        {
+          "sha": "c71e049ee6d3",
+          "date": "2026-09-04",
+          "pr": 159,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "retire the local _mise_bin fork for Core's blib_user_bindirs_on_path"
+        },
+        {
+          "sha": "cdb03404f168",
+          "date": "2026-09-03",
+          "pr": 157,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "core-verify delegates the tree comparison to Core, so make test passes on a clean tree"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "prs": 28,
+      "botPrs": 28,
+      "directCommits": 0,
+      "types": {
+        "chore": 4,
+        "docs": 9,
+        "ci": 2,
+        "other": 1,
+        "fix": 10,
+        "refactor": 2
+      },
+      "highlights": [
+        {
+          "sha": "83fca73c1e5c",
+          "date": "2026-09-18",
+          "pr": 343,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "correct PURPLE-TEAM no-event-ID count (72, not 71) + gate it (#340)"
+        },
+        {
+          "sha": "b052bc380f4a",
+          "date": "2026-09-07",
+          "pr": 313,
+          "type": "fix",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "packages.yml called `rustscan` unresolvable while the manifest installs it"
+        },
+        {
+          "sha": "de3afa3ece5e",
+          "date": "2026-09-07",
+          "pr": 315,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "clear the rest of #299 — the two apt migrations and every annotation gap"
+        },
+        {
+          "sha": "2ee4c5f3149c",
+          "date": "2026-09-07",
+          "pr": 314,
+          "type": "fix",
+          "scope": "packages-check",
+          "breaking": false,
+          "subject": "name the suite actually checked, not the first one apt lists"
+        },
+        {
+          "sha": "4c227ac4ead3",
+          "date": "2026-09-07",
+          "pr": 312,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "the bloodhound-collect ⚠ overstated its gap, and the blue mirror it claimed does not hold (#300)"
+        },
+        {
+          "sha": "91293573bcaa",
+          "date": "2026-09-06",
+          "pr": 308,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hint vendored from `main` and told users to `git subtree pull`"
+        },
+        {
+          "sha": "9d2685315f54",
+          "date": "2026-09-06",
+          "pr": 307,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "clear the weekly-routine backlog — #303, #300, #301, and the verifiable half of #299"
+        },
+        {
+          "sha": "75e6c1d978cf",
+          "date": "2026-09-04",
+          "pr": 304,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release the native layer too, and make a non-patch bump reachable (dotfiles-core#696)"
+        },
+        {
+          "sha": "1b5e51ab2f11",
+          "date": "2026-09-04",
+          "pr": 302,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "replace the hand-rolled PATH prelude with blib_user_bindirs_on_path"
+        },
+        {
+          "sha": "ab0a8533555b",
+          "date": "2026-09-03",
+          "pr": 298,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "core-verify asks the integrity question again; core-check gets freshness back"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "prs": 27,
+      "botPrs": 20,
+      "directCommits": 0,
+      "types": {
+        "fix": 11,
+        "feat": 3,
+        "docs": 7,
+        "refactor": 2,
+        "chore": 3,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "d1f5d41025ca",
+          "date": "2026-09-29",
+          "pr": 205,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "drop the -- that fedora:43's dnf5 rejects in the floor probe"
+        },
+        {
+          "sha": "eee83a4e9dff",
+          "date": "2026-09-29",
+          "pr": 204,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "470c4d311e52",
+          "date": "2026-09-17",
+          "pr": 196,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "the flavour split has a fourth category — divergent, but not a verb"
+        },
+        {
+          "sha": "848eb98e3dce",
+          "date": "2026-09-16",
+          "pr": 195,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare the base-system binaries packages.txt does not name"
+        },
+        {
+          "sha": "50ab14ff61ff",
+          "date": "2026-09-17",
+          "pr": 193,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "version floors for neovim + tree-sitter-cli — F43 ships below both (#192)"
+        },
+        {
+          "sha": "e9a601bc1524",
+          "date": "2026-09-15",
+          "pr": 189,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "the atomic edition (Silverblue / Kinoite / bootc) as a variant — os/fedora.atomic.capabilities, the staging branch, the flavour test (#186)"
+        },
+        {
+          "sha": "513d1a342217",
+          "date": "2026-09-12",
+          "pr": 177,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "drop the direnv/gh/uv/ty init block — Core owns it (#174)"
+        },
+        {
+          "sha": "1417ef60ab8d",
+          "date": "2026-09-12",
+          "pr": 172,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "use Core's _core_is_wsl instead of a local WSL predicate (#171)"
+        },
+        {
+          "sha": "5889e6a50697",
+          "date": "2026-09-08",
+          "pr": 166,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "honour DOTFILES_NO_AUTOTMUX in the tmux auto-attach (dotgibson/dotfiles-core#877)"
+        },
+        {
+          "sha": "62c1d027be16",
+          "date": "2026-09-06",
+          "pr": 162,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hint vendored from `main` and told users to `git subtree pull`"
+        },
+        {
+          "sha": "fea01610a153",
+          "date": "2026-09-05",
+          "pr": 158,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "`make markdown` probed for a global, unpinned markdownlint-cli2 — it never ran (dotfiles-core#873)"
+        },
+        {
+          "sha": "90db362803eb",
+          "date": "2026-09-04",
+          "pr": 155,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release this repo's own work, and make a non-patch bump reachable"
+        },
+        {
+          "sha": "0b39be6a615c",
+          "date": "2026-09-04",
+          "pr": 154,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "replace the hand-rolled PATH prelude with blib_user_bindirs_on_path"
+        },
+        {
+          "sha": "14ee1f0658f2",
+          "date": "2026-09-03",
+          "pr": 153,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "check is hermetic again — HOME alone let it write your real config dir (dotgibson/dotfiles-core#852)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Alpine",
+      "prs": 27,
+      "botPrs": 23,
+      "directCommits": 1,
+      "types": {
+        "other": 1,
+        "feat": 4,
+        "docs": 8,
+        "refactor": 2,
+        "fix": 9,
+        "chore": 2,
+        "ci": 2
+      },
+      "highlights": [
+        {
+          "sha": "c6e7dfc9b4cf",
+          "date": "2026-09-29",
+          "pr": 213,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "4c79fbed47a0",
+          "date": "2026-09-17",
+          "pr": 203,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare the base-system binary packages.txt does not name"
+        },
+        {
+          "sha": "5161aeab8136",
+          "date": "2026-09-12",
+          "pr": 186,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "clear the Core-owned-block lint leg — WSL predicate to _core_is_wsl, direnv/gh block deleted"
+        },
+        {
+          "sha": "386712e13636",
+          "date": "2026-09-08",
+          "pr": 181,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "honour DOTFILES_NO_AUTOTMUX in the tmux auto-attach (dotgibson/dotfiles-core#877)"
+        },
+        {
+          "sha": "d676c9afdd44",
+          "date": "2026-09-06",
+          "pr": 177,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "a lint that could not see the files reported a pass, not an error"
+        },
+        {
+          "sha": "90adbb30b361",
+          "date": "2026-09-06",
+          "pr": 176,
+          "type": "feat",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "check packages per Alpine branch — one lane could not see the drift"
+        },
+        {
+          "sha": "5a6c2559bd44",
+          "date": "2026-09-06",
+          "pr": 175,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "declare neovim's 0.12.0 floor, and say plainly that CI cannot enforce it"
+        },
+        {
+          "sha": "e27dc0646621",
+          "date": "2026-09-06",
+          "pr": 174,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "tree-sitter-cli was version-guarded; the neovim it feeds was not (#170)"
+        },
+        {
+          "sha": "31f884a87b0f",
+          "date": "2026-09-06",
+          "pr": 173,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hint vendored from `main` and told users to `git subtree pull`"
+        },
+        {
+          "sha": "939e6f63c272",
+          "date": "2026-09-05",
+          "pr": 169,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "the root probe read an EMPTY `id` as root and ran the whole provision unescalated"
+        },
+        {
+          "sha": "d69a273cd5b6",
+          "date": "2026-09-05",
+          "pr": 168,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "`make md` probed for a global, unpinned markdownlint-cli2 — it never ran (dotfiles-core#873)"
+        },
+        {
+          "sha": "dc4118cfecea",
+          "date": "2026-09-04",
+          "pr": 165,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release this repo's own work, and make a non-patch bump reachable"
+        },
+        {
+          "sha": "929362eb746a",
+          "date": "2026-09-04",
+          "pr": 164,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "adopt blib_user_bindirs_on_path — the live twin of the openSUSE PATH bug"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "prs": 26,
+      "botPrs": 20,
+      "directCommits": 0,
+      "types": {
+        "fix": 10,
+        "feat": 2,
+        "docs": 7,
+        "refactor": 2,
+        "chore": 3,
+        "ci": 2
+      },
+      "highlights": [
+        {
+          "sha": "a71a49f808f2",
+          "date": "2026-09-30",
+          "pr": 95,
+          "type": "fix",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "opt yazi and viddy in, matching the Kali matrix cells"
+        },
+        {
+          "sha": "0289b1edd56d",
+          "date": "2026-09-29",
+          "pr": 94,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "2846bf8550b9",
+          "date": "2026-09-16",
+          "pr": 88,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare the base-system binaries packages.txt does not name"
+        },
+        {
+          "sha": "d45451e99e39",
+          "date": "2026-09-12",
+          "pr": 72,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "route the WSL block through Core's _core_is_wsl instead of a local copy"
+        },
+        {
+          "sha": "a98be60a1c97",
+          "date": "2026-09-12",
+          "pr": 74,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "drop the direnv/gh/uv/ty init block — Core owns it"
+        },
+        {
+          "sha": "13d4bf5e40d9",
+          "date": "2026-09-08",
+          "pr": 66,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "honour DOTFILES_NO_AUTOTMUX in the tmux auto-attach (dotgibson/dotfiles-core#877)"
+        },
+        {
+          "sha": "f094ad7f177b",
+          "date": "2026-09-06",
+          "pr": 61,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hint vendored from `main` and told users to `git subtree pull`"
+        },
+        {
+          "sha": "36acc3c86ea2",
+          "date": "2026-09-05",
+          "pr": 57,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "`make markdown` probed for a global, unpinned markdownlint-cli2 — it never ran (dotfiles-core#873)"
+        },
+        {
+          "sha": "7d538a9bb91f",
+          "date": "2026-09-04",
+          "pr": 55,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release this repo's own work, and make a non-patch bump reachable"
+        },
+        {
+          "sha": "8971c4491b62",
+          "date": "2026-09-04",
+          "pr": 54,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "replace the hand-rolled PATH prelude with blib_user_bindirs_on_path"
+        },
+        {
+          "sha": "7cae92face59",
+          "date": "2026-09-03",
+          "pr": 53,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "check is hermetic again — HOME alone let it write your real config dir (dotgibson/dotfiles-core#852)"
+        },
+        {
+          "sha": "cef37cecb322",
+          "date": "2026-09-01",
+          "pr": 46,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "make the presence guard honour the declared version floors"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Gentoo",
+      "prs": 25,
+      "botPrs": 26,
+      "directCommits": 1,
+      "types": {
+        "feat": 4,
+        "other": 1,
+        "docs": 10,
+        "fix": 6,
+        "refactor": 1,
+        "chore": 3,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "1397d7ad5a86",
+          "date": "2026-09-29",
+          "pr": 212,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "8af7e703aa40",
+          "date": "2026-09-17",
+          "pr": 200,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare the three binaries packages.txt does not name"
+        },
+        {
+          "sha": "8a7b15a42ba1",
+          "date": "2026-09-16",
+          "pr": 198,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "stop enumerating GURU atoms in _guru_enable's message (#197)"
+        },
+        {
+          "sha": "0879c9867ad7",
+          "date": "2026-09-13",
+          "pr": 184,
+          "type": "feat",
+          "scope": "mise",
+          "breaking": false,
+          "subject": "add ty to the --user tool manifest, and drop the stale symlink note"
+        },
+        {
+          "sha": "b7358ba99db3",
+          "date": "2026-09-13",
+          "pr": 182,
+          "type": "feat",
+          "scope": "os",
+          "breaking": false,
+          "subject": "cdwin derives the Windows profile itself — lazily, cached once per box"
+        },
+        {
+          "sha": "c479f9e5ae36",
+          "date": "2026-09-12",
+          "pr": 179,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "use Core's _core_is_wsl and drop the duplicated direnv/gh init"
+        },
+        {
+          "sha": "98a40c4a8cf0",
+          "date": "2026-09-06",
+          "pr": 167,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hint vendored from `main` and told users to `git subtree pull`"
+        },
+        {
+          "sha": "49a8859502ca",
+          "date": "2026-09-05",
+          "pr": 162,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "`make markdown` probed for a global, unpinned markdownlint-cli2 — it never ran (dotfiles-core#873)"
+        },
+        {
+          "sha": "91a489eeb3d6",
+          "date": "2026-09-04",
+          "pr": 160,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release this repo's own work, and make a non-patch bump reachable"
+        },
+        {
+          "sha": "b67746478611",
+          "date": "2026-09-03",
+          "pr": 159,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "check is hermetic again — HOME alone let it write your real config dir (dotgibson/dotfiles-core#852)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-MacBook",
+      "prs": 25,
+      "botPrs": 20,
+      "directCommits": 0,
+      "types": {
+        "style": 1,
+        "feat": 2,
+        "fix": 6,
+        "test": 1,
+        "docs": 7,
+        "chore": 4,
+        "ci": 2,
+        "refactor": 2
+      },
+      "highlights": [
+        {
+          "sha": "6efbe91f951a",
+          "date": "2026-09-29",
+          "pr": 276,
+          "type": "feat",
+          "scope": "brew",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "f5fe4547576b",
+          "date": "2026-09-25",
+          "pr": 272,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "stamp the host relink so core-doctor can see it (#266)"
+        },
+        {
+          "sha": "14c693951627",
+          "date": "2026-09-25",
+          "pr": 270,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "a BOOTSTRAP_MISE seam, so test sandboxes stop running the real mise"
+        },
+        {
+          "sha": "3a555e114917",
+          "date": "2026-09-25",
+          "pr": 268,
+          "type": "fix",
+          "scope": "macos",
+          "breaking": false,
+          "subject": "rm→trash honours CORE_SHADOW_CLASSICS=0 (#267)"
+        },
+        {
+          "sha": "1ce747cc0b25",
+          "date": "2026-09-23",
+          "pr": 262,
+          "type": "fix",
+          "scope": "brewfile",
+          "breaking": false,
+          "subject": "drop keg-only trash (#261); scrub git hook env in test-repo.sh"
+        },
+        {
+          "sha": "bf7567fc7f0a",
+          "date": "2026-09-06",
+          "pr": 233,
+          "type": "fix",
+          "scope": "core",
+          "breaking": false,
+          "subject": "bootstrap hints pinned refs/tags/v4 — three majors behind the vendored Core"
+        },
+        {
+          "sha": "e831e1beede2",
+          "date": "2026-09-04",
+          "pr": 228,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "make a deliberate non-patch bump reachable"
+        },
+        {
+          "sha": "f131aab91995",
+          "date": "2026-09-03",
+          "pr": 227,
+          "type": "fix",
+          "scope": "sketchybar",
+          "breaking": false,
+          "subject": "take PARITY.md from Core's generated block (#693)"
+        }
+      ]
+    },
+    {
+      "repo": "htpx",
+      "prs": 22,
+      "botPrs": 0,
+      "directCommits": 0,
+      "types": {
+        "ci": 3,
+        "docs": 2,
+        "fix": 11,
+        "feat": 3,
+        "chore": 1,
+        "release": 2
+      },
+      "highlights": [
+        {
+          "sha": "083c364d21b7",
+          "date": "2026-09-25",
+          "pr": 142,
+          "type": "fix",
+          "scope": "blue",
+          "breaking": false,
+          "subject": "pin dpapi-backupkey-4662 audit prereq + field names from recorded DC telemetry (#140)"
+        },
+        {
+          "sha": "12cc1ce182b2",
+          "date": "2026-09-25",
+          "pr": 139,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "key gh-cred-audit PAT grant on personal_access_token.access_granted (#128)"
+        },
+        {
+          "sha": "72bc252600dd",
+          "date": "2026-09-25",
+          "pr": 138,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "tool naming, DNS-tunnel zone caveat, cf-waf full-rule PATCH (#130)"
+        },
+        {
+          "sha": "84af09ca87b4",
+          "date": "2026-09-25",
+          "pr": 137,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "key DPAPI backup-key detection on the LSA secret read (4662) (#131)"
+        },
+        {
+          "sha": "052e7e185429",
+          "date": "2026-09-25",
+          "pr": 136,
+          "type": "fix",
+          "scope": "blue",
+          "breaking": false,
+          "subject": "scope dga-nxdomain-entropy to char-level DGAs, add NXDOMAIN volume arm (#132)"
+        },
+        {
+          "sha": "506ce3baf644",
+          "date": "2026-09-25",
+          "pr": 135,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "retag npm/slack 2FA-disable pairs T1685 → T1556.006 (#129)"
+        },
+        {
+          "sha": "846f872e5b6b",
+          "date": "2026-09-25",
+          "pr": 134,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "retag the two 2FA-disable pairs T1685 -> T1556.006 (#126)"
+        },
+        {
+          "sha": "1279bd1607ee",
+          "date": "2026-09-24",
+          "pr": 127,
+          "type": "fix",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "retarget three GitHub blue detections to real audit-action strings"
+        },
+        {
+          "sha": "5398c48060e1",
+          "date": "2026-09-17",
+          "pr": 125,
+          "type": "fix",
+          "scope": null,
+          "breaking": false,
+          "subject": "gate README's corpus count and make /corpus-review count for itself (#124)"
+        },
+        {
+          "sha": "6b659bbfd34e",
+          "date": "2026-09-12",
+          "pr": 122,
+          "type": "feat",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "add GCP compute-exec and GCS-exfil coverage (#121)"
+        },
+        {
+          "sha": "79d8d4252531",
+          "date": "2026-09-03",
+          "pr": 117,
+          "type": "feat",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "add Azure resource-plane (ARM) coverage (#114)"
+        },
+        {
+          "sha": "e9f6668fa9ad",
+          "date": "2026-09-03",
+          "pr": 115,
+          "type": "feat",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "pair aws-snapshot-share-exfil with a T1537 detection"
+        },
+        {
+          "sha": "c597e4019629",
+          "date": "2026-09-03",
+          "pr": 113,
+          "type": "fix",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "correct three red↔blue fidelity defects from the corpus review (#112)"
+        },
+        {
+          "sha": "97728793666e",
+          "date": "2026-09-02",
+          "pr": 111,
+          "type": "fix",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "suid-abuse-auditd's watch does not load on arm64"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "prs": 18,
+      "botPrs": 27,
+      "directCommits": 0,
+      "types": {
+        "feat": 2,
+        "docs": 6,
+        "refactor": 2,
+        "fix": 5,
+        "chore": 2,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "b2914366bcc6",
+          "date": "2026-09-29",
+          "pr": 195,
+          "type": "feat",
+          "scope": "packages",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "af5b974efa9f",
+          "date": "2026-09-16",
+          "pr": 184,
+          "type": "feat",
+          "scope": "capabilities",
+          "breaking": false,
+          "subject": "declare the two binaries packages.txt does not name"
+        },
+        {
+          "sha": "b2ad2cfa7448",
+          "date": "2026-09-12",
+          "pr": 169,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "drop the local WSL predicate for Core's `_core_is_wsl` (#168)"
+        },
+        {
+          "sha": "44c276c74fb3",
+          "date": "2026-09-08",
+          "pr": 162,
+          "type": "fix",
+          "scope": "os",
+          "breaking": false,
+          "subject": "honour DOTFILES_NO_AUTOTMUX in the tmux auto-attach (dotgibson/dotfiles-core#877)"
+        },
+        {
+          "sha": "39e42c1f1d84",
+          "date": "2026-09-05",
+          "pr": 155,
+          "type": "fix",
+          "scope": "make",
+          "breaking": false,
+          "subject": "`make markdown` probed for a global, unpinned markdownlint-cli2 — it never ran (dotfiles-core#873)"
+        },
+        {
+          "sha": "41045275ea41",
+          "date": "2026-09-04",
+          "pr": 152,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "release this repo's own work, and make a non-patch bump reachable"
+        },
+        {
+          "sha": "62309534f288",
+          "date": "2026-09-04",
+          "pr": 151,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "adopt blib_user_bindirs_on_path so go-install guards see earlier runs"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "prs": 12,
+      "botPrs": 5,
+      "directCommits": 2,
+      "types": {
+        "ci": 1,
+        "docs": 1,
+        "other": 1,
+        "fix": 3,
+        "feat": 2,
+        "refactor": 1,
+        "chore": 4,
+        "perf": 1
+      },
+      "highlights": [
+        {
+          "sha": "8f5b142fd47e",
+          "date": "2026-09-17",
+          "pr": 3,
+          "type": "fix",
+          "scope": "release",
+          "breaking": false,
+          "subject": "nvim.version was born at its release value, leaving publish nothing to resolve"
+        },
+        {
+          "sha": "a58548cf01bd",
+          "date": "2026-09-17",
+          "pr": 2,
+          "type": "fix",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "assert the OTHER half of the exec-bit rule, and chmod +x tag-release.sh"
+        },
+        {
+          "sha": "648617d172fa",
+          "date": "2026-09-17",
+          "pr": null,
+          "type": "feat",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "the editor gets a gate that starts it"
+        },
+        {
+          "sha": "db9fd03e5cee",
+          "date": "2026-09-16",
+          "pr": 1064,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "dotfiles-NixOS — the fleet is ten"
+        },
+        {
+          "sha": "8b00d84a7187",
+          "date": "2026-09-06",
+          "pr": 882,
+          "type": "fix",
+          "scope": "docs",
+          "breaking": false,
+          "subject": "the fleet's repo count contradicted itself, and §9m makes it a gate (#770)"
+        },
+        {
+          "sha": "46a70b12e2bc",
+          "date": "2026-09-04",
+          "pr": 865,
+          "type": "perf",
+          "scope": "ci",
+          "breaking": false,
+          "subject": "split test-core.sh into scripts/test/, halving the shellcheck gate (#699)"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-web",
+      "prs": 10,
+      "botPrs": 77,
+      "directCommits": 0,
+      "types": {
+        "ci": 2,
+        "docs": 6,
+        "fix": 2
+      },
+      "highlights": [
+        {
+          "sha": "3452516dd1f9",
+          "date": "2026-09-23",
+          "pr": 307,
+          "type": "fix",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "add dotfiles-NixOS — the site now documents the twelve-repo fleet"
+        },
+        {
+          "sha": "c1d7c1cd232e",
+          "date": "2026-09-13",
+          "pr": 284,
+          "type": "fix",
+          "scope": "verify-flags",
+          "breaking": false,
+          "subject": "read the shared flags from the vendored driver when a repo's bootstrap hands over to blib_main"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-NixOS",
+      "prs": 7,
+      "botPrs": 5,
+      "directCommits": 12,
+      "types": {
+        "feat": 3,
+        "docs": 3,
+        "fix": 2,
+        "chore": 4,
+        "assets": 1,
+        "ci": 2,
+        "test": 1,
+        "os": 1,
+        "other": 2
+      },
+      "highlights": [
+        {
+          "sha": "c844811a058b",
+          "date": "2026-09-29",
+          "pr": 14,
+          "type": "feat",
+          "scope": "home",
+          "breaking": false,
+          "subject": "install jc (command output -> JSON)"
+        },
+        {
+          "sha": "6474bc8c3fce",
+          "date": "2026-09-19",
+          "pr": 10,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "the package-set probe knows every layout home.nix can land in (#9)"
+        },
+        {
+          "sha": "0732dc20f8de",
+          "date": "2026-09-19",
+          "pr": 7,
+          "type": "fix",
+          "scope": "nix",
+          "breaking": false,
+          "subject": "home.packages names two attributes nixpkgs does not have (#6)"
+        },
+        {
+          "sha": "d1592dee0a99",
+          "date": "2026-09-15",
+          "pr": null,
+          "type": "feat",
+          "scope": "nix",
+          "breaking": false,
+          "subject": "the home-manager boundary"
+        },
+        {
+          "sha": "f0d051b31c21",
+          "date": "2026-09-15",
+          "pr": null,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "declare the login shell instead of running chsh"
+        }
+      ]
+    }
+  ]
+}

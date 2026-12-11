@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { changelog, feed, kindMeta, presentKinds } from '../data/changelog';
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 
 const categoryTone: Record<string, string> = {
   Added: 'green',
@@ -27,7 +28,8 @@ const fmtVer = (version: string, date?: string) => (date ? `${version} · ${date
           classified so you can filter to <strong>perf</strong>, <strong>config</strong>, or
           <strong>security</strong> at a glance. A
           <span class="badge tone-purple feed-core"><span class="dot" />Core</span>
-          change fans out to every OS repo on Core’s next release.
+          change fans out to every OS repo on Core’s next release. For a month at a
+          glance, read the <a href={withBase('/digest')}>monthly digest</a>.
         </p>
       </div>
 
