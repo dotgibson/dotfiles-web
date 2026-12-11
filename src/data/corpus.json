@@ -1,14 +1,15 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-11",
   "generatedFrom": {
     "repo": "htpx",
     "path": "entries",
-    "commit": "863a7c2157aee7d4464a839d78537981ff409e19"
+    "commit": "78338fd3646cfbac467099c9fa5bd5c7d1f09506"
   },
   "totalPairs": 109,
   "groupCount": 16,
   "techniqueCount": 76,
   "tacticCount": 13,
+  "certTrackCount": 7,
   "groups": [
     {
       "label": "On-prem AD / Windows",
@@ -75,6 +76,43 @@
       "count": 3
     }
   ],
+  "certTracks": [
+    {
+      "slug": "oscp",
+      "name": "Offensive Security Certified Professional (PEN-200)",
+      "vendor": "OffSec"
+    },
+    {
+      "slug": "osep",
+      "name": "Offensive Security Experienced Penetration Tester (PEN-300)",
+      "vendor": "OffSec"
+    },
+    {
+      "slug": "pnpt",
+      "name": "Practical Network Penetration Tester",
+      "vendor": "TCM Security"
+    },
+    {
+      "slug": "crtp",
+      "name": "Certified Red Team Professional",
+      "vendor": "Altered Security"
+    },
+    {
+      "slug": "crto",
+      "name": "Certified Red Team Operator",
+      "vendor": "Zero-Point Security"
+    },
+    {
+      "slug": "cpts",
+      "name": "Certified Penetration Testing Specialist",
+      "vendor": "Hack The Box"
+    },
+    {
+      "slug": "cartp",
+      "name": "Certified Azure Red Team Professional",
+      "vendor": "Altered Security"
+    }
+  ],
   "pairs": [
     {
       "id": "shadow-dump-credaccess",
@@ -85,6 +123,10 @@
       "tactic": "TA0006",
       "techniques": [
         "T1003.008"
+      ],
+      "certs": [
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -96,7 +138,8 @@
       "tactic": "TA0040",
       "techniques": [
         "T1531"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "adcs-esc1-certipy",
@@ -107,6 +150,11 @@
       "tactic": "TA0006",
       "techniques": [
         "T1649"
+      ],
+      "certs": [
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -118,6 +166,13 @@
       "tactic": "TA0006",
       "techniques": [
         "T1558.004"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -131,6 +186,13 @@
         "T1087.002",
         "T1069.002",
         "T1482"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -142,6 +204,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1102.002"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -153,6 +219,10 @@
       "tactic": "TA0006",
       "techniques": [
         "T1187"
+      ],
+      "certs": [
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -164,6 +234,11 @@
       "tactic": "TA0003",
       "techniques": [
         "T1053.003"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -175,7 +250,8 @@
       "tactic": "TA0040",
       "techniques": [
         "T1486"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "dcshadow",
@@ -186,6 +262,10 @@
       "tactic": "TA0112",
       "techniques": [
         "T1207"
+      ],
+      "certs": [
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -197,6 +277,12 @@
       "tactic": "TA0006",
       "techniques": [
         "T1003.006"
+      ],
+      "certs": [
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -208,6 +294,9 @@
       "tactic": "TA0006",
       "techniques": [
         "T1528"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -219,6 +308,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1568.002"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -230,6 +323,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1071.004"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -241,6 +338,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1090.004"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -252,6 +353,10 @@
       "tactic": "TA0006",
       "techniques": [
         "T1555"
+      ],
+      "certs": [
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -263,6 +368,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1090.001"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -274,6 +383,11 @@
       "tactic": "TA0006",
       "techniques": [
         "T1558.001"
+      ],
+      "certs": [
+        "pnpt",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -285,6 +399,12 @@
       "tactic": "TA0006",
       "techniques": [
         "T1552.006"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp"
       ]
     },
     {
@@ -296,6 +416,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1071.001"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -307,6 +431,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1071.001"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -318,6 +446,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1095"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -329,7 +461,8 @@
       "tactic": "TA0040",
       "techniques": [
         "T1490"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "kerberoast-getuserspns",
@@ -340,6 +473,13 @@
       "tactic": "TA0006",
       "techniques": [
         "T1558.003"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -352,6 +492,12 @@
       "techniques": [
         "T1087.002",
         "T1069.002"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp"
       ]
     },
     {
@@ -363,6 +509,10 @@
       "tactic": "TA0011",
       "techniques": [
         "T1573.002"
+      ],
+      "certs": [
+        "osep",
+        "crto"
       ]
     },
     {
@@ -374,6 +524,12 @@
       "tactic": "TA0006",
       "techniques": [
         "T1003.003"
+      ],
+      "certs": [
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -385,6 +541,12 @@
       "tactic": "TA0006",
       "techniques": [
         "T1557.001"
+      ],
+      "certs": [
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -396,6 +558,13 @@
       "tactic": "TA0008",
       "techniques": [
         "T1550.002"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -407,6 +576,13 @@
       "tactic": "TA0006",
       "techniques": [
         "T1110.003"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -418,6 +594,10 @@
       "tactic": "TA0008",
       "techniques": [
         "T1563.002"
+      ],
+      "certs": [
+        "cpts",
+        "crto"
       ]
     },
     {
@@ -429,6 +609,13 @@
       "tactic": "TA0006",
       "techniques": [
         "T1003.001"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -440,7 +627,8 @@
       "tactic": "TA0040",
       "techniques": [
         "T1496.001"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "rbcd-impacket",
@@ -451,6 +639,11 @@
       "tactic": "TA0004",
       "techniques": [
         "T1098"
+      ],
+      "certs": [
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -462,6 +655,13 @@
       "tactic": "TA0011",
       "techniques": [
         "T1572"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "osep",
+        "crto"
       ]
     },
     {
@@ -473,6 +673,12 @@
       "tactic": "TA0003",
       "techniques": [
         "T1053.005"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crto"
       ]
     },
     {
@@ -484,6 +690,11 @@
       "tactic": "TA0004",
       "techniques": [
         "T1134.001"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -495,6 +706,10 @@
       "tactic": "TA0006",
       "techniques": [
         "T1556"
+      ],
+      "certs": [
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -506,6 +721,10 @@
       "tactic": "TA0006",
       "techniques": [
         "T1558.002"
+      ],
+      "certs": [
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -518,6 +737,11 @@
       "techniques": [
         "T1135",
         "T1087.002"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -529,6 +753,11 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098.004"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -540,6 +769,11 @@
       "tactic": "TA0006",
       "techniques": [
         "T1552.004"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -551,7 +785,8 @@
       "tactic": "TA0040",
       "techniques": [
         "T1489"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "sudo-abuse-privesc",
@@ -562,6 +797,11 @@
       "tactic": "TA0004",
       "techniques": [
         "T1548.003"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -573,6 +813,11 @@
       "tactic": "TA0004",
       "techniques": [
         "T1548.001"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -584,6 +829,11 @@
       "tactic": "TA0003",
       "techniques": [
         "T1543.002"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -595,6 +845,11 @@
       "tactic": "TA0006",
       "techniques": [
         "T1558"
+      ],
+      "certs": [
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
@@ -606,6 +861,10 @@
       "tactic": "TA0003",
       "techniques": [
         "T1546.003"
+      ],
+      "certs": [
+        "cpts",
+        "crto"
       ]
     },
     {
@@ -617,6 +876,12 @@
       "tactic": "TA0002",
       "techniques": [
         "T1047"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts",
+        "crto"
       ]
     },
     {
@@ -628,6 +893,9 @@
       "tactic": "TA0001",
       "techniques": [
         "T1566.002"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -639,7 +907,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "aws-snapshot-share-exfil",
@@ -650,7 +919,8 @@
       "tactic": "TA0010",
       "techniques": [
         "T1537"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "aws-iam-backdoor-key",
@@ -661,7 +931,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098.001"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "aws-iam-privesc-policy",
@@ -672,7 +943,8 @@
       "tactic": "TA0004",
       "techniques": [
         "T1098.003"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "aws-s3-mass-exfil",
@@ -683,7 +955,8 @@
       "tactic": "TA0009",
       "techniques": [
         "T1530"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "azure-keyvault-secret-dump",
@@ -694,6 +967,9 @@
       "tactic": "TA0006",
       "techniques": [
         "T1555.006"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -705,6 +981,9 @@
       "tactic": "TA0002",
       "techniques": [
         "T1651"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -716,7 +995,8 @@
       "tactic": "TA0040",
       "techniques": [
         "T1485"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "entra-directory-role",
@@ -727,6 +1007,9 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098.003"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -738,7 +1021,8 @@
       "tactic": "TA0002",
       "techniques": [
         "T1651"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gcp-audit-log-disable",
@@ -749,7 +1033,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1685.002"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gcp-iam-policy-backdoor",
@@ -760,7 +1045,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gcp-sa-key",
@@ -771,7 +1057,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098.001"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gcp-gcs-mass-exfil",
@@ -782,7 +1069,8 @@
       "tactic": "TA0009",
       "techniques": [
         "T1530"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "consent-grant",
@@ -793,6 +1081,9 @@
       "tactic": "TA0006",
       "techniques": [
         "T1528"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -804,6 +1095,9 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098.001"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -815,6 +1109,9 @@
       "tactic": "TA0001",
       "techniques": [
         "T1078.004"
+      ],
+      "certs": [
+        "cartp"
       ]
     },
     {
@@ -826,7 +1123,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "okta-mfa-reset",
@@ -837,7 +1135,8 @@
       "tactic": "TA0006",
       "techniques": [
         "T1556.006"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "okta-idp-backdoor",
@@ -848,7 +1147,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1556"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gws-mail-forward",
@@ -859,7 +1159,8 @@
       "tactic": "TA0009",
       "techniques": [
         "T1114.003"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gws-oauth-grant",
@@ -870,7 +1171,8 @@
       "tactic": "TA0006",
       "techniques": [
         "T1528"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gws-super-admin",
@@ -881,7 +1183,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098.003"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "k8s-clusteradmin-binding",
@@ -892,7 +1195,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "k8s-exec",
@@ -903,7 +1207,8 @@
       "tactic": "TA0002",
       "techniques": [
         "T1609"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "k8s-privileged-pod",
@@ -915,7 +1220,8 @@
       "techniques": [
         "T1610",
         "T1611"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gh-deploy-key-backdoor",
@@ -926,7 +1232,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gh-branch-protection-off",
@@ -937,7 +1244,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1685"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gh-self-hosted-runner",
@@ -948,7 +1256,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1543"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gl-runner-hijack",
@@ -959,7 +1268,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1543"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gl-token-backdoor",
@@ -970,7 +1280,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "gl-protected-branch-off",
@@ -981,7 +1292,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1685"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "jenkins-job-backdoor",
@@ -992,7 +1304,8 @@
       "tactic": "TA0002",
       "techniques": [
         "T1072"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "jenkins-script-console",
@@ -1003,7 +1316,8 @@
       "tactic": "TA0002",
       "techniques": [
         "T1059"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "jenkins-api-token",
@@ -1014,7 +1328,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "harbor-image-backdoor",
@@ -1025,7 +1340,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1525"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "harbor-artifact-delete",
@@ -1036,7 +1352,8 @@
       "tactic": "TA0005",
       "techniques": [
         "T1070"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "harbor-robot-backdoor",
@@ -1047,7 +1364,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "vault-secret-exfil",
@@ -1058,7 +1376,8 @@
       "tactic": "TA0006",
       "techniques": [
         "T1555"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "vault-audit-disable",
@@ -1069,7 +1388,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1685"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "vault-approle-backdoor",
@@ -1080,7 +1400,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "tfc-agent-hijack",
@@ -1091,7 +1412,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1543"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "tfc-token-backdoor",
@@ -1102,7 +1424,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "tfc-var-injection",
@@ -1113,7 +1436,8 @@
       "tactic": "TA0002",
       "techniques": [
         "T1072"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "snowflake-rogue-user",
@@ -1124,7 +1448,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1136.003"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "snowflake-exfil-stage",
@@ -1135,7 +1460,8 @@
       "tactic": "TA0010",
       "techniques": [
         "T1567.002"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "snowflake-network-policy",
@@ -1146,7 +1472,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1686.001"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "cf-api-token",
@@ -1157,7 +1484,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "cf-waf-disable",
@@ -1168,7 +1496,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1686.001"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "cf-worker-deploy",
@@ -1179,7 +1508,8 @@
       "tactic": "TA0002",
       "techniques": [
         "T1648"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "npm-malicious-publish",
@@ -1190,7 +1520,8 @@
       "tactic": "TA0001",
       "techniques": [
         "T1195.002"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "npm-2fa-disable",
@@ -1201,7 +1532,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1556.006"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "npm-owner-add",
@@ -1212,7 +1544,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "pypi-malicious-publish",
@@ -1223,7 +1556,8 @@
       "tactic": "TA0001",
       "techniques": [
         "T1195.002"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "pypi-role-add",
@@ -1234,7 +1568,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "pypi-trusted-publisher",
@@ -1245,7 +1580,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "slack-2fa-disable",
@@ -1256,7 +1592,8 @@
       "tactic": "TA0112",
       "techniques": [
         "T1556.006"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "slack-external-share",
@@ -1267,7 +1604,8 @@
       "tactic": "TA0010",
       "techniques": [
         "T1567"
-      ]
+      ],
+      "certs": []
     },
     {
       "id": "slack-malicious-app",
@@ -1278,7 +1616,8 @@
       "tactic": "TA0003",
       "techniques": [
         "T1098"
-      ]
+      ],
+      "certs": []
     }
   ]
 }

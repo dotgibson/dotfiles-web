@@ -34,12 +34,21 @@ export type Loop = {
   attacks: LoopAttack[];
 };
 
-type Pair = { id: string; attack: string; detection: string; phase: string | null; tactic: string | null };
+type Pair = {
+  id: string;
+  attack: string;
+  detection: string;
+  phase: string | null;
+  tactic: string | null;
+  certs?: string[];
+};
+type CertTrack = { slug: string; name: string; vendor: string };
 
 export const loop = (coverage as { loop?: Loop | null }).loop ?? null;
 export const defenseCommit = (coverage as { generatedFrom: { commit: string | null } }).generatedFrom.commit;
 
 const pairs = new Map((corpus as { pairs: Pair[] }).pairs.map((p) => [p.id, p]));
+const certTrackMeta = ((corpus as { certTracks?: CertTrack[] }).certTracks ?? []);
 
 // Enterprise ATT&CK v18 tactics in kill-chain order. v18 split Defense Evasion into
 // Stealth (TA0005 keeps its id) and Defense Impairment (TA0112); the corpus already
@@ -134,6 +143,49 @@ export function techniques(l: Loop): TechniqueRow[] {
       ),
     }))
     .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+}
+
+export type CertRow = {
+  slug: string;
+  name: string;
+  vendor: string;
+  total: number;
+  closed: number;
+  counts: Record<LoopState, number>;
+  attacks: Cell[];
+};
+
+/**
+ * One row per certification track, rolled up over the loop attacks whose htpx entry
+ * carries that track's slug in `certs:`. Tracks keep their declared order from htpx's
+ * cert-tracks.txt; a track no loop attack carries is dropped (collect-corpus already
+ * filters the list to used slugs). `closed/total` is the honest headline: how many of a
+ * track's attacks are proven end-to-end, same bar the rest of the page uses.
+ */
+export function certTracks(l: Loop): CertRow[] {
+  const rows = certTrackMeta.map((t) => ({
+    ...t,
+    total: 0,
+    closed: 0,
+    counts: { closed: 0, unproven: 0, undetected: 0, unpaired: 0 } as Record<LoopState, number>,
+    attacks: [] as Cell[],
+  }));
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  for (const a of l.attacks) {
+    const p = pairs.get(a.id);
+    for (const slug of p?.certs ?? []) {
+      const row = bySlug.get(slug);
+      if (!row) continue;
+      row.total += 1;
+      row.counts[a.state] += 1;
+      if (a.state === 'closed') row.closed += 1;
+      row.attacks.push({ ...a, title: p?.attack ?? null, blue: p?.detection ?? null });
+    }
+  }
+  for (const r of rows) {
+    r.attacks.sort((a, b) => STATE_RANK[b.state] - STATE_RANK[a.state] || a.id.localeCompare(b.id));
+  }
+  return rows.filter((r) => r.total > 0);
 }
 
 export const attackUrl = (t: string) => `https://attack.mitre.org/techniques/${t.replace('.', '/')}/`;

@@ -103,7 +103,26 @@ function frontmatter(text) {
     platform: list('platform'),
     tactic,
     techniques: list('techniques'),
+    // Optional per-attack certification tags (red entries only). An htpx checkout that
+    // predates the field simply has no `certs:` line, so this is [] and the per-track
+    // view below is empty rather than broken.
+    certs: list('certs'),
   };
+}
+
+// The cert-track allowlist (slug → name → vendor) is authored once in htpx at
+// scripts/cert-tracks.txt, so the names and vendors stay in one source of truth rather
+// than being retyped here. Missing (older htpx, tarball) → no tracks, handled above.
+function certTracks(htpxEntries) {
+  const file = join(dirname(htpxEntries), 'scripts', 'cert-tracks.txt');
+  if (!existsSync(file)) return [];
+  const rows = [];
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    const [slug, name, vendor] = line.split('\t');
+    if (slug) rows.push({ slug: slug.trim(), name: (name || '').trim(), vendor: (vendor || '').trim() });
+  }
+  return rows;
 }
 
 function load(colour) {
@@ -134,6 +153,7 @@ for (const r of Object.values(red)) {
     phase: r.phase,
     tactic: r.tactic,
     techniques: r.techniques,
+    certs: r.certs,
   });
 }
 
@@ -153,6 +173,12 @@ for (const p of pairs) {
 
 const techniques = [...new Set(pairs.flatMap((p) => p.techniques))].sort();
 const tactics = [...new Set(pairs.map((p) => p.tactic).filter(Boolean))].sort();
+
+// Cert tracks: the htpx allowlist, kept only to those a paired attack actually carries,
+// so a track with no coverage in the loop doesn't advertise an empty column. Each keeps
+// its declared order from the file.
+const usedCerts = new Set(pairs.flatMap((p) => p.certs));
+const tracks = certTracks(htpx).filter((t) => usedCerts.has(t.slug));
 
 // Provenance stamp. Without it corpus.json carries no date and no source reference, so
 // nothing — not CI, not a human, not the /showcase-accuracy routine — can tell a snapshot
@@ -181,11 +207,13 @@ const corpus = {
   groupCount: groups.length,
   techniqueCount: techniques.length,
   tacticCount: tactics.length,
+  certTrackCount: tracks.length,
   groups,
+  certTracks: tracks,
   pairs,
 };
 
 writeFileSync(out, JSON.stringify(corpus, null, 2) + '\n');
 console.log(
-  `collect-corpus: wrote ${out} — ${pairs.length} pairs, ${groups.length} groups, ${techniques.length} techniques`,
+  `collect-corpus: wrote ${out} — ${pairs.length} pairs, ${groups.length} groups, ${techniques.length} techniques, ${tracks.length} cert tracks`,
 );
