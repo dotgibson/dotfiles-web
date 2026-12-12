@@ -235,7 +235,10 @@ cd ~/dotfiles-Offense
           'A listener / reverse shell / C2 in Kali is not LAN-reachable until you set networkingMode=mirrored in the Windows-side %UserProfile%\\.wslconfig (Win11 22H2+) — not /etc/wsl.conf. That config now ships in dotfiles-Debian.',
       },
     ],
-    docs: [{ label: 'Offensive methodology', slug: 'reference/offensive-methodology' }],
+    docs: [
+      { label: 'Onboarding an existing Kali box', slug: 'guides/kali-desktop' },
+      { label: 'Offensive methodology', slug: 'reference/offensive-methodology' },
+    ],
   },
   {
     name: 'dotfiles-Debian',
@@ -273,7 +276,10 @@ exec zsh`,
           'It accepts ID=kali as a first-class target alongside Ubuntu and Debian, and it carries the WSL bootstrap. The three do not share an archive age — Ubuntu 24.04 froze in April 2024 while Kali tracks sid — so install/packages.txt is distro-tiered with # only:kali annotations: names Kali gets straight from apt are fetched as pinned, checksum-verified assets on the frozen LTS. The offensive tooling lives in dotfiles-Offense, stacked on top.',
       },
     ],
-    docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
+    docs: [
+      { label: 'Onboarding an existing Kali box', slug: 'guides/kali-desktop' },
+      { label: 'Porting matrix', slug: 'reference/porting-matrix' },
+    ],
   },
   {
     name: 'dotfiles-Defense',
