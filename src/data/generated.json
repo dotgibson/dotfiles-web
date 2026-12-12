@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "generatedFrom": {
     "clean": true,
     "repos": {
@@ -10,7 +10,7 @@
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "29cd7a06e3c300242ae2ead84827770b8d54883a",
+        "commit": "f255aa6586a10101a34626c7d569311158a16b62",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,55 +22,55 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "b078f91b5a8a166da2ef1934713ddc6bc9509521",
+        "commit": "234015cb6d15db64b0a6643fb8ccd99b62ed5ef8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "d73913750954e0897cccfc17a42fbb63b28c9e04",
+        "commit": "561e64ecac03bfd4e279329dc41a2b851ce0deff",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "168032d906a3deff1eb445d6c91ccdf18a63d855",
+        "commit": "48f76286d01a3893a4625e52d8588915a50b0447",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "f7dc8bd1de205bba885b33a52fc03e94f2f7dd5f",
+        "commit": "148333309fd7533618ea2985d623b9eeb432b2ec",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "37d80cbdd3e5e93e2d2af99c601ee526c04f43d8",
+        "commit": "8f888e3bce6ecb41873440161c123e0dc54d4887",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "8fefe1a5f5d8f23b8071ca2e0de7399a7f0fa469",
+        "commit": "7c79ccf922bb8e454117dfcdf7283bae589dc15b",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "12e6264beb51dfcea8940e1b4e5d0942ef94d1ae",
+        "commit": "ec454735faa773b5554e25595b84d48e0003126c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "ead5482c086bdfa307967e67764dbbcb02640095",
+        "commit": "30af2111df502dafa3e5db9d36bec157169a0898",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "2f3e285a6c84c4d4a7dac7d55cc1891048dfbb31",
+        "commit": "1b530571783d4e202c94ca3c931189dfca3d200f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -94,9 +94,9 @@
     "coreVersion": "7.19.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -105,49 +105,49 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.18.1",
-        "carried": "7.18.1",
-        "status": "behind"
+        "ref": "v7.19.0",
+        "carried": "7.19.0",
+        "status": "current"
       }
     }
   },
@@ -1910,6 +1910,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "Kali no longer gets unattended-upgrades configured. os/debian.kali.capabilities declares that Kali must not upgrade unattended (engagement boxes are updated by hand between ops), but bootstrap.sh still installed unattended-upgrades and wrote /etc/apt/apt.conf.d/20auto-upgrades on every Kali run that did not pass --no-unattended. The step now skips itself on ID=kali, keyed on the same $OS_ID as the package tier, and --dry-run says so. The unattended-upgrades package itself is now # skip:kali in install/packages.txt too, so its debconf default cannot turn it on behind the bootstrap's back (Kali resolves 44 names, down from 45). Ubuntu and Debian are unchanged. A Kali box bootstrapped before this keeps the file it already has; delete /etc/apt/apt.conf.d/20auto-upgrades to undo it.",
+              "kind": "config"
+            },
             {
               "text": "TOOLS_OPTIN opts yazi and viddy in on both editions (dotgibson/dotfiles-core#1239). dotgibson/dotfiles-core#1210 corrected PORTING-MATRIX.md's Kali cells for both tools from cargo³ to cargo²¹: this repo installs Kali's cargo but cargo-installs neither. That made them cell-level opt-ins, and without them core-doctor rendered a false ✗ for each on every Kali box. Core's fan-out audit caught the stale declaration and held the v7.14.0 sync back until this landed.",
               "kind": "fix"
@@ -4382,6 +4386,14 @@
       "category": "Notes on what is deliberately absent",
       "kind": "other",
       "text": "PPAs, in any form. They are keyed to an Ubuntu series and would break the Debian lane; vendor-signed apt repos (Charm, 1Password) are used instead.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "Kali no longer gets unattended-upgrades configured. os/debian.kali.capabilities declares that Kali must not upgrade unattended (engagement boxes are updated by hand between ops), but bootstrap.sh still installed unattended-upgrades and wrote /etc/apt/apt.conf.d/20auto-upgrades on every Kali run that did not pass --no-unattended. The step now skips itself on ID=kali, keyed on the same $OS_ID as the package tier, and --dry-run says so. The unattended-upgrades package itself is now # skip:kali in install/packages.txt too, so its debconf default cannot turn it on behind the bootstrap's back (Kali resolves 44 names, down from 45). Ubuntu and Debian are unchanged. A Kali box bootstrapped before this keeps the file it already has; delete /etc/apt/apt.conf.d/20auto-upgrades to undo it.",
       "core": false
     },
     {
