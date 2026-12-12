@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "d73913750954e0897cccfc17a42fbb63b28c9e04"
+    "commit": "561e64ecac03bfd4e279329dc41a2b851ce0deff"
   },
   "ruleCount": 127,
   "documentCount": 151,
