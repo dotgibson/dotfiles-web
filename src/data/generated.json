@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "6ca25e347c0d26b7fafc1a5e4f056a4095b48380",
+        "commit": "32c33fd3547e9b0e0839722179ce90d94cc45b2a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,7 +16,7 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "80c8c6b9a4f7f378f4938dd53c2c7916b2c5ab74",
+        "commit": "aa15bc17fd82fd802ebc7921f11fdd463bf199b5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "8f888e3bce6ecb41873440161c123e0dc54d4887",
+        "commit": "ae997e5f9c5e271dbde5364cd4a060f32f3f5954",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -154,7 +154,7 @@
   "core": {
     "version": "7.19.0",
     "sourcedModules": 14,
-    "zshLoc": 7533,
+    "zshLoc": 7601,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 30
@@ -163,7 +163,7 @@
     "dotfiles-MacBook": 77,
     "dotfiles-Fedora": 46,
     "dotfiles-Arch": 50,
-    "dotfiles-Debian": 47,
+    "dotfiles-Debian": 60,
     "dotfiles-openSUSE": 58,
     "dotfiles-Alpine": 74,
     "dotfiles-Gentoo": 42,
@@ -184,6 +184,21 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.19.0",
@@ -292,6 +307,15 @@
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "Nested tmux over ssh: psmux steps aside (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Every Linux box now auto-attaches tmux on an ssh login, so ssh host from a psmux pane used to mean two bars and psmux eating C-a. A pwsh ssh wrapper now puts the pane's psmux session in passthrough (prefix None, key table off, status hidden) for the length of an interactive login and restores it in finally; F12 toggles it by hand. It sends LC_DOTFILES_DEPTH=1 (new SendEnv) so the remote bar reads 󰒋 host · L2. Remote commands, -N/-f/-T/-W, redirected output, shells outside psmux and DOTFILES_TMUX_NEST=0 go straight to ssh.exe. Parity with dotgibson/dotfiles-core#1318. psmux's own auto-launch still skips ssh logins INTO Windows.",
+              "kind": "config"
+            }
+          ]
+        },
         {
           "category": "Changed",
           "items": [
@@ -1816,6 +1840,18 @@
           "category": "Added",
           "items": [
             {
+              "text": "An opt-in Linux desktop layer for Kali (./bootstrap.sh --desktop, desktop/). It gives a Kali VM reached over RDP the same look as the Mac and Windows hosts: i3 with a 5px Tokyo Night border ring and AeroSpace's Alt-key bindings, polybar drawn as the three-island bar from Core's desktop/PARITY.shared.md, picom (xrender) for translucency and rounded corners, and Alacritty carrying the Ghostty look. A session with real OpenGL (the SPICE console on Proxmox's VirGL display) is detected by desktop/i3/gl-mode and gets picom's glx backend with blur, plus Ghostty if it is installed. xrdp sessions keep the xrender mode. The Proxmox-side steps are in desktop/README.md. It installs install/desktop-packages.txt, enables xrdp, and links ~/.xsession so an RDP login starts i3. It does nothing without the flag and is skipped under WSL.",
+              "kind": "feature"
+            },
+            {
+              "text": "A desktop Kali box gets the rest of the Mac's CLI stack. A new # only:kali Mac-parity block in install/packages.txt adds the Brewfile tools this repo never installed: gping (Core's ping alias), git-lfs, git-absorb, onefetch, lnav, visidata, asciinema, fastfetch, and the lint gate (shellcheck, shfmt, pre-commit, gitleaks, lua-check). Kali-only because noble/trixie are headless boxes. The kali packages lane now resolves 57 names. Eight Brewfile tools are absent from kali-rolling and stay out for now: viddy, yazi, ouch, ast-grep, gh, croc, hyperfine, navi.",
+              "kind": "feature"
+            },
+            {
+              "text": "CaskaydiaCove Nerd Font on Kali desktops. No Debian or Kali package ships the patched family, so every starship/eza/lazygit/nvim glyph rendered as a box. install_nerd_font fetches the pinned CascadiaCode.tar.xz from nerd-fonts (NERDFONT_VERSION/NERDFONT_SHA256, refreshed by scripts/update-tool-checksums.sh) into ~/.local/share/fonts and runs fc-cache. Kali only, and skipped under WSL, where the Windows terminal renders the glyphs.",
+              "kind": "perf"
+            },
+            {
               "text": "jc joins the apt base stack (dotgibson/dotfiles-core#1208) — kellyjonbrazil's command-output-to-JSON converter, next to gron in install/packages.txt. Untiered, because every target resolves it: noble 1.25.1 (universe), 26.04 1.25.5 (universe), trixie 1.25.4 and kali-rolling 1.25.7 (main). This is the OS-repo half of the fleet ratchet; Core's detection line and core-doctor row follow once the fleet installs it. The name counts quoted in the packages and bootstrap workflow comments move to 33 untiered and 45 on Kali. The Kali figure had drifted: it read 47 while the list resolved 44 there.",
               "kind": "feature"
             },
@@ -1869,6 +1905,10 @@
           "category": "Changed",
           "items": [
             {
+              "text": "tmux auto-attaches over ssh too (os/debian.zsh). The $SSH_CONNECTION skip is gone: an ssh login lands in the persistent main session, so a dropped link no longer loses your work. The skip existed to avoid nested tmux; Core now handles nesting itself (the outer tmux goes passthrough for the length of the ssh and the bar here shows 󰒋 <host> · L2, dotgibson/dotfiles-core#1318). DEBIAN_NO_TMUX / DOTFILES_NO_AUTOTMUX still opt out. Merge after the Core release carrying #1318 has synced here, or the first ssh login nests the old way.",
+              "kind": "config"
+            },
+            {
               "text": "bootstrap.sh runs on Core's bootstrap driver, blib_main (dotgibson/dotfiles-core#986). The shared half — the flag loop, the escalator, the sudo keepalive, the Core symlink surface, the OS overlays, the managed ~/.zshrc, the login shell, the closing report — now runs from one definition in core/lib/bootstrap-lib.sh (vendored since v7.4.0). This file declares what it is (BOOTSTRAP_OS=debian) and keeps only what is Debian's: the three-distro OS guard and preflight as bootstrap_guard, the apt provisioning with its tiered package list and pinned out-of-band installs as bootstrap_provision (body unchanged), the dry-run preview as bootstrap_check, the distro tier's capability re-link as bootstrap_wire_pre_loader (the slot exists for exactly this: it must land before the managed ~/.zshrc is written), the shadowed-tools report as bootstrap_closing, and --no-upgrade / --no-unattended / --force-os through bootstrap_flag. 962 → 876 lines. One convention change: an unknown flag exits 2 (usage error), not 1, which stays for real failures. Same links, same loader, same exit codes otherwise.",
               "kind": "fix"
             },
@@ -1910,6 +1950,22 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "The Kali VM's display no longer comes back at 1280x800 after a reboot. A Proxmox VirGL display boots at that size, and nothing resizes it until a SPICE agent runs, which never happens at the login screen. The new desktop/i3/display-mode switches the virtual output to its preferred mode (the client monitor's size) when no agent is running. i3 runs it at session start and on every resize, and --desktop installs it as lightdm's display-setup-script for the login screen. Pin a size with DOTFILES_DESKTOP_RES or ~/.config/dotfiles/desktop-resolution. It always exits 0, because lightdm treats a failing setup script as a dead seat.",
+              "kind": "config"
+            },
+            {
+              "text": "The bar islands fit their content on a large screen. At 2560x1440 the clock island cut off \"PM\" (230px is now 270px), and the 40% / 30% side islands left most of their length empty. desktop/i3/display-setup now sizes them at 600px and 640px, scaled for DPI, and falls back to the old shares on a narrow screen.",
+              "kind": "fix"
+            },
+            {
+              "text": "Kali's own top panel appears when the pointer touches the top edge, the way the macOS menu bar slides in over sketchybar. i3 docks xfce4-panel and keeps its space, so the panel's own autohide cannot work. desktop/i3/kali-panel hides and shows it instead, keeps it open while one of its menus is open, and lends i3's top gap so the windows do not move. The bar's Kali logo reloads the bar, as the Apple logo does.",
+              "kind": "fix"
+            },
+            {
+              "text": "The Kali desktop on a full-screen SPICE console (found on the first real login). --desktop now installs xserver-xorg-input-all, without which a minimal Kali's login screen ignores the keyboard, and enables spice-vdagentd. i3 starts the per-session SPICE agent through desktop/i3/spice-agent, since it does not read /etc/xdg/autostart, so clipboard sharing and resize-to-window work. desktop/i3/screen-watch reruns the new desktop/i3/display-setup on every screen resize, so the bar and gaps follow a full-screen toggle or an RDP reconnect. A DPI knob (DOTFILES_DESKTOP_DPI, or ~/.config/dotfiles/desktop-dpi) scales the bar, gaps, borders and Xft.dpi for a Windows host at 125% or 150%. desktop/README.md adds the Proxmox firewall rule for the SPICE proxy and the client hosts entry.",
+              "kind": "config"
+            },
             {
               "text": "Kali no longer gets unattended-upgrades configured. os/debian.kali.capabilities declares that Kali must not upgrade unattended (engagement boxes are updated by hand between ops), but bootstrap.sh still installed unattended-upgrades and wrote /etc/apt/apt.conf.d/20auto-upgrades on every Kali run that did not pass --no-unattended. The step now skips itself on ID=kali, keyed on the same $OS_ID as the package tier, and --dry-run says so. The unattended-upgrades package itself is now # skip:kali in install/packages.txt too, so its debconf default cannot turn it on behind the bootstrap's back (Kali resolves 44 names, down from 45). Ubuntu and Debian are unchanged. A Kali box bootstrapped before this keeps the file it already has; delete /etc/apt/apt.conf.d/20auto-upgrades to undo it.",
               "kind": "config"
@@ -1964,6 +2020,22 @@
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "fix",
+      "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "Nested tmux over ssh: psmux steps aside (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Every Linux box now auto-attaches tmux on an ssh login, so ssh host from a psmux pane used to mean two bars and psmux eating C-a. A pwsh ssh wrapper now puts the pane's psmux session in passthrough (prefix None, key table off, status hidden) for the length of an interactive login and restores it in finally; F12 toggles it by hand. It sends LC_DOTFILES_DEPTH=1 (new SendEnv) so the remote bar reads 󰒋 host · L2. Remote commands, -N/-f/-T/-W, redirected output, shells outside psmux and DOTFILES_TMUX_NEST=0 go straight to ssh.exe. Parity with dotgibson/dotfiles-core#1318. psmux's own auto-launch still skips ssh logins INTO Windows.",
+      "core": false
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -4233,6 +4305,30 @@
       "version": "Unreleased",
       "category": "Added",
       "kind": "feature",
+      "text": "An opt-in Linux desktop layer for Kali (./bootstrap.sh --desktop, desktop/). It gives a Kali VM reached over RDP the same look as the Mac and Windows hosts: i3 with a 5px Tokyo Night border ring and AeroSpace's Alt-key bindings, polybar drawn as the three-island bar from Core's desktop/PARITY.shared.md, picom (xrender) for translucency and rounded corners, and Alacritty carrying the Ghostty look. A session with real OpenGL (the SPICE console on Proxmox's VirGL display) is detected by desktop/i3/gl-mode and gets picom's glx backend with blur, plus Ghostty if it is installed. xrdp sessions keep the xrender mode. The Proxmox-side steps are in desktop/README.md. It installs install/desktop-packages.txt, enables xrdp, and links ~/.xsession so an RDP login starts i3. It does nothing without the flag and is skipped under WSL.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "A desktop Kali box gets the rest of the Mac's CLI stack. A new # only:kali Mac-parity block in install/packages.txt adds the Brewfile tools this repo never installed: gping (Core's ping alias), git-lfs, git-absorb, onefetch, lnav, visidata, asciinema, fastfetch, and the lint gate (shellcheck, shfmt, pre-commit, gitleaks, lua-check). Kali-only because noble/trixie are headless boxes. The kali packages lane now resolves 57 names. Eight Brewfile tools are absent from kali-rolling and stay out for now: viddy, yazi, ouch, ast-grep, gh, croc, hyperfine, navi.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "perf",
+      "text": "CaskaydiaCove Nerd Font on Kali desktops. No Debian or Kali package ships the patched family, so every starship/eza/lazygit/nvim glyph rendered as a box. install_nerd_font fetches the pinned CascadiaCode.tar.xz from nerd-fonts (NERDFONT_VERSION/NERDFONT_SHA256, refreshed by scripts/update-tool-checksums.sh) into ~/.local/share/fonts and runs fc-cache. Kali only, and skipped under WSL, where the Windows terminal renders the glyphs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
       "text": "jc joins the apt base stack (dotgibson/dotfiles-core#1208) — kellyjonbrazil's command-output-to-JSON converter, next to gron in install/packages.txt. Untiered, because every target resolves it: noble 1.25.1 (universe), 26.04 1.25.5 (universe), trixie 1.25.4 and kali-rolling 1.25.7 (main). This is the OS-repo half of the fleet ratchet; Core's detection line and core-doctor row follow once the fleet installs it. The name counts quoted in the packages and bootstrap workflow comments move to 33 untiered and 45 on Kali. The Kali figure had drifted: it read 47 while the list resolved 44 there.",
       "core": false
     },
@@ -4328,6 +4424,14 @@
       "repo": "dotfiles-Debian",
       "version": "Unreleased",
       "category": "Changed",
+      "kind": "config",
+      "text": "tmux auto-attaches over ssh too (os/debian.zsh). The $SSH_CONNECTION skip is gone: an ssh login lands in the persistent main session, so a dropped link no longer loses your work. The skip existed to avoid nested tmux; Core now handles nesting itself (the outer tmux goes passthrough for the length of the ssh and the bar here shows 󰒋 <host> · L2, dotgibson/dotfiles-core#1318). DEBIAN_NO_TMUX / DOTFILES_NO_AUTOTMUX still opt out. Merge after the Core release carrying #1318 has synced here, or the first ssh login nests the old way.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Changed",
       "kind": "fix",
       "text": "bootstrap.sh runs on Core's bootstrap driver, blib_main (dotgibson/dotfiles-core#986). The shared half — the flag loop, the escalator, the sudo keepalive, the Core symlink surface, the OS overlays, the managed ~/.zshrc, the login shell, the closing report — now runs from one definition in core/lib/bootstrap-lib.sh (vendored since v7.4.0). This file declares what it is (BOOTSTRAP_OS=debian) and keeps only what is Debian's: the three-distro OS guard and preflight as bootstrap_guard, the apt provisioning with its tiered package list and pinned out-of-band installs as bootstrap_provision (body unchanged), the dry-run preview as bootstrap_check, the distro tier's capability re-link as bootstrap_wire_pre_loader (the slot exists for exactly this: it must land before the managed ~/.zshrc is written), the shadowed-tools report as bootstrap_closing, and --no-upgrade / --no-unattended / --force-os through bootstrap_flag. 962 → 876 lines. One convention change: an unknown flag exits 2 (usage error), not 1, which stays for real failures. Same links, same loader, same exit codes otherwise.",
       "core": false
@@ -4386,6 +4490,38 @@
       "category": "Notes on what is deliberately absent",
       "kind": "other",
       "text": "PPAs, in any form. They are keyed to an Ubuntu series and would break the Debian lane; vendor-signed apt repos (Charm, 1Password) are used instead.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "The Kali VM's display no longer comes back at 1280x800 after a reboot. A Proxmox VirGL display boots at that size, and nothing resizes it until a SPICE agent runs, which never happens at the login screen. The new desktop/i3/display-mode switches the virtual output to its preferred mode (the client monitor's size) when no agent is running. i3 runs it at session start and on every resize, and --desktop installs it as lightdm's display-setup-script for the login screen. Pin a size with DOTFILES_DESKTOP_RES or ~/.config/dotfiles/desktop-resolution. It always exits 0, because lightdm treats a failing setup script as a dead seat.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The bar islands fit their content on a large screen. At 2560x1440 the clock island cut off \"PM\" (230px is now 270px), and the 40% / 30% side islands left most of their length empty. desktop/i3/display-setup now sizes them at 600px and 640px, scaled for DPI, and falls back to the old shares on a narrow screen.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Kali's own top panel appears when the pointer touches the top edge, the way the macOS menu bar slides in over sketchybar. i3 docks xfce4-panel and keeps its space, so the panel's own autohide cannot work. desktop/i3/kali-panel hides and shows it instead, keeps it open while one of its menus is open, and lends i3's top gap so the windows do not move. The bar's Kali logo reloads the bar, as the Apple logo does.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "The Kali desktop on a full-screen SPICE console (found on the first real login). --desktop now installs xserver-xorg-input-all, without which a minimal Kali's login screen ignores the keyboard, and enables spice-vdagentd. i3 starts the per-session SPICE agent through desktop/i3/spice-agent, since it does not read /etc/xdg/autostart, so clipboard sharing and resize-to-window work. desktop/i3/screen-watch reruns the new desktop/i3/display-setup on every screen resize, so the bar and gaps follow a full-screen toggle or an RDP reconnect. A DPI knob (DOTFILES_DESKTOP_DPI, or ~/.config/dotfiles/desktop-dpi) scales the bar, gaps, borders and Xft.dpi for a Windows host at 125% or 150%. desktop/README.md adds the Proxmox firewall rule for the SPICE proxy and the client hosts entry.",
       "core": false
     },
     {
