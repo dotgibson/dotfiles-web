@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-14",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "32c33fd3547e9b0e0839722179ce90d94cc45b2a",
+        "commit": "b4fcdd69c889959bca57b4ce1211332d4ea1ad64",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "f255aa6586a10101a34626c7d569311158a16b62",
+        "commit": "ba22ec3b1ce7611651245da76487aa4d7f62a62c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "ae997e5f9c5e271dbde5364cd4a060f32f3f5954",
+        "commit": "a0ea2807bd11afbdaa171cdbbcb2adf107c28819",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.19.0",
+    "current": "v7.20.0",
     "channels": [
+      "v7.20.0",
       "v7.19.0",
       "v7.18.1",
-      "v7.18.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.19.0",
+    "coreVersion": "7.20.0",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,54 +107,54 @@
       "dotfiles-Offense": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.19.0",
         "carried": "7.19.0",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.19.0",
+    "version": "7.20.0",
     "sourcedModules": 14,
-    "zshLoc": 7601,
+    "zshLoc": 7621,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 30
@@ -186,13 +186,31 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
-      "version": "Unreleased",
+      "version": "v7.20.0",
+      "date": "2026-12-13",
       "groups": [
         {
           "category": "Added",
           "items": [
             {
               "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
+              "kind": "fix"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "Mouse scrolling and drag-to-copy in tmux (tmux/tmux.conf, tmux/tmux.reset.conf). Nested-tmux passthrough swapped the session's key table for off, which held only F12, so while ssh'd out the mouse wheel and drag were dropped unless the far side asked for the mouse: an ssh to a box without tmux could not be scrolled back or selected at all. The off table now carries tmux's own wheel/drag/click defaults. Separately, dragging a selection now copies it to the system clipboard (through clip) on release and keeps it highlighted; before, the drag only selected and the copy needed a y.",
+              "kind": "config"
+            },
+            {
+              "text": "Shell output vanishing from tmux scrollback (zsh/00-tools.zsh). A full-screen program that dies without restoring the terminal leaves the pane on the alternate screen, and the shell carried on there: nothing written on the alternate screen enters tmux's history, and tmux 3.8's default wheel binding hands the wheel to an alternate-screen pane instead of entering copy mode, so the output could neither be scrolled nor recovered with capture-pane. Inside tmux, every prompt now switches the pane back to the main screen first (?1047l, a no-op on a healthy pane).",
+              "kind": "config"
+            },
+            {
+              "text": "starship: the Kali dragon no longer touches the user name. The glyph draws wider than its cell and swallowed the one space after it; [os.symbols] Kali now has two.",
               "kind": "fix"
             }
           ]
@@ -243,60 +261,6 @@
           "items": [
             {
               "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
-              "kind": "config"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "groups": [
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "claude-routines-call.yml runs a caller's own routines. Any routine: other than os-package-availability now runs the caller's .claude/commands/<routine>.md, with issue-title, and optional fetch-depth, siblings (repos cloned beside it, or @<manifest>) and verify-script inputs. --allowedTools is read from the routine's own allowed-tools: frontmatter rather than restated in YAML, and the CLI version comes from scripts/tool-versions.env. This lets Offense, Defense, Windows, web and htpx drop their bespoke 120–270-line claude-routines.yml for a short caller once it ships. distro is now optional, required only by os-package-availability.",
-              "kind": "config"
-            },
-            {
-              "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
-              "kind": "feature"
-            }
-          ]
-        },
-        {
-          "category": "Changed",
-          "items": [
-            {
-              "text": "atuin-guard-verify.yml measures again, but only when atuin ships a release. It was made dispatch-only in #687 because the weekly answer never changed, which left nothing re-checking the premise behind the atuin daemon guard: atuin is the one tool the fleet does not pin. A weekly gate job now compares upstream's latest release with the CORE_ATUIN_*_VERIFIED_AGAINST anchors in zsh/00-tools.zsh and runs the measurement only when upstream is newer. A dispatch still measures unconditionally.",
-              "kind": "fix"
-            },
-            {
-              "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
-              "kind": "config"
-            },
-            {
-              "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
-              "kind": "config"
-            },
-            {
-              "text": "CHANGELOG.md keeps v6.0.0 and newer; v5.5.0 and older moved to docs/archive/CHANGELOG-v5-and-older.md. The file had passed 16,000 lines, two thirds of it releases nothing reads: CHANGELOG.recent.md, the release tooling and the site's version switcher all take only the newest sections. The old entries are moved unedited.",
-              "kind": "config"
-            },
-            {
-              "text": "The five closed design records moved to docs/archive/. V5-PROPOSAL.md, V8-PROPOSAL.md, NON-MUTABLE-HOST-PROPOSAL.md, NVIM-SPLIT-PROPOSAL.md and GITHUB-APP-MIGRATION.md each already opened with a \"closed record\" status line, but sat beside the live docs at the repo root, where they were read as current. Content is unchanged; every in-repo citation now names the new path, and docs/ joins the audit's META_PREFIXES so a future archived record needs no allowlist edit. Comment-only changes ride along in vendored files.",
-              "kind": "feature"
-            }
-          ]
-        },
-        {
-          "category": "Removed",
-          "items": [
-            {
-              "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
               "kind": "config"
             }
           ]
@@ -1951,6 +1915,54 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "The Kali logo, network speed and power icon now sit at the island edges, as on the Mac. The last pass trimmed them with format-padding-left/-right, which polybar silently ignores (only format-padding exists), so only the clock changed. The spacing is now written into each format.",
+              "kind": "perf"
+            },
+            {
+              "text": "The desktop bar's power menu drops down under the bar, as the Mac's does. Clicking the power icon used to unfold lock and logout sideways inside the right island, which pushed it off the screen edge and hid restart and shut down. It now opens a small rounded panel under the island with all four (scripts/power-menu.sh, [bar/power-menu]); a second click closes it. The logo, clock and network readout also lose the extra cell of padding inside their caps, so the islands hug their contents like sketchybar's.",
+              "kind": "fix"
+            },
+            {
+              "text": "Desktop bar and terminal now match the Mac side by side. The bar font drops from 15 to 13.5 (the same clock text measured 11% wider than sketchybar's), which also stops the right island running past the screen edge; the clock span narrows to 280 to fit; a gap now separates the Kali logo from the first workspace pill; and Alacritty's opacity rises to 0.9, because without Ghostty's blur 0.75 let the bright wallpaper wash the terminal out.",
+              "kind": "fix"
+            },
+            {
+              "text": "The Kali desktop matches the Mac side by side. Workspaces 1–5 are always on the bar, grey until focused, as sketchybar shows them (polybar's i3 module listed only the ones that existed, so a fresh login showed a lone \"1\"; new desktop/polybar/scripts/workspaces.sh). The disk readout shows the space left (68G) like the Mac's, still coloured by the used-% threshold. The clock island fits its text instead of a fixed width. The window ring is 3px with tight gaps, measured against the Mac's JankyBorders ring, instead of 5px with 8px gaps.",
+              "kind": "fix"
+            },
+            {
+              "text": "The desktop bar's right island no longer cuts off its readouts. It was a fixed share of the screen, so on a wide RDP session the memory, CPU and power items fell off the end. It now fits its content and sits flush right, drawn by its modules with rounded green ends the way the left island is, and the network readout uses the contract's compact units (↓24K ↑17K, new desktop/polybar/scripts/net.sh) instead of 0 KB/s.",
+              "kind": "fix"
+            },
+            {
+              "text": "The bar's Kali logo no longer touches the workspace number. The dragon glyph is wider than its cell, so the logo gets two cells of padding after it.",
+              "kind": "fix"
+            },
+            {
+              "text": "The Kali desktop has a wallpaper again. xsetroot -solid publishes no root pixmap, so picom painted the desktop plain black. desktop/i3/display-setup now sets Kali's default wallpaper with feh (new in install/desktop-packages.txt), or the picture named in ~/.config/dotfiles/desktop-wallpaper.",
+              "kind": "config"
+            },
+            {
+              "text": "Desktop terminals no longer mirror the ssh session. Both attached tmux's main. desktop/i3/term now sets DEBIAN_TMUX_SESSION=desktop, which os/debian.zsh honours in place of main.",
+              "kind": "fix"
+            },
+            {
+              "text": "picom's xrender mode repaints the whole screen (use-damage = false), to stop a just-focused window going black over xrdp.",
+              "kind": "fix"
+            },
+            {
+              "text": "Kali's top panel can be revealed from a windowed remote session. It used to appear only when the pointer touched the screen's very top row, which a windowed RDP or SPICE client's title bar gets in the way of. It now appears anywhere in the empty strip above the bar islands (desktop/i3/kali-panel).",
+              "kind": "fix"
+            },
+            {
+              "text": "The bar's front_app item shows the application's name (\"Alacritty\", \"Firefox\"), as sketchybar does, instead of the window title, which changed with every prompt and page. desktop/polybar/scripts/front-app.sh follows the focused window's class.",
+              "kind": "fix"
+            },
+            {
+              "text": "The bar's left island ends right after the weather, with its blue rim all the way round, as Zebar's does, instead of running on as a fixed-width box. The bar behind it is now transparent and the island is drawn by its modules, with the rounded ends coming from a four-glyph font that ships with the bar (desktop/polybar/fonts/dotgibson-caps.otf, regenerated by gen-caps.py). launch.sh registers the font on first launch.",
+              "kind": "fix"
+            },
+            {
               "text": "The Kali VM's display no longer comes back at 1280x800 after a reboot. A Proxmox VirGL display boots at that size, and nothing resizes it until a SPICE agent runs, which never happens at the login screen. The new desktop/i3/display-mode switches the virtual output to its preferred mode (the client monitor's size) when no agent is running. i3 runs it at session start and on every resize, and --desktop installs it as lightdm's display-setup-script for the login screen. Pin a size with DOTFILES_DESKTOP_RES or ~/.config/dotfiles/desktop-resolution. It always exits 0, because lightdm treats a failing setup script as a dead seat.",
               "kind": "config"
             },
@@ -2020,14 +2032,6 @@
     }
   ],
   "feed": [
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "fix",
-      "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
-      "core": true
-    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -4496,6 +4500,102 @@
       "repo": "dotfiles-Debian",
       "version": "Unreleased",
       "category": "Fixed",
+      "kind": "perf",
+      "text": "The Kali logo, network speed and power icon now sit at the island edges, as on the Mac. The last pass trimmed them with format-padding-left/-right, which polybar silently ignores (only format-padding exists), so only the clock changed. The spacing is now written into each format.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The desktop bar's power menu drops down under the bar, as the Mac's does. Clicking the power icon used to unfold lock and logout sideways inside the right island, which pushed it off the screen edge and hid restart and shut down. It now opens a small rounded panel under the island with all four (scripts/power-menu.sh, [bar/power-menu]); a second click closes it. The logo, clock and network readout also lose the extra cell of padding inside their caps, so the islands hug their contents like sketchybar's.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Desktop bar and terminal now match the Mac side by side. The bar font drops from 15 to 13.5 (the same clock text measured 11% wider than sketchybar's), which also stops the right island running past the screen edge; the clock span narrows to 280 to fit; a gap now separates the Kali logo from the first workspace pill; and Alacritty's opacity rises to 0.9, because without Ghostty's blur 0.75 let the bright wallpaper wash the terminal out.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The Kali desktop matches the Mac side by side. Workspaces 1–5 are always on the bar, grey until focused, as sketchybar shows them (polybar's i3 module listed only the ones that existed, so a fresh login showed a lone \"1\"; new desktop/polybar/scripts/workspaces.sh). The disk readout shows the space left (68G) like the Mac's, still coloured by the used-% threshold. The clock island fits its text instead of a fixed width. The window ring is 3px with tight gaps, measured against the Mac's JankyBorders ring, instead of 5px with 8px gaps.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The desktop bar's right island no longer cuts off its readouts. It was a fixed share of the screen, so on a wide RDP session the memory, CPU and power items fell off the end. It now fits its content and sits flush right, drawn by its modules with rounded green ends the way the left island is, and the network readout uses the contract's compact units (↓24K ↑17K, new desktop/polybar/scripts/net.sh) instead of 0 KB/s.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The bar's Kali logo no longer touches the workspace number. The dragon glyph is wider than its cell, so the logo gets two cells of padding after it.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "The Kali desktop has a wallpaper again. xsetroot -solid publishes no root pixmap, so picom painted the desktop plain black. desktop/i3/display-setup now sets Kali's default wallpaper with feh (new in install/desktop-packages.txt), or the picture named in ~/.config/dotfiles/desktop-wallpaper.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Desktop terminals no longer mirror the ssh session. Both attached tmux's main. desktop/i3/term now sets DEBIAN_TMUX_SESSION=desktop, which os/debian.zsh honours in place of main.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "picom's xrender mode repaints the whole screen (use-damage = false), to stop a just-focused window going black over xrdp.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Kali's top panel can be revealed from a windowed remote session. It used to appear only when the pointer touched the screen's very top row, which a windowed RDP or SPICE client's title bar gets in the way of. It now appears anywhere in the empty strip above the bar islands (desktop/i3/kali-panel).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The bar's front_app item shows the application's name (\"Alacritty\", \"Firefox\"), as sketchybar does, instead of the window title, which changed with every prompt and page. desktop/polybar/scripts/front-app.sh follows the focused window's class.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The bar's left island ends right after the weather, with its blue rim all the way round, as Zebar's does, instead of running on as a fixed-width box. The bar behind it is now transparent and the island is drawn by its modules, with the rounded ends coming from a four-glyph font that ships with the bar (desktop/polybar/fonts/dotgibson-caps.otf, regenerated by gen-caps.py). launch.sh registers the font on first launch.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
       "kind": "config",
       "text": "The Kali VM's display no longer comes back at 1280x800 after a reboot. A Proxmox VirGL display boots at that size, and nothing resizes it until a SPICE agent runs, which never happens at the login screen. The new desktop/i3/display-mode switches the virtual output to its preferred mode (the client monitor's size) when no agent is running. i3 runs it at session start and on every resize, and --desktop installs it as lightdm's display-setup-script for the login screen. Pin a size with DOTFILES_DESKTOP_RES or ~/.config/dotfiles/desktop-resolution. It always exits 0, because lightdm treats a failing setup script as a dead seat.",
       "core": false
@@ -4622,6 +4722,42 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.20.0",
+      "date": "2026-12-13",
+      "category": "Added",
+      "kind": "fix",
+      "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.0",
+      "date": "2026-12-13",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "Mouse scrolling and drag-to-copy in tmux (tmux/tmux.conf, tmux/tmux.reset.conf). Nested-tmux passthrough swapped the session's key table for off, which held only F12, so while ssh'd out the mouse wheel and drag were dropped unless the far side asked for the mouse: an ssh to a box without tmux could not be scrolled back or selected at all. The off table now carries tmux's own wheel/drag/click defaults. Separately, dragging a selection now copies it to the system clipboard (through clip) on release and keeps it highlighted; before, the drag only selected and the copy needed a y.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.0",
+      "date": "2026-12-13",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "Shell output vanishing from tmux scrollback (zsh/00-tools.zsh). A full-screen program that dies without restoring the terminal leaves the pane on the alternate screen, and the shell carried on there: nothing written on the alternate screen enters tmux's history, and tmux 3.8's default wheel binding hands the wheel to an alternate-screen pane instead of entering copy mode, so the output could neither be scrolled nor recovered with capture-pane. Inside tmux, every prompt now switches the pane back to the main screen first (?1047l, a no-op on a healthy pane).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.0",
+      "date": "2026-12-13",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "starship: the Kali dragon no longer touches the user name. The glyph draws wider than its cell and swallowed the one space after it; [os.symbols] Kali now has two.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.19.0",
       "date": "2026-12-11",
       "category": "Added",
@@ -4654,78 +4790,6 @@
       "category": "Fixed",
       "kind": "config",
       "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Added",
-      "kind": "config",
-      "text": "claude-routines-call.yml runs a caller's own routines. Any routine: other than os-package-availability now runs the caller's .claude/commands/<routine>.md, with issue-title, and optional fetch-depth, siblings (repos cloned beside it, or @<manifest>) and verify-script inputs. --allowedTools is read from the routine's own allowed-tools: frontmatter rather than restated in YAML, and the CLI version comes from scripts/tool-versions.env. This lets Offense, Defense, Windows, web and htpx drop their bespoke 120–270-line claude-routines.yml for a short caller once it ships. distro is now optional, required only by os-package-availability.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Added",
-      "kind": "feature",
-      "text": "CLAUDE.fleet.md: the agent rules every repo shares, authored once. Nine OS and Role repos each carried the same ~20 lines in their CLAUDE.md — the layer model, the read-only core/ rule and the read-tree sync mechanism — and the copies had started to drift. The file rides in core/ as a core.vendor entry, so each repo can replace its copy with one @core/CLAUDE.fleet.md import once this release fans out. It lives in Core rather than dotgibson/.github because an @ import only resolves to a file on disk, and core/ is the one place every consumer already has.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Changed",
-      "kind": "fix",
-      "text": "atuin-guard-verify.yml measures again, but only when atuin ships a release. It was made dispatch-only in #687 because the weekly answer never changed, which left nothing re-checking the premise behind the atuin daemon guard: atuin is the one tool the fleet does not pin. A weekly gate job now compares upstream's latest release with the CORE_ATUIN_*_VERIFIED_AGAINST anchors in zsh/00-tools.zsh and runs the measurement only when upstream is newer. A dispatch still measures unconditionally.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Changed",
-      "kind": "config",
-      "text": "CLAUDE.fleet.md carries the no-attribution rule for every repo. dotfiles-web, dotfiles-Fedora and dotfiles-Debian each forbade co-author trailers, PR footers and tool-named branches in their own CLAUDE.md, while Core and the rest did not say. The rule is now fleet policy, authored once, so it reaches every repo with the next fan-out.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Changed",
-      "kind": "config",
-      "text": "GITHUB-APP-AUTH.md names dotfiles-Windows' vendor-sync.yml. The three Windows sync bots became one matrix workflow (dotgibson/dotfiles-Windows#304), which also carries the fail-when-no-App-token step. The doc also listed dotfiles-web's fleet-sync.yml as falling back silently, which it no longer does; every self-PR bot in the fleet now carries the step.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Changed",
-      "kind": "config",
-      "text": "CHANGELOG.md keeps v6.0.0 and newer; v5.5.0 and older moved to docs/archive/CHANGELOG-v5-and-older.md. The file had passed 16,000 lines, two thirds of it releases nothing reads: CHANGELOG.recent.md, the release tooling and the site's version switcher all take only the newest sections. The old entries are moved unedited.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Changed",
-      "kind": "feature",
-      "text": "The five closed design records moved to docs/archive/. V5-PROPOSAL.md, V8-PROPOSAL.md, NON-MUTABLE-HOST-PROPOSAL.md, NVIM-SPLIT-PROPOSAL.md and GITHUB-APP-MIGRATION.md each already opened with a \"closed record\" status line, but sat beside the live docs at the repo root, where they were read as current. Content is unchanged; every in-repo citation now names the new path, and docs/ joins the audit's META_PREFIXES so a future archived record needs no allowlist edit. Comment-only changes ride along in vendored files.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.0",
-      "date": "2026-12-05",
-      "category": "Removed",
-      "kind": "config",
-      "text": "The non-mutable-host research apparatus. research-nonmutable.yml, research-nonmutable-vm.yml, the scripts/research/nonmutable-*.sh probes, the R2 prototype declarations and the R4 patches answered R1–R6 once; the findings shipped in v7.6.0–v7.9.0 and are recorded in docs/archive/NON-MUTABLE-HOST-PROPOSAL.md §5. Both workflows were workflow_dispatch-only and nothing ran them. About 3,200 lines go; git history keeps them. The suite's check that the three prototypes still validate goes with them, since their real successors are linted in their own repos, and modern-baseline.yml rule 8's runner-job count drops from 59 to 52.",
       "core": true
     },
     {
