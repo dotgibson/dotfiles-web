@@ -10,25 +10,25 @@
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "48f76286d01a3893a4625e52d8588915a50b0447",
+        "commit": "405eac471d89222e8e650cd781c5aff9e6d18c81",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "148333309fd7533618ea2985d623b9eeb432b2ec",
+        "commit": "4dcb14247511023538be4f8261363f50220f1e47",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "ba22ec3b1ce7611651245da76487aa4d7f62a62c",
+        "commit": "aa3a3cd534ad1dc50fcfe3fb5cb6b7a3141ff309",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "ec454735faa773b5554e25595b84d48e0003126c",
+        "commit": "a1b986500afbc45980d59c35a4b694d7dc2c93d9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
