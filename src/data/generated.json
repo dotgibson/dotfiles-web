@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "b4fcdd69c889959bca57b4ce1211332d4ea1ad64",
+        "commit": "8987a87d91bc3ca3278befd7f8c9b164d342190f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "a0ea2807bd11afbdaa171cdbbcb2adf107c28819",
+        "commit": "faecc157a83c9de03e647c4507914f9e4390f4fb",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,16 +82,16 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.20.0",
+    "current": "v7.20.1",
     "channels": [
+      "v7.20.1",
       "v7.20.0",
       "v7.19.0",
-      "v7.18.1",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.20.0",
+    "coreVersion": "7.20.1",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.19.0",
@@ -152,7 +152,7 @@
     }
   },
   "core": {
-    "version": "7.20.0",
+    "version": "7.20.1",
     "sourcedModules": 14,
     "zshLoc": 7621,
     "gitAliases": 57,
@@ -184,6 +184,22 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.1",
+      "date": "2026-12-14",
+      "groups": [
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "The v7.20.0 fan-out was refused by its own audit (scripts/gen-porting-matrix.sh). dotfiles-Debian's Kali Mac-parity tier (dotgibson/dotfiles-Debian#108) now installs gping, lnav, shellcheck, shfmt and git-absorb from apt, but the package table still asserted each Kali cell as \"available, not installed\", so gen-porting-matrix --check failed and sync-fanout opened no PRs. The five cells are now derived (=).",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.20.0",
@@ -246,22 +262,6 @@
             {
               "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
               "kind": "fix"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.1",
-      "date": "2026-12-10",
-      "groups": [
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
-              "kind": "config"
             }
           ]
         }
@@ -1914,6 +1914,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "The power icon is no longer clipped by the island's right end. Its glyph draws wider than its cell, and with no space after it the rounded cap painted over its edge.",
+              "kind": "fix"
+            },
             {
               "text": "The Kali logo, network speed and power icon now sit at the island edges, as on the Mac. The last pass trimmed them with format-padding-left/-right, which polybar silently ignores (only format-padding exists), so only the clock changed. The spacing is now written into each format.",
               "kind": "perf"
@@ -4500,6 +4504,14 @@
       "repo": "dotfiles-Debian",
       "version": "Unreleased",
       "category": "Fixed",
+      "kind": "fix",
+      "text": "The power icon is no longer clipped by the island's right end. Its glyph draws wider than its cell, and with no space after it the rounded cap painted over its edge.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
       "kind": "perf",
       "text": "The Kali logo, network speed and power icon now sit at the island edges, as on the Mac. The last pass trimmed them with format-padding-left/-right, which polybar silently ignores (only format-padding exists), so only the clock changed. The spacing is now written into each format.",
       "core": false
@@ -4722,6 +4734,15 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.20.1",
+      "date": "2026-12-14",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The v7.20.0 fan-out was refused by its own audit (scripts/gen-porting-matrix.sh). dotfiles-Debian's Kali Mac-parity tier (dotgibson/dotfiles-Debian#108) now installs gping, lnav, shellcheck, shfmt and git-absorb from apt, but the package table still asserted each Kali cell as \"available, not installed\", so gen-porting-matrix --check failed and sync-fanout opened no PRs. The five cells are now derived (=).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.20.0",
       "date": "2026-12-13",
       "category": "Added",
@@ -4781,15 +4802,6 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.18.1",
-      "date": "2026-12-10",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "tmux status pills are evenly placed. Every pill is separated by exactly one space and sits flush to the bar's edges (the right island had stacked a 4-cell gap before the OS segment). The session pill now leads with a state icon (console, prefix, copy mode) instead of reserving two blank cells after the name. Tabs use absolute-centre, and window-status(-current)-style is pinned to default so a stray underscore cannot pull the tab's underline a cell off centre. OS repos should append segments to status-right as \" #(script)\", with a leading space only.",
       "core": true
     },
     {
