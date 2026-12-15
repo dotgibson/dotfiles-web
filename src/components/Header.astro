@@ -1,5 +1,5 @@
 ---
-import { nav, site, coreRepoUrl } from '../data/site';
+import { navSections, site, coreRepoUrl } from '../data/site';
 import { metrics } from '../data/metrics';
 import { withBase } from '../lib/url';
 
@@ -9,9 +9,9 @@ function isActive(href: string) {
   const target = withBase(href).replace(/\/$/, '');
   return current === target;
 }
-// A group is highlighted when the current page is one of its children.
-function groupActive(children: readonly { href: string }[]) {
-  return children.some((c) => isActive(c.href));
+// A section is highlighted when the current page is one of its links.
+function groupActive(links: readonly { href: string }[]) {
+  return links.some((c) => isActive(c.href));
 }
 
 // The Core version this build documents (from generated.json) — surfaced as a
@@ -44,44 +44,32 @@ const coreVersion = metrics.core.version;
     <nav class="nav" aria-label="Primary">
       <ul class="nav__list" id="nav-list">
         {
-          nav.map((item) =>
-            'children' in item ? (
-              <li class="nav__group">
-                <button
-                  type="button"
-                  class:list={['nav__link', 'nav__trigger', { active: groupActive(item.children) }]}
-                  aria-expanded="false"
-                  aria-haspopup="true"
-                >
-                  {item.label}
-                  <span class="nav__caret" aria-hidden="true">▾</span>
-                </button>
-                <ul class="nav__menu">
-                  {item.children.map((child) => (
-                    <li>
-                      <a
-                        href={withBase(child.href)}
-                        class:list={['nav__sublink', { active: isActive(child.href) }]}
-                        aria-current={isActive(child.href) ? 'page' : undefined}
-                      >
-                        {child.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ) : (
-              <li>
-                <a
-                  href={withBase(item.href)}
-                  class:list={['nav__link', { active: isActive(item.href) }]}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ),
-          )
+          navSections.map((section) => (
+            <li class="nav__group">
+              <button
+                type="button"
+                class:list={['nav__link', 'nav__trigger', { active: groupActive(section.links) }]}
+                aria-expanded="false"
+                aria-haspopup="true"
+              >
+                {section.label}
+                <span class="nav__caret" aria-hidden="true">▾</span>
+              </button>
+              <ul class="nav__menu">
+                {section.links.map((link) => (
+                  <li>
+                    <a
+                      href={withBase(link.href)}
+                      class:list={['nav__sublink', { active: isActive(link.href) }]}
+                      aria-current={isActive(link.href) ? 'page' : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
         }
         <li class="nav__cta">
           <a class="btn btn-ghost" href={coreRepoUrl} target="_blank" rel="noopener">
@@ -184,7 +172,7 @@ const coreVersion = metrics.core.version;
     background: var(--tn-surface);
   }
 
-  /* Dropdown groups (Tools / Learn) */
+  /* Dropdown sections (Get started / Explore / Fleet) */
   .nav__group {
     position: relative;
   }

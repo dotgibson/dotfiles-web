@@ -1,5 +1,5 @@
 ---
-import { site, footerLinks, coreRepoUrl } from '../data/site';
+import { site, navSections, coreRepoUrl } from '../data/site';
 import { withBase } from '../lib/url';
 const year = new Date().getFullYear();
 ---
@@ -11,11 +11,24 @@ const year = new Date().getFullYear();
         <img class="brand__mark" src={withBase('/logo.svg')} alt="" width="20" height="20" decoding="async" /><span>{site.name}</span>
       </a>
       <p class="muted">{site.tagline}</p>
+      <a class="site-footer__gh" href={coreRepoUrl} target="_blank" rel="noopener">GitHub ↗</a>
     </div>
 
     <nav class="site-footer__nav" aria-label="Footer">
-      {footerLinks.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
-      <a href={coreRepoUrl} target="_blank" rel="noopener">GitHub ↗</a>
+      {
+        navSections.map((section) => (
+          <div class="site-footer__col">
+            <h2 class="site-footer__heading">{section.label}</h2>
+            <ul>
+              {section.links.map((link) => (
+                <li>
+                  <a href={withBase(link.href)}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </nav>
   </div>
   <div class="container site-footer__legal">
@@ -57,10 +70,35 @@ const year = new Date().getFullYear();
     margin: 0.4rem 0 0;
     font-size: 0.9rem;
   }
+  .site-footer__gh {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  .site-footer__gh:hover {
+    color: #fff;
+  }
   .site-footer__nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(9rem, auto));
+    gap: 1.5rem 3rem;
+  }
+  .site-footer__heading {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tn-cyan);
+  }
+  .site-footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
   }
   .site-footer__nav a {
     color: var(--text-dim);
@@ -68,6 +106,12 @@ const year = new Date().getFullYear();
   }
   .site-footer__nav a:hover {
     color: #fff;
+  }
+  @media (max-width: 560px) {
+    .site-footer__nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
   }
   .site-footer__legal {
     display: flex;
