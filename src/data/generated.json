@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "8987a87d91bc3ca3278befd7f8c9b164d342190f",
+        "commit": "0d48ba09b622749655165819705dce8f3e130938",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "7c35179c0cc84961c4530780011220ff4dca3d41",
+        "commit": "9420298bc7ca5064fa9d3b57cb672fc18f6a7eac",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -40,13 +40,13 @@
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "4dcb14247511023538be4f8261363f50220f1e47",
+        "commit": "6239d74f8a3861dd9d4dfd9eac01c9b355caa678",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "cfbf5831b4bb366f659ca27479b724bdb2f77584",
+        "commit": "ef3a74acb5386b2e6f42b739bfb1604056ce30d6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -64,7 +64,7 @@
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "29ea7cd20f5893f073eb7b786cd8404e1ba26595",
+        "commit": "c47812b906f915854689b5c9062ab05e3785f4fe",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -633,6 +633,22 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "Scope guard no longer refuses a clean nxc AS-REP/Kerberoast run. nxc ldap <dc> … --asreproast asrep.txt (and --kerberoasting spns.txt) was refused: the flag's value is an OUTPUT FILE, but it was missing from the nxc skip table, so the guard read the filename as a positional and failed closed on an in-scope target. Both flags are now skip; an out-of-scope DC still refuses. Unit + shell cases added (test/test_scope_guard.py, test/check-scope-guard.sh). Found running HTB Forest.",
+              "kind": "fix"
+            },
+            {
+              "text": "bhce now actually leaves the zip in loot/. It announced → loot/bloodhound but nxc --bloodhound writes its zip to ~/.nxc/logs/ regardless of cwd, so the file was never where the message claimed. bhce now snapshots ~/.nxc/logs/, moves this run's new *_bloodhound.zip into loot/, and prints where it truly landed.",
+              "kind": "feature"
+            },
+            {
+              "text": "ad field reference: three gotchas from a real solve. (1) apt's impacket-* can die with ModuleNotFoundError: pyasn1 when mise's global python shadows system python3 — the ref now points at pipx install impacket and notes the scripts are GetNPUsers.py/secretsdump.py, unprefixed. (2) rockyou is at $WORDLISTS_DIR/rockyou.txt, shipped gzipped on Kali (gunzip -k …rockyou.txt.gz once) — not a bare rockyou.txt in $PWD, and rocks is the ippsec.rocks search, not a list. (3) bloodyAD add groupMember can print [+] … added without committing (its pipx/py3.14 backend); the ref now shows how to verify against the group's member attribute and falls back to net rpc group addmem, which fails loudly.",
+              "kind": "feature"
+            },
+            {
+              "text": "BloodHound CE start documented for the apt route. The ad ref showed how to collect but not how to stand the server up; on Kali the apt bloodhound package is CE and provides bloodhound-setup/bloodhound-start/bloodhound-stop (not SpecterOps' bloodhound-cli). Those commands are now in the ref.",
+              "kind": "fix"
+            },
             {
               "text": "bootstrap.sh wired the field references and the prefix + e popup twice. The bootstrap_wire_pre_loader block that links ~/hacktheplanet/exploitdev/evasion/ ippsec, the companion and tmux-eng.sh was duplicated (harmless — blib_link is idempotent — but misleading). Collapsed to one block, which now also links ~/ad.",
               "kind": "fix"
@@ -1915,6 +1931,14 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "The power popup's last icon is no longer clipped. The glyphs draw wider than their cell and polybar clips at the content edge, so the power-off icon lost its right side. Each icon now carries a space either side instead of a module margin.",
+              "kind": "fix"
+            },
+            {
+              "text": "Leaving an ssh login to a box with a desktop session takes two Ctrl-Ds again, not three. Core's tmux sets detach-on-destroy off, so closing the auto-attached main session jumped you into desktop instead of back to the login shell. The auto-attach now turns it back on for the session it attaches.",
+              "kind": "fix"
+            },
+            {
               "text": "The power icon is no longer clipped by the island's right end. Its glyph draws wider than its cell, and with no space after it the rounded cap painted over its edge.",
               "kind": "fix"
             },
@@ -2154,6 +2178,38 @@
       "category": "Removed",
       "kind": "fix",
       "text": "The core_branch fallback in the two core.lock readers. core_branch was renamed core_ref in dotfiles-core#453, and reading both names was correct while it shipped: this repo vendors Core on its own schedule, so locks of both vintages existed in the wild and reading only the new name would have killed sync-core.sh on any repo that had not yet synced. That window is closed — Core declares the field gone as of v5 in VENDORING.md, and no core.lock in the fleet carries it, this repo's included. Gone with it: migrate_branch_to_ref, which rewrote the old key in place so set_field (which replaces, never inserts) would have a line to hit. Nothing needs that any more — sync-core.sh now dies naming core_ref alone, before the pull, if the lock has no such line, which is what licenses the never-insert rule downstream. test/check-core-freshness.sh keeps its soft branch=main default: it is a watcher, not a writer. The CORE_BRANCH env override is untouched — it is that script's own knob, not a lock field (#271).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Scope guard no longer refuses a clean nxc AS-REP/Kerberoast run. nxc ldap <dc> … --asreproast asrep.txt (and --kerberoasting spns.txt) was refused: the flag's value is an OUTPUT FILE, but it was missing from the nxc skip table, so the guard read the filename as a positional and failed closed on an in-scope target. Both flags are now skip; an out-of-scope DC still refuses. Unit + shell cases added (test/test_scope_guard.py, test/check-scope-guard.sh). Found running HTB Forest.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "bhce now actually leaves the zip in loot/. It announced → loot/bloodhound but nxc --bloodhound writes its zip to ~/.nxc/logs/ regardless of cwd, so the file was never where the message claimed. bhce now snapshots ~/.nxc/logs/, moves this run's new *_bloodhound.zip into loot/, and prints where it truly landed.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "ad field reference: three gotchas from a real solve. (1) apt's impacket-* can die with ModuleNotFoundError: pyasn1 when mise's global python shadows system python3 — the ref now points at pipx install impacket and notes the scripts are GetNPUsers.py/secretsdump.py, unprefixed. (2) rockyou is at $WORDLISTS_DIR/rockyou.txt, shipped gzipped on Kali (gunzip -k …rockyou.txt.gz once) — not a bare rockyou.txt in $PWD, and rocks is the ippsec.rocks search, not a list. (3) bloodyAD add groupMember can print [+] … added without committing (its pipx/py3.14 backend); the ref now shows how to verify against the group's member attribute and falls back to net rpc group addmem, which fails loudly.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "BloodHound CE start documented for the apt route. The ad ref showed how to collect but not how to stand the server up; on Kali the apt bloodhound package is CE and provides bloodhound-setup/bloodhound-start/bloodhound-stop (not SpecterOps' bloodhound-cli). Those commands are now in the ref.",
       "core": false
     },
     {
@@ -4498,6 +4554,22 @@
       "category": "Notes on what is deliberately absent",
       "kind": "other",
       "text": "PPAs, in any form. They are keyed to an Ubuntu series and would break the Debian lane; vendor-signed apt repos (Charm, 1Password) are used instead.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The power popup's last icon is no longer clipped. The glyphs draw wider than their cell and polybar clips at the content edge, so the power-off icon lost its right side. Each icon now carries a space either side instead of a module margin.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Leaving an ssh login to a box with a desktop session takes two Ctrl-Ds again, not three. Core's tmux sets detach-on-destroy off, so closing the auto-attached main session jumped you into desktop instead of back to the login shell. The auto-attach now turns it back on for the session it attaches.",
       "core": false
     },
     {
