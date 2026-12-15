@@ -86,73 +86,53 @@ export function cloneRef(channel: string): string {
   return `--branch ${channel} `;
 }
 
-// Primary navigation. An item is either a direct link (`{ label, href }`) or a
-// group (`{ label, children: [...] }`) that the header renders as a dropdown and
-// the footer flattens into its link list. `href` values are root-relative page
-// paths; each render site (Header.astro / Footer.astro) wraps them in `withBase()`
-// to apply the deploy base path. Kept deliberately short — see `footerNav` for the
-// secondary/meta links that used to crowd the primary bar.
-export const nav = [
-  { label: "Home", href: "/" },
-  { label: "Start Here", href: "/start-here" },
-  { label: "Get Started", href: "/getting-started" },
+// Site navigation — ONE source for both the header and the footer, so the two can
+// never drift apart again. Three labelled sections, each a list of
+// `{ label, href }` leaves with root-relative paths; each render site
+// (Header.astro / Footer.astro) wraps them in `withBase()` to apply the deploy
+// base path. The header renders each section as a dropdown, the footer as a
+// column. "Home" is deliberately absent: the logo in both places links there.
+//
+//   • Get started — the onboarding path: the tour, the install, and the two tools
+//     that tailor an install (Generator) or show what it lays down (Config).
+//   • Explore     — reference and showcase: docs, the architecture, the in-browser
+//     shell, the published write-ups, and the repo map on the landing page.
+//   • Fleet       — live state of the system: the red↔blue corpus, the coverage
+//     scoreboard, per-repo status, the changelog feed and the monthly digest.
+//
+// The global "GitHub ↗" link is not a leaf here; both components render it from
+// `coreRepoUrl` as an external link beside the sections.
+export type NavLink = { readonly label: string; readonly href: string };
+export type NavSection = { readonly label: string; readonly links: readonly NavLink[] };
+
+export const navSections: readonly NavSection[] = [
   {
-    label: "Tools",
-    children: [
-      { label: "Playground", href: "/playground" },
-      { label: "Generator", href: "/generator" },
-      { label: "Config", href: "/config" },
+    label: "Get started",
+    links: [
+      { label: "Start here", href: "/start-here" },
+      { label: "Install", href: "/getting-started" },
+      { label: "Command generator", href: "/generator" },
+      { label: "Config files", href: "/config" },
     ],
   },
   {
-    label: "Learn",
-    children: [
-      { label: "Architecture", href: "/architecture" },
+    label: "Explore",
+    links: [
       { label: "Docs", href: "/docs" },
-      { label: "Purple", href: "/purple" },
-      { label: "Scoreboard", href: "/scoreboard" },
+      { label: "Architecture", href: "/architecture" },
+      { label: "Playground", href: "/playground" },
+      { label: "Write-ups", href: "/writeups" },
+      { label: "Repositories", href: "/#repos" },
     ],
   },
-] as const;
-
-// Secondary/meta links. Demoted out of the primary bar (which had grown to 11
-// tabs) and surfaced in the footer instead — reachable, but off the main journey.
-export const footerNav = [
-  { label: "Repos", href: "/#repos" },
-  { label: "Status", href: "/status" },
-  { label: "Changelog", href: "/changelog" },
-  { label: "Digest", href: "/digest" },
-] as const;
-
-// One leaf link in the footer sitemap: a label and a root-relative path.
-//
-// Written as an explicit type rather than left to inference, because `as const`
-// could not do the job and quietly failed at it. That assertion applies to an
-// ARRAY LITERAL, asking TypeScript for a readonly tuple of literal types — but
-// these elements come from a flatMap whose two branches return differently shaped
-// arrays (a group's readonly children, or a one-element array built from a direct
-// link). There is no tuple to form, so the assertion did not narrow the type, it
-// ERRORED, and `footerLinks` degraded to a value Footer.astro could only see as
-// `unknown` — three type errors, one of them reported against site.ts and two
-// against a component that is not at fault.
-//
-// The annotation on the CALLBACK is the other half, and it is the half that
-// actually silences the error. `flatMap<U>` takes `(item) => U | ReadonlyArray<U>`,
-// and an unannotated callback here returns a UNION OF TWO ARRAY TYPES —
-// `A[] | B[]`, not `(A | B)[]` — which `U` cannot be inferred through. Naming the
-// return type collapses both branches to one array type before inference runs.
-//
-// Nothing here wanted literal types anyway: the single consumer renders
-// `.label` and `.href` as strings. `nav` and `footerNav` keep their `as const`,
-// which is load-bearing — Header.astro discriminates groups from direct links
-// with `"children" in item`, and that needs the literal member types.
-export type FooterLink = { readonly label: string; readonly href: string };
-
-// Flattened leaf links for the footer sitemap: every primary destination
-// (unwrapping groups into their children) followed by the meta links.
-export const footerLinks: readonly FooterLink[] = [
-  ...nav.flatMap((item): FooterLink[] =>
-    "children" in item ? [...item.children] : [{ label: item.label, href: item.href }],
-  ),
-  ...footerNav,
+  {
+    label: "Fleet",
+    links: [
+      { label: "Purple corpus", href: "/purple" },
+      { label: "Scoreboard", href: "/scoreboard" },
+      { label: "Status", href: "/status" },
+      { label: "Changelog", href: "/changelog" },
+      { label: "Monthly digest", href: "/digest" },
+    ],
+  },
 ];
