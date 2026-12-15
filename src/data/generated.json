@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "234015cb6d15db64b0a6643fb8ccd99b62ed5ef8",
+        "commit": "7c35179c0cc84961c4530780011220ff4dca3d41",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -105,9 +105,9 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.19.0",
-        "carried": "7.19.0",
-        "status": "behind"
+        "ref": "v7.20.1",
+        "carried": "7.20.1",
+        "status": "current"
       },
       "dotfiles-Defense": {
         "ref": "v7.20.1",
