@@ -3,17 +3,17 @@
   "generatedFrom": {
     "repo": "htpx",
     "path": "entries",
-    "commit": "adc4e040a0108224eb8f73b7cc3e8444e0a89206"
+    "commit": "6c359a098845ea66f57b27a9a5f1260ce7645a1d"
   },
-  "totalPairs": 117,
+  "totalPairs": 119,
   "groupCount": 16,
-  "techniqueCount": 80,
+  "techniqueCount": 81,
   "tacticCount": 13,
   "certTrackCount": 7,
   "groups": [
     {
       "label": "On-prem AD / Windows",
-      "count": 49
+      "count": 51
     },
     {
       "label": "Cloud IAM (Entra · AWS · GCP)",
@@ -173,6 +173,22 @@
         "cpts",
         "crtp",
         "crto"
+      ]
+    },
+    {
+      "id": "autologon-creds-registry",
+      "attack": "Autologon credentials from the registry (Winlogon DefaultPassword)",
+      "detection": "Detect autologon credentials in the registry (Sysmon 13 on Winlogon DefaultPassword)",
+      "group": "On-prem AD / Windows",
+      "phase": "Credential Access",
+      "tactic": "TA0006",
+      "techniques": [
+        "T1552.002"
+      ],
+      "certs": [
+        "oscp",
+        "pnpt",
+        "cpts"
       ]
     },
     {
@@ -405,6 +421,23 @@
         "pnpt",
         "cpts",
         "crtp"
+      ]
+    },
+    {
+      "id": "dcsync-rights-writedacl",
+      "attack": "Grant yourself DCSync via WriteDacl (add a replication ACE to the domain head)",
+      "detection": "Detect DCSync rights granted via a DACL write (5136 on the domain head)",
+      "group": "On-prem AD / Windows",
+      "phase": "Privilege Escalation",
+      "tactic": "TA0004",
+      "techniques": [
+        "T1098"
+      ],
+      "certs": [
+        "oscp",
+        "cpts",
+        "crtp",
+        "crto"
       ]
     },
     {
