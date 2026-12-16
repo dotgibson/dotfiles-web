@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "9029ee1085d61bbdaed65cb03b05f9c0c6217a77"
+    "commit": "a4402d01bde16e77b50eba2bd76881088848b6eb"
   },
   "ruleCount": 127,
   "documentCount": 151,
@@ -950,8 +950,8 @@
     "path": "detections/PURPLE-LOOP.md",
     "corpus": {
       "repo": "dotgibson/htpx",
-      "commit": "1df2f577c459",
-      "version": "3.4.0+4 commits (untagged: cloud attack track, htpx#154"
+      "commit": "adc4e040a010",
+      "version": "3.4.0+5 commits (untagged: emulation plans, htpx#155"
     },
     "attackCount": 118,
     "counts": {

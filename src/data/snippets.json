@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "0d48ba09b622749655165819705dce8f3e130938",
+        "commit": "627756a49680d657e29115748c64b1374d250930",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "405eac471d89222e8e650cd781c5aff9e6d18c81",
+        "commit": "2d169eca1f1fb38f49fe767c0e0d4cde53902077",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "6239d74f8a3861dd9d4dfd9eac01c9b355caa678",
+        "commit": "660432bfb292d0a640109eb6fbb8b3a677d9500f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -28,7 +28,7 @@
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "a1b986500afbc45980d59c35a4b694d7dc2c93d9",
+        "commit": "9a86cb4e734fd9c57566c5847d27d988e6f9844f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false

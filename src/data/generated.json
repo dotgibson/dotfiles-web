@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "0d48ba09b622749655165819705dce8f3e130938",
+        "commit": "627756a49680d657e29115748c64b1374d250930",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,7 +16,7 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "aa15bc17fd82fd802ebc7921f11fdd463bf199b5",
+        "commit": "a11aed9ea7a8689548c3d0d22e81c36dede32409",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -28,19 +28,19 @@
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "9029ee1085d61bbdaed65cb03b05f9c0c6217a77",
+        "commit": "a4402d01bde16e77b50eba2bd76881088848b6eb",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "405eac471d89222e8e650cd781c5aff9e6d18c81",
+        "commit": "2d169eca1f1fb38f49fe767c0e0d4cde53902077",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "6239d74f8a3861dd9d4dfd9eac01c9b355caa678",
+        "commit": "660432bfb292d0a640109eb6fbb8b3a677d9500f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,25 +52,25 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "61b11f4b247291bf436be8c80af59858aaf25de5",
+        "commit": "0c7daa1359e077e23a468713423133ab3a506299",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "a1b986500afbc45980d59c35a4b694d7dc2c93d9",
+        "commit": "9a86cb4e734fd9c57566c5847d27d988e6f9844f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "c47812b906f915854689b5c9062ab05e3785f4fe",
+        "commit": "a7efb5e7a03277afabd8b7df9fd6d3aeeda3f18a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "2d43badc61d6a0926c8e133d9d5545652dac7b1d",
+        "commit": "fb926ecc9634b7a2b96c4ed166c8e29b62f9bc99",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -186,6 +186,25 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
+              "kind": "security"
+            },
+            {
+              "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.20.1",
       "date": "2026-12-14",
       "groups": [
@@ -283,6 +302,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "psmux bar: even spacing, state glyph first (psmux/psmux.conf). Parity with dotgibson/dotfiles-core#1312. The session segment now reads 󰆍 main (orange 󰠠 with the prefix held, yellow 󰆏 in copy mode) instead of a trailing indicator padded to five cells. Segments sit flush to the bar's edges with exactly one space between them: the twelve-cell cwd→clock and two-cell clock→power gaps are gone. window-status-style and window-status-current-style are pinned to default so the active tab's underline stays centred. Core #1319's off-table mouse bindings are deliberately NOT ported: psmux looks mouse keys up in copy-mode and root only, never the session key table, so wheel scrolling already works during ssh passthrough. psmux.conf now says so beside the F12 binds.",
+              "kind": "config"
+            },
             {
               "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /release-readiness and /release-notes as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow.",
               "kind": "config"
@@ -1378,6 +1401,10 @@
           "category": "Added",
           "items": [
             {
+              "text": "Emulation-plan detection packs — detections/emulation-plans.sh + generated EMULATION-PLANS.md. For each htpx emulation plan (an ordered chain of red attacks mapped to a threat actor, new in htpx#155), the per-actor *detection pack*: walk the chain step by step and attach each step's purple-loop verdict, so the report answers \"run this whole actor chain — which steps do I catch and prove, and which am I blind to?\". It defines no new classification: the status is read from purple-loop.sh --list (itself the drift-gated join of the pinned corpus, HTPX-COVERAGE.md and the validation manifests) and the plans come from the same pinned corpus — the fourth reader of the one htpx fetch, drift-gated with --check in make htpx and the sigma workflow. At the 3.4.0+5 pin the two shipped plans land as ransomware-affiliate 11/13 steps closed end-to-end (2 claimed-but-unproven) and entra-azure-intrusion 4/8 closed (1 unproven, 3 blind here by design — the cloud slice has companion-only analytics and no replay plane). detections/htpx.pin bumped 1df2f57→adc4e04 (3.4.0+4 → +5) to bring plans/ into the pinned checkout; the existing coverage and purple-loop reports change only in their pin-header line (entries/ is untouched by #155).",
+              "kind": "feature"
+            },
+            {
               "text": "SMB-named-pipe C2 beacon detection — the host-plane half of the C2 quick-start pack. detections/sigma/command_and_control/smb_beacon_named_pipe_sysmon_17_18.yml (the first rule under a new command_and_control/ tactic directory) reads Sysmon PipeEvent 17/18 for the default Cobalt-Strike-lineage beacon pipe names (postex_/msagent_/status_/MSSE-) that AdaptixC2 and other CS-derived SMB/TCP beacons reuse out of the box — the egress-less, peer-linked C2 channel. Pairs with htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe. It is deliberately the one IOC-shaped rule in the corpus: default pipe names are the highest-fidelity *start* and an operator defeats them with a custom name in the listener profile, so the rule's own description and falsepositives say so, and the durable topology signal is left to the 5145/proxy plane the blue entry describes. detections/sysmon/sysmonconfig-detection-lab.xml gains the four pipe-name patterns (or the rule sees nothing), with TP/TN replay fixtures under docker/validation/sigma-fixtures/ (rule fires on the default names, stays silent on benign near-misses). The two fixtures sit at unverified in fixture-provenance.tsv until a beacon is filmed on the lab (dotfiles-Offense c2up adaptix). SIEM, navigator coverage and the methodology map are regenerated/updated alongside. The htpx-pinned side (coverage roll-up, purple-loop closure) follows the next htpx.pin bump.",
               "kind": "fix"
             },
@@ -1647,6 +1674,14 @@
           "category": "Changed",
           "items": [
             {
+              "text": "This repo is now community-maintained. It still receives every Core release, but new tools and features land first on dotfiles-MacBook, dotfiles-Windows and dotfiles-Debian. The README opens with a note saying so.",
+              "kind": "feature"
+            },
+            {
+              "text": "Lighter CI for a community-maintained repo. The weekly scheduled runs of the bootstrap and package checks are gone, and so is the weekly Claude routine. Every check still runs on pull requests and pushes, so a Core sync PR is gated as before.",
+              "kind": "config"
+            },
+            {
               "text": "bootstrap.sh runs on Core's bootstrap driver, blib_main (dotgibson/dotfiles-core#986). The shared half — the flag loop, the escalator, the sudo keepalive, the Core symlink surface, the OS overlays, the managed ~/.zshrc, the login shell, the closing report — now runs from one definition in core/lib/bootstrap-lib.sh (vendored since v7.4.0). This file declares what it is (BOOTSTRAP_OS=fedora) and keeps only what is Fedora's: the OS guard and preflight as bootstrap_guard, the dnf provisioning as bootstrap_provision (its body is unchanged), the dry-run preview as bootstrap_check, and --no-flatpak / --force-os through bootstrap_flag. 753 → 660 lines. What the driver gives for free: one --help (this repo's half, then the shared flags), and blib_user_bindirs_on_path running before anything probes rather than only inside provision(). One convention change: an unknown flag exits 2 (usage error), not 1, which stays for real failures. Same links, same loader, same exit codes otherwise; make check (the vendored links gate) ran green through the driver on a Fedora box, and a real --dry-run printed the provisioning plan and wrote nothing.",
               "kind": "fix"
             },
@@ -1776,6 +1811,14 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "This repo is now community-maintained. It still receives every Core release, but new tools and features land first on dotfiles-MacBook, dotfiles-Windows and dotfiles-Debian. The README opens with a note saying so.",
+              "kind": "feature"
+            },
+            {
+              "text": "Lighter CI for a community-maintained repo. The weekly scheduled runs of the bootstrap and package checks are gone, and so is the weekly Claude routine. Every check still runs on pull requests and pushes, so a Core sync PR is gated as before.",
+              "kind": "config"
+            },
             {
               "text": "bootstrap.sh runs on Core's bootstrap driver (dotgibson/dotfiles-core#976, #986; vendored here since v7.4.0). The file now declares what it is (BOOTSTRAP_OS=arch, BOOTSTRAP_STRICT_DEFAULT=1 — a package that did not install is exit 1, always, as before) and defines the hooks that are Arch's: the Arch check and the --only/--skip note as bootstrap_guard, the pacman phase as bootstrap_provision (body unchanged: -Syu first, bulk --needed then per-package, the Go builds, the AUR hints, wsl.conf, Flathub), the dry-run preview as bootstrap_check, --no-flatpak as bootstrap_flag, the rolling-release hints as bootstrap_closing. The flag loop, the escalator, the sudo keepalive, the symlink surface, the managed ~/.zshrc, the login shell and the closing report come from core/lib/bootstrap-lib.sh :: blib_main. The -E ERR trap stays and now steps aside for the driver's own return verdicts. 446 → 421 lines. Two visible changes: an unknown flag exits 2 (the driver's usage-error code; it was 1), and --strict is accepted as a no-op spelling of the default.",
               "kind": "config"
@@ -2061,11 +2104,35 @@
   ],
   "feed": [
     {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "security",
+      "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
+      "core": true
+    },
+    {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "category": "Added",
       "kind": "config",
       "text": "Nested tmux over ssh: psmux steps aside (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Every Linux box now auto-attaches tmux on an ssh login, so ssh host from a psmux pane used to mean two bars and psmux eating C-a. A pwsh ssh wrapper now puts the pane's psmux session in passthrough (prefix None, key table off, status hidden) for the length of an interactive login and restores it in finally; F12 toggles it by hand. It sends LC_DOTFILES_DEPTH=1 (new SendEnv) so the remote bar reads 󰒋 host · L2. Remote commands, -N/-f/-T/-W, redirected output, shells outside psmux and DOTFILES_TMUX_NEST=0 go straight to ssh.exe. Parity with dotgibson/dotfiles-core#1318. psmux's own auto-launch still skips ssh logins INTO Windows.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "psmux bar: even spacing, state glyph first (psmux/psmux.conf). Parity with dotgibson/dotfiles-core#1312. The session segment now reads 󰆍 main (orange 󰠠 with the prefix held, yellow 󰆏 in copy mode) instead of a trailing indicator padded to five cells. Segments sit flush to the bar's edges with exactly one space between them: the twelve-cell cwd→clock and two-cell clock→power gaps are gone. window-status-style and window-status-current-style are pinned to default so the active tab's underline stays centred. Core #1319's off-table mouse bindings are deliberately NOT ported: psmux looks mouse keys up in copy-mode and root only, never the session key table, so wheel scrolling already works during ssh passthrough. psmux.conf now says so beside the F12 binds.",
       "core": false
     },
     {
@@ -3600,6 +3667,14 @@
       "repo": "dotfiles-Defense",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "feature",
+      "text": "Emulation-plan detection packs — detections/emulation-plans.sh + generated EMULATION-PLANS.md. For each htpx emulation plan (an ordered chain of red attacks mapped to a threat actor, new in htpx#155), the per-actor *detection pack*: walk the chain step by step and attach each step's purple-loop verdict, so the report answers \"run this whole actor chain — which steps do I catch and prove, and which am I blind to?\". It defines no new classification: the status is read from purple-loop.sh --list (itself the drift-gated join of the pinned corpus, HTPX-COVERAGE.md and the validation manifests) and the plans come from the same pinned corpus — the fourth reader of the one htpx fetch, drift-gated with --check in make htpx and the sigma workflow. At the 3.4.0+5 pin the two shipped plans land as ransomware-affiliate 11/13 steps closed end-to-end (2 claimed-but-unproven) and entra-azure-intrusion 4/8 closed (1 unproven, 3 blind here by design — the cloud slice has companion-only analytics and no replay plane). detections/htpx.pin bumped 1df2f57→adc4e04 (3.4.0+4 → +5) to bring plans/ into the pinned checkout; the existing coverage and purple-loop reports change only in their pin-header line (entries/ is untouched by #155).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "fix",
       "text": "SMB-named-pipe C2 beacon detection — the host-plane half of the C2 quick-start pack. detections/sigma/command_and_control/smb_beacon_named_pipe_sysmon_17_18.yml (the first rule under a new command_and_control/ tactic directory) reads Sysmon PipeEvent 17/18 for the default Cobalt-Strike-lineage beacon pipe names (postex_/msagent_/status_/MSSE-) that AdaptixC2 and other CS-derived SMB/TCP beacons reuse out of the box — the egress-less, peer-linked C2 channel. Pairs with htpx adaptix-smb-beacon ↔ smb-beacon-namedpipe. It is deliberately the one IOC-shaped rule in the corpus: default pipe names are the highest-fidelity *start* and an operator defeats them with a custom name in the listener profile, so the rule's own description and falsepositives say so, and the durable topology signal is left to the 5145/proxy plane the blue entry describes. detections/sysmon/sysmonconfig-detection-lab.xml gains the four pipe-name patterns (or the rule sees nothing), with TP/TN replay fixtures under docker/validation/sigma-fixtures/ (rule fires on the default names, stays silent on benign near-misses). The two fixtures sit at unverified in fixture-provenance.tsv until a beacon is filmed on the lab (dotfiles-Offense c2up adaptix). SIEM, navigator coverage and the methodology map are regenerated/updated alongside. The htpx-pinned side (coverage roll-up, purple-loop closure) follows the next htpx.pin bump.",
       "core": false
@@ -4096,6 +4171,22 @@
       "repo": "dotfiles-Fedora",
       "version": "Unreleased",
       "category": "Changed",
+      "kind": "feature",
+      "text": "This repo is now community-maintained. It still receives every Core release, but new tools and features land first on dotfiles-MacBook, dotfiles-Windows and dotfiles-Debian. The README opens with a note saying so.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Lighter CI for a community-maintained repo. The weekly scheduled runs of the bootstrap and package checks are gone, and so is the weekly Claude routine. Every check still runs on pull requests and pushes, so a Core sync PR is gated as before.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Changed",
       "kind": "fix",
       "text": "bootstrap.sh runs on Core's bootstrap driver, blib_main (dotgibson/dotfiles-core#986). The shared half — the flag loop, the escalator, the sudo keepalive, the Core symlink surface, the OS overlays, the managed ~/.zshrc, the login shell, the closing report — now runs from one definition in core/lib/bootstrap-lib.sh (vendored since v7.4.0). This file declares what it is (BOOTSTRAP_OS=fedora) and keeps only what is Fedora's: the OS guard and preflight as bootstrap_guard, the dnf provisioning as bootstrap_provision (its body is unchanged), the dry-run preview as bootstrap_check, and --no-flatpak / --force-os through bootstrap_flag. 753 → 660 lines. What the driver gives for free: one --help (this repo's half, then the shared flags), and blib_user_bindirs_on_path running before anything probes rather than only inside provision(). One convention change: an unknown flag exits 2 (usage error), not 1, which stays for real failures. Same links, same loader, same exit codes otherwise; make check (the vendored links gate) ran green through the driver on a Fedora box, and a real --dry-run printed the provisioning plan and wrote nothing.",
       "core": false
@@ -4298,6 +4389,22 @@
       "category": "Fixed",
       "kind": "security",
       "text": "Stale .gitignore entry zsh/local.zsh — a pre-v4 path that does not exist in this repo. Added credential, .envrc/.direnv and key-material patterns (direnv is installed by packages.txt and hooked into every shell).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "feature",
+      "text": "This repo is now community-maintained. It still receives every Core release, but new tools and features land first on dotfiles-MacBook, dotfiles-Windows and dotfiles-Debian. The README opens with a note saying so.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Lighter CI for a community-maintained repo. The weekly scheduled runs of the bootstrap and package checks are gone, and so is the weekly Claude routine. Every check still runs on pull requests and pushes, so a Core sync PR is gated as before.",
       "core": false
     },
     {
