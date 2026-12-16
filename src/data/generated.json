@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "627756a49680d657e29115748c64b1374d250930",
+        "commit": "71ded50bb405456b4775a4aa022404b7d6befe46",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,13 +16,13 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "a11aed9ea7a8689548c3d0d22e81c36dede32409",
+        "commit": "6fb6ab910cb20c8d536662ff38f3fe54aa4ce8f8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "9420298bc7ca5064fa9d3b57cb672fc18f6a7eac",
+        "commit": "c133b286bb47fbece885d7c6cc01717096c88637",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "ef3a74acb5386b2e6f42b739bfb1604056ce30d6",
+        "commit": "5d1ceac2c906e2bd1908c3af95183f1b45aa106f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -212,6 +212,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "Making a pane or window on your own box mid-ssh no longer needs F12 first (tmux/tmux.conf). Nested-tmux passthrough sends every key, C-a included, to the remote tmux, so a split beside the ssh meant fn+F12, split, and F12 again on the way back. While passthrough is on, C-b is now this tmux's prefix: C-b | / C-b c act here, the new pane drops passthrough by itself, and returning to the ssh pane restores it. C-b C-b sends a literal C-b through. C-a still goes to the remote box.",
+              "kind": "feature"
+            },
+            {
               "text": "The v7.20.0 fan-out was refused by its own audit (scripts/gen-porting-matrix.sh). dotfiles-Debian's Kali Mac-parity tier (dotgibson/dotfiles-Debian#108) now installs gping, lnav, shellcheck, shfmt and git-absorb from apt, but the package table still asserted each Kali cell as \"available, not installed\", so gen-porting-matrix --check failed and sync-fanout opened no PRs. The five cells are now derived (=).",
               "kind": "fix"
             }
@@ -319,6 +323,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "starship follows Core again (starship/.core-ref, vendor-sync.yml). The vendored starship.toml carried a sticky pinned = v7.3.0 from September, so every Tuesday run honoured the pin, reported \"already in step\" and never moved; it was missing Core #1320 (the Kali dragon's two-space gap). Re-vendored at Core's branch tip with the pin dropped, and vendor-sync now raises a warning and a summary line on every run while a .core-ref row records a pin, so a pin is a visible decision instead of a silent freeze.",
+              "kind": "fix"
+            },
             {
               "text": "psmux: drag, double-click and triple-click copy work again. mouse-selection and pwsh-mouse-selection were both off, which left no mouse copy inside psmux: psmux drew no selection, and Windows Terminal passes every unshifted click to psmux. Both are now on: a drag copies on release, double-click takes a word, triple-click a line, clipped to the pane. nvim, lazygit and htop keep their own mouse, because psmux only selects in panes that did not ask for mouse tracking. Shift+drag still gives Windows Terminal's own selection, inside nvim too.",
               "kind": "fix"
@@ -657,6 +665,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "The ad field reference named commands that don't exist. impacket-petitpotam and impacket-dsdump are not real binaries (the exact kind install/impacket-binaries.lst exists to reject), and printerbug.py / dfscoerce.py used names apt does not install. The coercion block now uses coercer's per-vector filters for PetitPotam (EFSRPC) and DFSCoerce (MS-DFSNM) and apt's printerbug (no .py) for MS-RPRN; the forest line uses impacket-secretsdump -just-dc. All match the canonical hacktheplanet reference.",
+              "kind": "fix"
+            },
+            {
               "text": "Scope guard no longer refuses a clean nxc AS-REP/Kerberoast run. nxc ldap <dc> … --asreproast asrep.txt (and --kerberoasting spns.txt) was refused: the flag's value is an OUTPUT FILE, but it was missing from the nxc skip table, so the guard read the filename as a positional and failed closed on an in-scope target. Both flags are now skip; an out-of-scope DC still refuses. Unit + shell cases added (test/test_scope_guard.py, test/check-scope-guard.sh). Found running HTB Forest.",
               "kind": "fix"
             },
@@ -929,6 +941,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Handbook fold keys and the workbench layout. The field references were folded by section, but an open section was still a wall of # prose with the commands buried in it. Opened through htp/ad/ipp/xdev/evade/c2/cloud in nvim, each now gets F2 (open/close the section under the cursor), F3 (close all / open all) and F4 (hide/show the explanation lines, so each prose run collapses to one \"▸ N lines of notes\" row), and a closed section shows its title instead of the ++++ marker (offensive/nvim/handbook.lua; the files themselves are unchanged and still fold by their modeline in plain vim). workbench [handbook] and prefix + W split the tmux window for working a box: shell on the left, the handbook read-only top right, the box's notes.md (the file note appends to) bottom right. The box is found from the nearest scope/scope.txt, so it refuses outside a lab or engagement rather than guessing where notes go; a window you already split gets a new window instead. Gated by test/check-workbench.sh (make workbench, CI job workbench).",
+              "kind": "feature"
+            },
             {
               "text": "Cloud attack-path field reference (cloud). The seventh vim-folded reference — offensive/cloud, opened read-only with cloud (cloud -w to edit), symlinked ~/cloud by bootstrap.sh. The altitude above the per-service cloud commands: the enumerate→escalate→persist→exfil loop, AWS IAM privilege-escalation paths (self-grant / PassRole / AssumeRole) + Pacu workflow, the AWS compute/secrets/IMDS/CloudTrail-blinding plane, the Azure/Entra token world (device-code, refresh tokens, PRT) with AzureHound and ROADtools, the ARM resource plane (run-command, Key Vault, storage, automation, managed identity), a per-provider credential-source map and toolbox, and the \"detection is the use, not the mint\" OPSEC truths. Hand-authored like ad; cross-links the htpx cloud pairs in «guillemets». No new install/tools.lst entries — the tooling it names is documented, not invoked by the shell layer.",
               "kind": "security"
@@ -1860,6 +1876,15 @@
       "version": "Unreleased",
       "groups": [
         {
+          "category": "Security",
+          "items": [
+            {
+              "text": "starship now has a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3, High). On 1.10.0 through 1.27.0 the prompt's rust module runs a path read from a repo's rust-toolchain file, so cloning a hostile repo and cd-ing into it runs its code — and Core's prompt enables that module. The pinned STARSHIP_VERSION moves 1.26.0 → 1.28.0, and the Kali line in install/packages.txt carries min:1.28.0, so a Kali box whose apt build is older (1.27.0 today) gets the pinned release instead and is told to purge the apt copy.",
+              "kind": "security"
+            }
+          ]
+        },
+        {
           "category": "Added",
           "items": [
             {
@@ -2156,6 +2181,14 @@
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
+      "text": "starship follows Core again (starship/.core-ref, vendor-sync.yml). The vendored starship.toml carried a sticky pinned = v7.3.0 from September, so every Tuesday run honoured the pin, reported \"already in step\" and never moved; it was missing Core #1320 (the Kali dragon's two-space gap). Re-vendored at Core's branch tip with the pin dropped, and vendor-sync now raises a warning and a summary line on every run while a .core-ref row records a pin, so a pin is a visible decision instead of a silent freeze.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
       "text": "psmux: drag, double-click and triple-click copy work again. mouse-selection and pwsh-mouse-selection were both off, which left no mouse copy inside psmux: psmux drew no selection, and Windows Terminal passes every unshifted click to psmux. Both are now on: a drag copies on release, double-click takes a word, triple-click a line, clipped to the pane. nvim, lazygit and htop keep their own mouse, because psmux only selects in panes that did not ask for mouse tracking. Shift+drag still gives Windows Terminal's own selection, inside nvim too.",
       "core": false
     },
@@ -2245,6 +2278,14 @@
       "category": "Removed",
       "kind": "fix",
       "text": "The core_branch fallback in the two core.lock readers. core_branch was renamed core_ref in dotfiles-core#453, and reading both names was correct while it shipped: this repo vendors Core on its own schedule, so locks of both vintages existed in the wild and reading only the new name would have killed sync-core.sh on any repo that had not yet synced. That window is closed — Core declares the field gone as of v5 in VENDORING.md, and no core.lock in the fleet carries it, this repo's included. Gone with it: migrate_branch_to_ref, which rewrote the old key in place so set_field (which replaces, never inserts) would have a line to hit. Nothing needs that any more — sync-core.sh now dies naming core_ref alone, before the pull, if the lock has no such line, which is what licenses the never-insert rule downstream. test/check-core-freshness.sh keeps its soft branch=main default: it is a watcher, not a writer. The CORE_BRANCH env override is untouched — it is that script's own knob, not a lock field (#271).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The ad field reference named commands that don't exist. impacket-petitpotam and impacket-dsdump are not real binaries (the exact kind install/impacket-binaries.lst exists to reject), and printerbug.py / dfscoerce.py used names apt does not install. The coercion block now uses coercer's per-vector filters for PetitPotam (EFSRPC) and DFSCoerce (MS-DFSNM) and apt's printerbug (no .py) for MS-RPRN; the forest line uses impacket-secretsdump -just-dc. All match the canonical hacktheplanet reference.",
       "core": false
     },
     {
@@ -2781,6 +2822,14 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Handbook fold keys and the workbench layout. The field references were folded by section, but an open section was still a wall of # prose with the commands buried in it. Opened through htp/ad/ipp/xdev/evade/c2/cloud in nvim, each now gets F2 (open/close the section under the cursor), F3 (close all / open all) and F4 (hide/show the explanation lines, so each prose run collapses to one \"▸ N lines of notes\" row), and a closed section shows its title instead of the ++++ marker (offensive/nvim/handbook.lua; the files themselves are unchanged and still fold by their modeline in plain vim). workbench [handbook] and prefix + W split the tmux window for working a box: shell on the left, the handbook read-only top right, the box's notes.md (the file note appends to) bottom right. The box is found from the nearest scope/scope.txt, so it refuses outside a lab or engagement rather than guessing where notes go; a window you already split gets a new window instead. Gated by test/check-workbench.sh (make workbench, CI job workbench).",
       "core": false
     },
     {
@@ -4474,6 +4523,14 @@
     {
       "repo": "dotfiles-Debian",
       "version": "Unreleased",
+      "category": "Security",
+      "kind": "security",
+      "text": "starship now has a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3, High). On 1.10.0 through 1.27.0 the prompt's rust module runs a path read from a repo's rust-toolchain file, so cloning a hostile repo and cd-ing into it runs its code — and Core's prompt enables that module. The pinned STARSHIP_VERSION moves 1.26.0 → 1.28.0, and the Kali line in install/packages.txt carries min:1.28.0, so a Kali box whose apt build is older (1.27.0 today) gets the pinned release instead and is told to purge the apt copy.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
       "category": "Added",
       "kind": "feature",
       "text": "An opt-in Linux desktop layer for Kali (./bootstrap.sh --desktop, desktop/). It gives a Kali VM reached over RDP the same look as the Mac and Windows hosts: i3 with a 5px Tokyo Night border ring and AeroSpace's Alt-key bindings, polybar drawn as the three-island bar from Core's desktop/PARITY.shared.md, picom (xrender) for translucency and rounded corners, and Alacritty carrying the Ghostty look. A session with real OpenGL (the SPICE console on Proxmox's VirGL display) is detected by desktop/i3/gl-mode and gets picom's glx backend with blur, plus Ghostty if it is installed. xrdp sessions keep the xrender mode. The Proxmox-side steps are in desktop/README.md. It installs install/desktop-packages.txt, enables xrdp, and links ~/.xsession so an RDP login starts i3. It does nothing without the flag and is skipped under WSL.",
@@ -4910,6 +4967,15 @@
       "kind": "fix",
       "text": ".markdownlint.jsonc's header claimed the rules were \"mirrored from Core rather than CI-enforced\" and that \"lint.yml skips **.md entirely\". Both were true when written and neither survived dotgibson/dotfiles-core#592.",
       "core": false
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.1",
+      "date": "2026-12-14",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "Making a pane or window on your own box mid-ssh no longer needs F12 first (tmux/tmux.conf). Nested-tmux passthrough sends every key, C-a included, to the remote tmux, so a split beside the ssh meant fn+F12, split, and F12 again on the way back. While passthrough is on, C-b is now this tmux's prefix: C-b | / C-b c act here, the new pane drops passthrough by itself, and returning to the ssh pane restores it. C-b C-b sends a literal C-b through. C-a still goes to the remote box.",
+      "core": true
     },
     {
       "repo": "dotfiles-core",
