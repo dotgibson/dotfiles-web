@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "be73278c1f68cc8e9265de95f3cf64aa92f0a50f",
+        "commit": "d61f2a5dfb76b13e38b8f3a6a67980bde5dfa138",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "e6afd4824feb187449ffb8c0b938d29535566f2f",
+        "commit": "01396f04a0f35b9c0f4953383ad7ddc88e91a6b8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "5d1ceac2c906e2bd1908c3af95183f1b45aa106f",
+        "commit": "e1fc1483704fbaaa1b380e9db99d42cc5b29d8fe",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -154,7 +154,7 @@
   "core": {
     "version": "7.20.1",
     "sourcedModules": 14,
-    "zshLoc": 7621,
+    "zshLoc": 7674,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 30
@@ -189,6 +189,15 @@
       "version": "Unreleased",
       "groups": [
         {
+          "category": "Added",
+          "items": [
+            {
+              "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
+              "kind": "feature"
+            }
+          ]
+        },
+        {
           "category": "Fixed",
           "items": [
             {
@@ -200,6 +209,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "The atuin daemon guard version-gates itself off on atuin ≥ 18.28.0 (zsh/00-tools.zsh, zsh/30-functions.zsh, atuin/config.toml). The guard works around atuin silently discarding history when the daemon is enabled but unreachable — a premise the atuin-guard-verify dispatch measured GONE at 18.28.0 (dotgibson/dotfiles-core#1326): atuin now writes the row locally and warns on stderr. On an atuin at or above the fix the guard reads the version once (cached), unhooks, and leaves the daemon setting untouched, since its degrade (ATUIN_DAEMON__ENABLED=false) would otherwise delete the autostart launcher Alpine and macOS depend on. Below 18.28.0 it behaves exactly as before; the 18.24–18.27 gap is unmeasured, so the gate is conservative and keeps the guard active there. core-doctor reports the stood-down state and version. The anchor recording the last version the discard premise HELD at (18.23.0) is unchanged; a new boundary (_CORE_ATUIN_DISCARD_FIXED_AT) drives the gate.",
+              "kind": "perf"
+            },
             {
               "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
               "kind": "security"
@@ -959,8 +972,12 @@
           "category": "Added",
           "items": [
             {
-              "text": "Handbook fold keys and the workbench layout. The field references were folded by section, but an open section was still a wall of # prose with the commands buried in it. Opened through htp/ad/ipp/xdev/evade/c2/cloud in nvim, each now gets F2 (open/close the section under the cursor), F3 (close all / open all) and F4 (hide/show the explanation lines, so each prose run collapses to one \"▸ N lines of notes\" row), and a closed section shows its title instead of the ++++ marker (offensive/nvim/handbook.lua; the files themselves are unchanged and still fold by their modeline in plain vim). workbench [handbook] and prefix + W split the tmux window for working a box: shell on the left, the handbook read-only top right, the box's notes.md (the file note appends to) bottom right. The box is found from the nearest scope/scope.txt, so it refuses outside a lab or engagement rather than guessing where notes go; a window you already split gets a new window instead. Gated by test/check-workbench.sh (make workbench, CI job workbench).",
-              "kind": "feature"
+              "text": "SOAPy — stealth AD collection over ADWS (tool-scout pick). The first collector in the kit that does not query LDAP: it talks the ADWS SOAP endpoint (TCP 9389) every DC exposes, through the SOCKS tunnel, so it sidesteps the LDAP-query detection that bloodhound-ce-python, rusthound-ce and nxc --bloodhound all trip — the hardened-Server-2025 path the manifest's own azurehound/bloodhound notes keep flagging. Added as a → UPSTREAM entry in install/offensive-packages.txt (it's neither in Kali apt nor on PyPI — pipx install git+https://github.com/logangoins/SOAPy; not auto-installed by --install, same bar as sccmhunter) and a usage block in the ad collection fold with its real flags (collect → --show | bofhound → BloodHound CE; write SPN / shadow-cred / RBCD over the same channel).",
+              "kind": "config"
+            },
+            {
+              "text": "A real privesc section in the field references. pspy joins linpeas in hacktheplanet's Linux privesc fold — the unprivileged process/cron monitor that catches the root-run job a one-shot linpeas/sudo -l/crontab sweep misses — and both folds now show the hethttp-serve-then-pull-on-target delivery pattern and the Kali peass-apt paths (/usr/share/peass/{linpeas,winpeas}). linpeas/winPEAS/pspy were already documented in the manifest's target-dropped block; its notes now cross-reference the apt paths, and state why they stay fetch-per-engagement rather than apt install lines. by section, but an open section was still a wall of # prose with the commands buried in it. Opened through htp/ad/ipp/xdev/evade/c2/cloud in nvim, each now gets F2 (open/close the section under the cursor), F3 (close all / open all) and F4 (hide/show the explanation lines, so each prose run collapses to one \"▸ N lines of notes\" row), and a closed section shows its title instead of the ++++ marker (offensive/nvim/handbook.lua; the files themselves are unchanged and still fold by their modeline in plain vim). workbench [handbook] and prefix + W split the tmux window for working a box: shell on the left, the handbook read-only top right, the box's notes.md (the file note appends to) bottom right. The box is found from the nearest scope/scope.txt, so it refuses outside a lab or engagement rather than guessing where notes go; a window you already split gets a new window instead. Gated by test/check-workbench.sh (make workbench, CI job workbench).",
+              "kind": "config"
             },
             {
               "text": "Cloud attack-path field reference (cloud). The seventh vim-folded reference — offensive/cloud, opened read-only with cloud (cloud -w to edit), symlinked ~/cloud by bootstrap.sh. The altitude above the per-service cloud commands: the enumerate→escalate→persist→exfil loop, AWS IAM privilege-escalation paths (self-grant / PassRole / AssumeRole) + Pacu workflow, the AWS compute/secrets/IMDS/CloudTrail-blinding plane, the Azure/Entra token world (device-code, refresh tokens, PRT) with AzureHound and ROADtools, the ARM resource plane (run-command, Key Vault, storage, automation, managed identity), a per-provider credential-source map and toolbox, and the \"detection is the use, not the mint\" OPSEC truths. Hand-authored like ad; cross-links the htpx cloud pairs in «guillemets». No new install/tools.lst entries — the tooling it names is documented, not invoked by the shell layer.",
@@ -1075,6 +1092,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "hacktheplanet reworked for the workbench pane: 80 columns, a linear path, and real syntax (pilot for the seven field references). The file was a flat wall of white text that overflowed the right workbench pane (max line 194 cols) with # notes indistinguishable from runnable commands. Now: every hand-authored line is wrapped to <=80 display columns (the pane is ~88), so nothing runs off-screen; a THE PATH block at the top is a decision tree that branches on what nmap shows (Windows/AD -> ~/ad; Linux/web -> ~/ippsec then local privesc; cloud creds -> ~/cloud), with per-section signposts to the next file; the verbose ~90-line preamble and the most wordy prose are trimmed so commands lead and # notes are short and secondary. Four lines stay long on purpose (a Python reverse-shell payload, two Windows-native commands that break under a \\ continuation, and the fold modeline); the 19 corpus-generated # companion:gen blocks are regenerated, not hand-edited. offensive/nvim/handbook.lua now sets a buffer-local syntax on every reference it opens (these files carry no filetype): # notes dim to Comment, the <fill-this-in> tokens link to Special, the section markers fade, and commands keep the normal foreground. The other six references (ad, c2, cloud, evasion, exploitdev, ippsec) follow once this pilot is approved.",
+              "kind": "config"
+            },
             {
               "text": "claude-routines.yml is a short caller of dotfiles-core's reusable workflow. It schedules /tool-scout, /doc-audit and /methodology-review as before, but each job now calls claude-routines-call.yml@v7, which owns the runner, the pinned Claude Code version and the checkout. Each run's --allowedTools now comes from the routine's own allowed-tools: frontmatter instead of a copy in the workflow. /doc-audit gains the check-view-counts.sh permission its frontmatter always declared.",
               "kind": "config"
@@ -1905,6 +1926,10 @@
           "category": "Added",
           "items": [
             {
+              "text": "yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj now install with the bootstrap, on noble, trixie and Kali alike. None of them is in any of the three archives, so they used to be \"cargo install it yourself\". bootstrap.sh now calls Core's blib_install_tool_assets, which fetches each missing one as a pinned release binary, checks its SHA-256 and copies it to ~/.local/bin. No compiling, and a tool already on PATH is left alone. DOTFILES_TOOL_ASSETS=0 turns it off. Takes effect with the first Core release that carries the helper; until then the call is skipped.",
+              "kind": "feature"
+            },
+            {
               "text": "An opt-in Linux desktop layer for Kali (./bootstrap.sh --desktop, desktop/). It gives a Kali VM reached over RDP the same look as the Mac and Windows hosts: i3 with a 5px Tokyo Night border ring and AeroSpace's Alt-key bindings, polybar drawn as the three-island bar from Core's desktop/PARITY.shared.md, picom (xrender) for translucency and rounded corners, and Alacritty carrying the Ghostty look. A session with real OpenGL (the SPICE console on Proxmox's VirGL display) is detected by desktop/i3/gl-mode and gets picom's glx backend with blur, plus Ghostty if it is installed. xrdp sessions keep the xrender mode. The Proxmox-side steps are in desktop/README.md. It installs install/desktop-packages.txt, enables xrdp, and links ~/.xsession so an RDP login starts i3. It does nothing without the flag and is skipped under WSL.",
               "kind": "feature"
             },
@@ -2148,9 +2173,25 @@
     {
       "repo": "dotfiles-core",
       "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
       "category": "Fixed",
       "kind": "config",
       "text": "lazygit no longer edits the vendored core/ copy on first launch. lazygit 0.66+ migrates the deprecated gui.branchColors key and writes ~/.config/lazygit/config.yml back — a symlink into core/lazygit/config.yml — so a box read as TAMPERED and its next sync stalled. The branch colours now sit at gui.theme.branchColorPatterns, the form lazygit itself writes, so there is nothing left for it to migrate. lazygit older than 0.66 ignores that key and simply shows main/master uncoloured.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "perf",
+      "text": "The atuin daemon guard version-gates itself off on atuin ≥ 18.28.0 (zsh/00-tools.zsh, zsh/30-functions.zsh, atuin/config.toml). The guard works around atuin silently discarding history when the daemon is enabled but unreachable — a premise the atuin-guard-verify dispatch measured GONE at 18.28.0 (dotgibson/dotfiles-core#1326): atuin now writes the row locally and warns on stderr. On an atuin at or above the fix the guard reads the version once (cached), unhooks, and leaves the daemon setting untouched, since its degrade (ATUIN_DAEMON__ENABLED=false) would otherwise delete the autostart launcher Alpine and macOS depend on. Below 18.28.0 it behaves exactly as before; the 18.24–18.27 gap is unmeasured, so the gate is conservative and keeps the guard active there. core-doctor reports the stood-down state and version. The anchor recording the last version the discard premise HELD at (18.23.0) is unchanged; a new boundary (_CORE_ATUIN_DISCARD_FIXED_AT) drives the gate.",
       "core": true
     },
     {
@@ -2861,8 +2902,16 @@
       "repo": "dotfiles-Offense",
       "version": "Unreleased",
       "category": "Added",
-      "kind": "feature",
-      "text": "Handbook fold keys and the workbench layout. The field references were folded by section, but an open section was still a wall of # prose with the commands buried in it. Opened through htp/ad/ipp/xdev/evade/c2/cloud in nvim, each now gets F2 (open/close the section under the cursor), F3 (close all / open all) and F4 (hide/show the explanation lines, so each prose run collapses to one \"▸ N lines of notes\" row), and a closed section shows its title instead of the ++++ marker (offensive/nvim/handbook.lua; the files themselves are unchanged and still fold by their modeline in plain vim). workbench [handbook] and prefix + W split the tmux window for working a box: shell on the left, the handbook read-only top right, the box's notes.md (the file note appends to) bottom right. The box is found from the nearest scope/scope.txt, so it refuses outside a lab or engagement rather than guessing where notes go; a window you already split gets a new window instead. Gated by test/check-workbench.sh (make workbench, CI job workbench).",
+      "kind": "config",
+      "text": "SOAPy — stealth AD collection over ADWS (tool-scout pick). The first collector in the kit that does not query LDAP: it talks the ADWS SOAP endpoint (TCP 9389) every DC exposes, through the SOCKS tunnel, so it sidesteps the LDAP-query detection that bloodhound-ce-python, rusthound-ce and nxc --bloodhound all trip — the hardened-Server-2025 path the manifest's own azurehound/bloodhound notes keep flagging. Added as a → UPSTREAM entry in install/offensive-packages.txt (it's neither in Kali apt nor on PyPI — pipx install git+https://github.com/logangoins/SOAPy; not auto-installed by --install, same bar as sccmhunter) and a usage block in the ad collection fold with its real flags (collect → --show | bofhound → BloodHound CE; write SPN / shadow-cred / RBCD over the same channel).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "A real privesc section in the field references. pspy joins linpeas in hacktheplanet's Linux privesc fold — the unprivileged process/cron monitor that catches the root-run job a one-shot linpeas/sudo -l/crontab sweep misses — and both folds now show the hethttp-serve-then-pull-on-target delivery pattern and the Kali peass-apt paths (/usr/share/peass/{linpeas,winpeas}). linpeas/winPEAS/pspy were already documented in the manifest's target-dropped block; its notes now cross-reference the apt paths, and state why they stay fetch-per-engagement rather than apt install lines. by section, but an open section was still a wall of # prose with the commands buried in it. Opened through htp/ad/ipp/xdev/evade/c2/cloud in nvim, each now gets F2 (open/close the section under the cursor), F3 (close all / open all) and F4 (hide/show the explanation lines, so each prose run collapses to one \"▸ N lines of notes\" row), and a closed section shows its title instead of the ++++ marker (offensive/nvim/handbook.lua; the files themselves are unchanged and still fold by their modeline in plain vim). workbench [handbook] and prefix + W split the tmux window for working a box: shell on the left, the handbook read-only top right, the box's notes.md (the file note appends to) bottom right. The box is found from the nearest scope/scope.txt, so it refuses outside a lab or engagement rather than guessing where notes go; a window you already split gets a new window instead. Gated by test/check-workbench.sh (make workbench, CI job workbench).",
       "core": false
     },
     {
@@ -3079,6 +3128,14 @@
       "category": "Added",
       "kind": "feature",
       "text": "companion_version / companion_tag in companion.lock, for symmetry with core.lock.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "hacktheplanet reworked for the workbench pane: 80 columns, a linear path, and real syntax (pilot for the seven field references). The file was a flat wall of white text that overflowed the right workbench pane (max line 194 cols) with # notes indistinguishable from runnable commands. Now: every hand-authored line is wrapped to <=80 display columns (the pane is ~88), so nothing runs off-screen; a THE PATH block at the top is a decision tree that branches on what nmap shows (Windows/AD -> ~/ad; Linux/web -> ~/ippsec then local privesc; cloud creds -> ~/cloud), with per-section signposts to the next file; the verbose ~90-line preamble and the most wordy prose are trimmed so commands lead and # notes are short and secondary. Four lines stay long on purpose (a Python reverse-shell payload, two Windows-native commands that break under a \\ continuation, and the fold modeline); the 19 corpus-generated # companion:gen blocks are regenerated, not hand-edited. offensive/nvim/handbook.lua now sets a buffer-local syntax on every reference it opens (these files carry no filetype): # notes dim to Comment, the <fill-this-in> tokens link to Special, the section markers fade, and commands keep the normal foreground. The other six references (ad, c2, cloud, evasion, exploitdev, ippsec) follow once this pilot is approved.",
       "core": false
     },
     {
@@ -4559,6 +4616,14 @@
       "category": "Security",
       "kind": "security",
       "text": "starship now has a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3, High). On 1.10.0 through 1.27.0 the prompt's rust module runs a path read from a repo's rust-toolchain file, so cloning a hostile repo and cd-ing into it runs its code — and Core's prompt enables that module. The pinned STARSHIP_VERSION moves 1.26.0 → 1.28.0, and the Kali line in install/packages.txt carries min:1.28.0, so a Kali box whose apt build is older (1.27.0 today) gets the pinned release instead and is told to purge the apt copy.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj now install with the bootstrap, on noble, trixie and Kali alike. None of them is in any of the three archives, so they used to be \"cargo install it yourself\". bootstrap.sh now calls Core's blib_install_tool_assets, which fetches each missing one as a pinned release binary, checks its SHA-256 and copies it to ~/.local/bin. No compiling, and a tool already on PATH is left alone. DOTFILES_TOOL_ASSETS=0 turns it off. Takes effect with the first Core release that carries the helper; until then the call is skipped.",
       "core": false
     },
     {
