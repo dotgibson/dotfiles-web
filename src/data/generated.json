@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "01396f04a0f35b9c0f4953383ad7ddc88e91a6b8",
+        "commit": "b618b5e46e3b37cd07ad546882de07cb75d6188a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -691,7 +691,11 @@
           "category": "Fixed",
           "items": [
             {
-              "text": "workbench right column fits an 80-column line. The handbook/notes column was a flat 40% of the window, which on a laptop screen cut it below nvim's 80-column marker. It is now 40% but at least 88 columns (colorcolumn=80 plus the line-number and sign gutter), and the shell pane gives up the difference; WORKBENCH_RIGHT_MIN overrides.",
+              "text": "workbench right column is exactly the gutter plus 80 columns. It was a flat 40% (too narrow on a laptop), then 40% but at least 88 (too wide on a big screen, so the notes ran far past the 80-column marker). It is now nvim's gutter (line numbers + sign column, 6 columns on the references) plus 80, on any screen; the shell pane takes the rest. WORKBENCH_RIGHT_WIDTH overrides. The notes pane turns line numbers, the sign column and colorcolumn=80 back on (dotfiles-nvim switches them off for markdown), so both right panes end at the same edge.",
+              "kind": "fix"
+            },
+            {
+              "text": "Handbook sections that looked empty or would not open. A section made only of # notes (eleven in ippsec, others in c2, evasion, exploitdev) opened onto a lone \"▸ N lines of notes\" row, and F2 on that row closed the section instead of opening the note. Notes now fold only in sections that also hold commands, and only when 3+ lines long; a folded note shows its first words; F2 opens whatever is folded under the cursor and closes the section only from open text. test/check-workbench.sh asserts both on all seven references.",
               "kind": "fix"
             },
             {
@@ -972,6 +976,14 @@
           "category": "Added",
           "items": [
             {
+              "text": "F5 fills in the hostname and domain you enumerated. mklab knows the IP, not the name, so <hostname>/<domain> stayed tokens in the workbench copy. Press F5 (or :Fill) in a box's filled handbook: it asks for both, fills every token in that copy and in the box's other .filled handbooks, saves HOSTNAME/DOMAIN to scope/scope.txt (adding the lines above IN SCOPE on a lab made before they existed), and prints the /etc/hosts line. It refuses on the tracked reference. hacktheplanet points at it in Setup and Scanning.",
+              "kind": "feature"
+            },
+            {
+              "text": "workbench fills the handbook in for the box. prefix + W (and workbench) copies the reference into the lab or engagement as <box>/<file>.filled on first use and fills <ip_address> (and <dc-ip>, <target-ip>, <ip>) from IN SCOPE, <hostname>/<domain> from new HOSTNAME/DOMAIN lines that mklab and mkengagement now write into scope/scope.txt, and <your-ip>/<LHOST> from the VPN interface. The copy opens writable; re-running fills only tokens still unfilled, so your edits survive. The tracked reference never sees the IP. :ad, :ipp and the other in-editor jumps open the box's filled copy too (tmux-workbench.sh --fill).",
+              "kind": "feature"
+            },
+            {
               "text": "SOAPy — stealth AD collection over ADWS (tool-scout pick). The first collector in the kit that does not query LDAP: it talks the ADWS SOAP endpoint (TCP 9389) every DC exposes, through the SOCKS tunnel, so it sidesteps the LDAP-query detection that bloodhound-ce-python, rusthound-ce and nxc --bloodhound all trip — the hardened-Server-2025 path the manifest's own azurehound/bloodhound notes keep flagging. Added as a → UPSTREAM entry in install/offensive-packages.txt (it's neither in Kali apt nor on PyPI — pipx install git+https://github.com/logangoins/SOAPy; not auto-installed by --install, same bar as sccmhunter) and a usage block in the ad collection fold with its real flags (collect → --show | bofhound → BloodHound CE; write SPN / shadow-cred / RBCD over the same channel).",
               "kind": "config"
             },
@@ -1093,7 +1105,15 @@
           "category": "Changed",
           "items": [
             {
+              "text": "The six remaining field references get the hacktheplanet treatment: 80 columns, linear, switchable, syntax. ippsec, activedirectory, cloud, evasion, c2 and exploitdev are each rewrapped to <=80 display columns so no line overflows the ~88-col workbench pane; long shell commands wrap with a \\ continuation at argument boundaries, and the few genuinely unbreakable tokens (the Azure IMDSv2 token URL, the fold modelines) stay long on purpose. Every cross-reference moved from the ~/ad (ad) form to the in-editor :ad/:htp/:ipp/:cloud/:c2/ :evade/:xdev jump-command form (registered by handbook.lua), so a signpost is a command you run in place. Preambles are trimmed to the F2/F3/F4 + jump note, and wordy prose is cut so commands lead. No behaviour changes — the openers, fold markers and modelines are untouched, and none of these six carry corpus-generated blocks.",
+              "kind": "config"
+            },
+            {
               "text": "hacktheplanet reworked for the workbench pane: 80 columns, a linear path, and real syntax (pilot for the seven field references). The file was a flat wall of white text that overflowed the right workbench pane (max line 194 cols) with # notes indistinguishable from runnable commands. Now: every hand-authored line is wrapped to <=80 display columns (the pane is ~88), so nothing runs off-screen; a THE PATH block at the top is a decision tree that branches on what nmap shows (Windows/AD -> ~/ad; Linux/web -> ~/ippsec then local privesc; cloud creds -> ~/cloud), with per-section signposts to the next file; the verbose ~90-line preamble and the most wordy prose are trimmed so commands lead and # notes are short and secondary. Four lines stay long on purpose (a Python reverse-shell payload, two Windows-native commands that break under a \\ continuation, and the fold modeline); the 19 corpus-generated # companion:gen blocks are regenerated, not hand-edited. offensive/nvim/handbook.lua now sets a buffer-local syntax on every reference it opens (these files carry no filetype): # notes dim to Comment, the <fill-this-in> tokens link to Special, the section markers fade, and commands keep the normal foreground. The other six references (ad, c2, cloud, evasion, exploitdev, ippsec) follow once this pilot is approved.",
+              "kind": "config"
+            },
+            {
+              "text": "hacktheplanet gains a Setup section and the handbook gains in-editor jump commands. The file now opens with a Setup — your target fold: the make-a-copy sed recipe (the reference is read-only and tracked in a public repo, so a real IP or domain is filled into $ENGAGEMENT/hacktheplanet.filled, never this file), the /etc/hosts line, and the fill-token legend — so the first thing you do on a box is record its target, then scan. handbook.lua now registers buffer-local :ad, :ipp, :cloud, :c2, :evade, :xdev and :htp commands on every reference it opens, so THE PATH's \"move to the next file\" signposts are commands you run in place — the fold view re-applies on arrival — rather than a path to open by hand. Every signpost moved from the ~/ad (ad) form to the :ad form to match.",
               "kind": "config"
             },
             {
@@ -2351,7 +2371,15 @@
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
-      "text": "workbench right column fits an 80-column line. The handbook/notes column was a flat 40% of the window, which on a laptop screen cut it below nvim's 80-column marker. It is now 40% but at least 88 columns (colorcolumn=80 plus the line-number and sign gutter), and the shell pane gives up the difference; WORKBENCH_RIGHT_MIN overrides.",
+      "text": "workbench right column is exactly the gutter plus 80 columns. It was a flat 40% (too narrow on a laptop), then 40% but at least 88 (too wide on a big screen, so the notes ran far past the 80-column marker). It is now nvim's gutter (line numbers + sign column, 6 columns on the references) plus 80, on any screen; the shell pane takes the rest. WORKBENCH_RIGHT_WIDTH overrides. The notes pane turns line numbers, the sign column and colorcolumn=80 back on (dotfiles-nvim switches them off for markdown), so both right panes end at the same edge.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Handbook sections that looked empty or would not open. A section made only of # notes (eleven in ippsec, others in c2, evasion, exploitdev) opened onto a lone \"▸ N lines of notes\" row, and F2 on that row closed the section instead of opening the note. Notes now fold only in sections that also hold commands, and only when 3+ lines long; a folded note shows its first words; F2 opens whatever is folded under the cursor and closes the section only from open text. test/check-workbench.sh asserts both on all seven references.",
       "core": false
     },
     {
@@ -2902,6 +2930,22 @@
       "repo": "dotfiles-Offense",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "feature",
+      "text": "F5 fills in the hostname and domain you enumerated. mklab knows the IP, not the name, so <hostname>/<domain> stayed tokens in the workbench copy. Press F5 (or :Fill) in a box's filled handbook: it asks for both, fills every token in that copy and in the box's other .filled handbooks, saves HOSTNAME/DOMAIN to scope/scope.txt (adding the lines above IN SCOPE on a lab made before they existed), and prints the /etc/hosts line. It refuses on the tracked reference. hacktheplanet points at it in Setup and Scanning.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "workbench fills the handbook in for the box. prefix + W (and workbench) copies the reference into the lab or engagement as <box>/<file>.filled on first use and fills <ip_address> (and <dc-ip>, <target-ip>, <ip>) from IN SCOPE, <hostname>/<domain> from new HOSTNAME/DOMAIN lines that mklab and mkengagement now write into scope/scope.txt, and <your-ip>/<LHOST> from the VPN interface. The copy opens writable; re-running fills only tokens still unfilled, so your edits survive. The tracked reference never sees the IP. :ad, :ipp and the other in-editor jumps open the box's filled copy too (tmux-workbench.sh --fill).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "config",
       "text": "SOAPy — stealth AD collection over ADWS (tool-scout pick). The first collector in the kit that does not query LDAP: it talks the ADWS SOAP endpoint (TCP 9389) every DC exposes, through the SOCKS tunnel, so it sidesteps the LDAP-query detection that bloodhound-ce-python, rusthound-ce and nxc --bloodhound all trip — the hardened-Server-2025 path the manifest's own azurehound/bloodhound notes keep flagging. Added as a → UPSTREAM entry in install/offensive-packages.txt (it's neither in Kali apt nor on PyPI — pipx install git+https://github.com/logangoins/SOAPy; not auto-installed by --install, same bar as sccmhunter) and a usage block in the ad collection fold with its real flags (collect → --show | bofhound → BloodHound CE; write SPN / shadow-cred / RBCD over the same channel).",
       "core": false
@@ -3135,7 +3179,23 @@
       "version": "Unreleased",
       "category": "Changed",
       "kind": "config",
+      "text": "The six remaining field references get the hacktheplanet treatment: 80 columns, linear, switchable, syntax. ippsec, activedirectory, cloud, evasion, c2 and exploitdev are each rewrapped to <=80 display columns so no line overflows the ~88-col workbench pane; long shell commands wrap with a \\ continuation at argument boundaries, and the few genuinely unbreakable tokens (the Azure IMDSv2 token URL, the fold modelines) stay long on purpose. Every cross-reference moved from the ~/ad (ad) form to the in-editor :ad/:htp/:ipp/:cloud/:c2/ :evade/:xdev jump-command form (registered by handbook.lua), so a signpost is a command you run in place. Preambles are trimmed to the F2/F3/F4 + jump note, and wordy prose is cut so commands lead. No behaviour changes — the openers, fold markers and modelines are untouched, and none of these six carry corpus-generated blocks.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
       "text": "hacktheplanet reworked for the workbench pane: 80 columns, a linear path, and real syntax (pilot for the seven field references). The file was a flat wall of white text that overflowed the right workbench pane (max line 194 cols) with # notes indistinguishable from runnable commands. Now: every hand-authored line is wrapped to <=80 display columns (the pane is ~88), so nothing runs off-screen; a THE PATH block at the top is a decision tree that branches on what nmap shows (Windows/AD -> ~/ad; Linux/web -> ~/ippsec then local privesc; cloud creds -> ~/cloud), with per-section signposts to the next file; the verbose ~90-line preamble and the most wordy prose are trimmed so commands lead and # notes are short and secondary. Four lines stay long on purpose (a Python reverse-shell payload, two Windows-native commands that break under a \\ continuation, and the fold modeline); the 19 corpus-generated # companion:gen blocks are regenerated, not hand-edited. offensive/nvim/handbook.lua now sets a buffer-local syntax on every reference it opens (these files carry no filetype): # notes dim to Comment, the <fill-this-in> tokens link to Special, the section markers fade, and commands keep the normal foreground. The other six references (ad, c2, cloud, evasion, exploitdev, ippsec) follow once this pilot is approved.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "hacktheplanet gains a Setup section and the handbook gains in-editor jump commands. The file now opens with a Setup — your target fold: the make-a-copy sed recipe (the reference is read-only and tracked in a public repo, so a real IP or domain is filled into $ENGAGEMENT/hacktheplanet.filled, never this file), the /etc/hosts line, and the fill-token legend — so the first thing you do on a box is record its target, then scan. handbook.lua now registers buffer-local :ad, :ipp, :cloud, :c2, :evade, :xdev and :htp commands on every reference it opens, so THE PATH's \"move to the next file\" signposts are commands you run in place — the fold view re-applies on arrival — rather than a path to open by hand. Every signpost moved from the ~/ad (ad) form to the :ad form to match.",
       "core": false
     },
     {
