@@ -8,7 +8,7 @@ const esc = (s: string) =>
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const abs = (p: string) => new URL(`${base}${p}`, site ?? 'https://dotgibson.github.io').href;
+  const abs = (p: string) => new URL(`${base}${p}`, site ?? 'https://dotgibson.g3rt.com').href;
   const items = digests
     .map((d) => {
       const url = abs(`/digest/${d.month}`);

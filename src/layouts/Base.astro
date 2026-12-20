@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(withBase('/og.svg'), Astro.site).href;
 
 // Vim-style keyboard nav: the `g`-chord destinations, base-path-aware. Read by the
-// script below from a data attribute so the routes resolve correctly under /dotfiles-web.
+// script below from a data attribute so the routes follow the configured base path.
 const kbdRoutes = {
   h: withBase('/'),
   s: withBase('/getting-started'),
