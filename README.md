@@ -27,10 +27,10 @@
   <p align="center">
     The public showcase and documentation hub for the whole system — Astro, Tokyo Night, GitHub Pages.
     <br />
-    <a href="https://dotgibson.github.io/dotfiles-web/docs"><strong>Explore the docs »</strong></a>
+    <a href="https://dotgibson.g3rt.com/docs"><strong>Explore the docs »</strong></a>
     <br />
     <br />
-    <a href="https://dotgibson.github.io/dotfiles-web/">View Demo</a>
+    <a href="https://dotgibson.g3rt.com/">View Demo</a>
     &middot;
     <a href="https://github.com/dotgibson/dotfiles-web/issues/new?labels=bug">Report Bug</a>
     &middot;
@@ -66,7 +66,7 @@ three-layer terminal environment (Core → OS-native → Role). It **documents**
 system rather than configuring a machine, so it is **not** itself one of the three
 layers. Built with [Astro](https://astro.build), themed in **Tokyo Night**, and
 deployed to **GitHub Pages** at
-[dotgibson.github.io/dotfiles-web](https://dotgibson.github.io/dotfiles-web/).
+[dotgibson.g3rt.com](https://dotgibson.g3rt.com/).
 
 The site is data-driven and largely source-derived: the showcase cards, the
 per-repo docs pages, the "by the numbers" strip, and the changelog are generated
@@ -112,7 +112,7 @@ beyond that.
 git clone https://github.com/dotgibson/dotfiles-web ~/dotfiles-web
 cd ~/dotfiles-web
 npm install
-npm run dev        # local dev server at http://localhost:4321/dotfiles-web
+npm run dev        # local dev server at http://localhost:4321/
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
