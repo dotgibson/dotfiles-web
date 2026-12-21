@@ -1,76 +1,76 @@
 {
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-21",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "d61f2a5dfb76b13e38b8f3a6a67980bde5dfa138",
+        "commit": "8010fe909b31ba163f1c44a78e57ed01e5beaa08",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "aa3a3cd534ad1dc50fcfe3fb5cb6b7a3141ff309",
+        "commit": "b57ee2da895b4f85d165011cfc652dba99102976",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "6fb6ab910cb20c8d536662ff38f3fe54aa4ce8f8",
+        "commit": "a980f6096658037899ff4855ce5d35d95380e839",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "b618b5e46e3b37cd07ad546882de07cb75d6188a",
+        "commit": "c71dd85a1f335440de5509ac0ed5154337cf7a03",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "a4402d01bde16e77b50eba2bd76881088848b6eb",
+        "commit": "ec606ee7adba8102e133c41aabb3db32c7988799",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "2d169eca1f1fb38f49fe767c0e0d4cde53902077",
+        "commit": "3b317488f551b1e3e22860f508e047dad06055cc",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "660432bfb292d0a640109eb6fbb8b3a677d9500f",
+        "commit": "c8f9e0cbbe1ff98c3b683b391ad42d3d51e74d36",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "e1fc1483704fbaaa1b380e9db99d42cc5b29d8fe",
+        "commit": "747668b906a186c65d55455914424af896cac839",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "0c7daa1359e077e23a468713423133ab3a506299",
+        "commit": "f4313b74818db03309c33beb3280645d94938d79",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "9a86cb4e734fd9c57566c5847d27d988e6f9844f",
+        "commit": "499c267d002e97a931a39b2f0a8e2a9bca87ed94",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "a7efb5e7a03277afabd8b7df9fd6d3aeeda3f18a",
+        "commit": "c354ef9c4399faced62d0fe88dfc27e8c4aab5de",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "fb926ecc9634b7a2b96c4ed166c8e29b62f9bc99",
+        "commit": "53df755d6d545da648df5efc4a6d3140440e5351",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.20.1",
+    "current": "v7.21.0",
     "channels": [
+      "v7.21.0",
       "v7.20.1",
       "v7.20.0",
-      "v7.19.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.20.1",
+    "coreVersion": "7.21.0",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.20.1",
         "carried": "7.20.1",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.20.1",
+    "version": "7.21.0",
     "sourcedModules": 14,
     "zshLoc": 7674,
     "gitAliases": 57,
@@ -186,7 +186,8 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
-      "version": "Unreleased",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
       "groups": [
         {
           "category": "Added",
@@ -194,6 +195,10 @@
             {
               "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
               "kind": "feature"
+            },
+            {
+              "text": "Ansible in the global mise tools (mise/config.toml). ansible = \"latest\" installs the full community package into its own venv, so ansible-playbook, ansible-galaxy and ansible-vault are on PATH after mise install. It uses mise's registry short name on purpose: that entry exposes the ansible-core commands, which an explicit pipx:ansible would not. Installs through uv, which every OS layer already ships. A new box gets it from bootstrap. An already-provisioned box keeps its own ~/.config/mise/config.toml (a copy, never overwritten; bootstrap only reports the drift), so run mise use -g ansible there.",
+              "kind": "config"
             }
           ]
         },
@@ -276,40 +281,6 @@
             },
             {
               "text": "starship: the Kali dragon no longer touches the user name. The glyph draws wider than its cell and swallowed the one space after it; [os.symbols] Kali now has two.",
-              "kind": "fix"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.19.0",
-      "date": "2026-12-11",
-      "groups": [
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "make fleet-health (scripts/fleet-health.sh): one live table of every fleet repo (the vendoring fleet plus Core, Windows, htpx, dotfiles-nvim and dotfiles-web) with its release, vendored Core vs the latest Core release, the CI verdict on the head of main (every check run on that commit folded into passing / failing / pending), and its open PRs, open issues and stale issues (untouched for 30 days, --stale-days N). Reads everything from the GitHub API through gh, so it needs no cloned fleet and runs in a few seconds. Exits 1 when a repo is failing CI or behind Core. The terminal twin of dotfiles-web's /status board, which reads the same signals the same way.",
-              "kind": "feature"
-            }
-          ]
-        },
-        {
-          "category": "Changed",
-          "items": [
-            {
-              "text": "The editor moves to dotfiles-nvim v1.1.0 (nvim.lock, was v1.0.0). On Neovim 0.13, <Esc> also clears built-in multicursors, put text flashes like yanked text, and scrolloffpad=1 holds the scrolloff margin at end of file; on every version, fzf-lua is the vim.ui.select provider (lazy-loaded, skipped when fzf is absent). Every 0.13 feature is version-gated, so the fleet floor stays Neovim 0.12. Also carries the editor gate's async-:checkhealth fix and no undo file for secret-bearing buffers (dotfiles-nvim v1.1.0).",
-              "kind": "security"
-            }
-          ]
-        },
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
               "kind": "fix"
             }
           ]
@@ -2190,46 +2161,6 @@
     }
   ],
   "feed": [
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "feature",
-      "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "lazygit no longer edits the vendored core/ copy on first launch. lazygit 0.66+ migrates the deprecated gui.branchColors key and writes ~/.config/lazygit/config.yml back — a symlink into core/lazygit/config.yml — so a box read as TAMPERED and its next sync stalled. The branch colours now sit at gui.theme.branchColorPatterns, the form lazygit itself writes, so there is nothing left for it to migrate. lazygit older than 0.66 ignores that key and simply shows main/master uncoloured.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "perf",
-      "text": "The atuin daemon guard version-gates itself off on atuin ≥ 18.28.0 (zsh/00-tools.zsh, zsh/30-functions.zsh, atuin/config.toml). The guard works around atuin silently discarding history when the daemon is enabled but unreachable — a premise the atuin-guard-verify dispatch measured GONE at 18.28.0 (dotgibson/dotfiles-core#1326): atuin now writes the row locally and warns on stderr. On an atuin at or above the fix the guard reads the version once (cached), unhooks, and leaves the daemon setting untouched, since its degrade (ATUIN_DAEMON__ENABLED=false) would otherwise delete the autostart launcher Alpine and macOS depend on. Below 18.28.0 it behaves exactly as before; the 18.24–18.27 gap is unmeasured, so the gate is conservative and keeps the guard active there. core-doctor reports the stood-down state and version. The anchor recording the last version the discard premise HELD at (18.23.0) is unchanged; a new boundary (_CORE_ATUIN_DISCARD_FIXED_AT) drives the gate.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "security",
-      "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
-      "core": true
-    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -5128,6 +5059,60 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
+      "category": "Added",
+      "kind": "config",
+      "text": "Ansible in the global mise tools (mise/config.toml). ansible = \"latest\" installs the full community package into its own venv, so ansible-playbook, ansible-galaxy and ansible-vault are on PATH after mise install. It uses mise's registry short name on purpose: that entry exposes the ansible-core commands, which an explicit pipx:ansible would not. Installs through uv, which every OS layer already ships. A new box gets it from bootstrap. An already-provisioned box keeps its own ~/.config/mise/config.toml (a copy, never overwritten; bootstrap only reports the drift), so run mise use -g ansible there.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "lazygit no longer edits the vendored core/ copy on first launch. lazygit 0.66+ migrates the deprecated gui.branchColors key and writes ~/.config/lazygit/config.yml back — a symlink into core/lazygit/config.yml — so a box read as TAMPERED and its next sync stalled. The branch colours now sit at gui.theme.branchColorPatterns, the form lazygit itself writes, so there is nothing left for it to migrate. lazygit older than 0.66 ignores that key and simply shows main/master uncoloured.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
+      "category": "Changed",
+      "kind": "perf",
+      "text": "The atuin daemon guard version-gates itself off on atuin ≥ 18.28.0 (zsh/00-tools.zsh, zsh/30-functions.zsh, atuin/config.toml). The guard works around atuin silently discarding history when the daemon is enabled but unreachable — a premise the atuin-guard-verify dispatch measured GONE at 18.28.0 (dotgibson/dotfiles-core#1326): atuin now writes the row locally and warns on stderr. On an atuin at or above the fix the guard reads the version once (cached), unhooks, and leaves the daemon setting untouched, since its degrade (ATUIN_DAEMON__ENABLED=false) would otherwise delete the autostart launcher Alpine and macOS depend on. Below 18.28.0 it behaves exactly as before; the 18.24–18.27 gap is unmeasured, so the gate is conservative and keeps the guard active there. core-doctor reports the stood-down state and version. The anchor recording the last version the discard premise HELD at (18.23.0) is unchanged; a new boundary (_CORE_ATUIN_DISCARD_FIXED_AT) drives the gate.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
+      "category": "Changed",
+      "kind": "security",
+      "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.20.1",
       "date": "2026-12-14",
       "category": "Fixed",
@@ -5187,33 +5172,6 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "starship: the Kali dragon no longer touches the user name. The glyph draws wider than its cell and swallowed the one space after it; [os.symbols] Kali now has two.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.19.0",
-      "date": "2026-12-11",
-      "category": "Added",
-      "kind": "feature",
-      "text": "make fleet-health (scripts/fleet-health.sh): one live table of every fleet repo (the vendoring fleet plus Core, Windows, htpx, dotfiles-nvim and dotfiles-web) with its release, vendored Core vs the latest Core release, the CI verdict on the head of main (every check run on that commit folded into passing / failing / pending), and its open PRs, open issues and stale issues (untouched for 30 days, --stale-days N). Reads everything from the GitHub API through gh, so it needs no cloned fleet and runs in a few seconds. Exits 1 when a repo is failing CI or behind Core. The terminal twin of dotfiles-web's /status board, which reads the same signals the same way.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.19.0",
-      "date": "2026-12-11",
-      "category": "Changed",
-      "kind": "security",
-      "text": "The editor moves to dotfiles-nvim v1.1.0 (nvim.lock, was v1.0.0). On Neovim 0.13, <Esc> also clears built-in multicursors, put text flashes like yanked text, and scrolloffpad=1 holds the scrolloff margin at end of file; on every version, fzf-lua is the vim.ui.select provider (lazy-loaded, skipped when fzf is absent). Every 0.13 feature is version-gated, so the fleet floor stays Neovim 0.12. Also carries the editor gate's async-:checkhealth fix and no undo file for secret-bearing buffers (dotfiles-nvim v1.1.0).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.19.0",
-      "date": "2026-12-11",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "verify-atuin-guard.sh measures again on atuin 18.24.0 and later (#1308, #1309). atuin 18.24.0 (upstream #4380) moved its default data dir to ~/.atuin/data, falling back to $XDG_DATA_HOME/atuin only when that dir already exists. The detector's fresh sandbox had none, so the seed DB landed where the script never looked and every scheduled run of both premises reported unmeasurable. The sandbox now pre-creates the legacy data dir, and a seed that lands under ~/.atuin/data anyway is named as such. bench-atuin-daemon.sh had the same hole (it would have skipped silently) and gets the same fix. The daemon socket default does not depend on the data dir, so _core_atuin_daemon_guard is unaffected.",
       "core": true
     },
     {
