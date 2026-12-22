@@ -3,7 +3,7 @@
   "generatedFrom": {
     "repo": "dotfiles-core",
     "path": "theme/palette.toml",
-    "commit": "8010fe909b31ba163f1c44a78e57ed01e5beaa08",
+    "commit": "328e526b69171a43a95cadd04717f1411f80dfa7",
     "branch": "main",
     "defaultBranch": "main",
     "dirty": false,
@@ -13,7 +13,7 @@
   "style": "storm",
   "source": {
     "plugin": "folke/tokyonight.nvim",
-    "commit": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89"
+    "commit": "590951094a8f0b422b17c45788500fd719de86aa"
   },
   "colors": {
     "bg": "#24283b",
