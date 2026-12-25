@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-25",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "28d47655cb97e11058370e34aca41feece434a8e",
+        "commit": "747664e53872cc288f85af8a8421a92b6031ca91",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "48d6f178a960921a7520a0fd70436c71c87bf6c1",
+        "commit": "df429ad2a0d679cd547bbce6b510990f485a6763",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "24a944555ef30060ab58308549d9ca355ef5ef18",
+        "commit": "8093c7da07f5cc94d077ce5a840d175fc4c4c199",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -34,13 +34,13 @@
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "2f194fd3a41eb18c1bb5341052df767644ba66ca",
+        "commit": "dd61a9d274664ddeb032c2257f1b7594a23c9c3d",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "2ac3208068dfa41e9fa549430d63be367c5630e6",
+        "commit": "6e317ac8aac217364363d53389e689a11f4fa4b6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,25 +52,25 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "7c21a1aabb7c18a645ded4a21e2bbf132db37301",
+        "commit": "d0429a2aaf044d20afaeb6ab842d988800fe53ef",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "e36dc6b1a967157c45b0214d858337cf80681d79",
+        "commit": "70bbae5730547f6e89fc65a9f6898931e7886693",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "7c1bcae8b1e0427335f86e7afbe9026876112194",
+        "commit": "f74cc4013408be2efa07834954f90ca45e7e6895",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "4541171447ade431aab60d884afdaed322dee9a8",
+        "commit": "6a91ec48f57fe5b6229d54192c2a63c18451a0d9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.21.0",
+    "current": "v7.22.1",
     "channels": [
+      "v7.22.1",
+      "v7.22.0",
       "v7.21.0",
-      "v7.20.1",
-      "v7.20.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.21.0",
+    "coreVersion": "7.22.1",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.21.0",
         "carried": "7.21.0",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.21.0",
+    "version": "7.22.1",
     "sourcedModules": 14,
     "zshLoc": 7674,
     "gitAliases": 57,
@@ -184,6 +184,38 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.22.1",
+      "date": "2026-12-25",
+      "groups": [
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "The Linux desktop looks like the Mac's (linux-desktop/, lib/desktop-lib.sh). The terminal font is now JetBrainsMono Nerd Font at the Mac's letter and line size. The configs had copied CaskaydiaCove Nerd Font from the Mac's Ghostty config, but the Mac never showed it: the name was in single quotes, which Ghostty keeps as part of the name, so it fell back to its built-in JetBrains Mono. --desktop installs both families (pinned, SHA-256-checked); the bar keeps CaskaydiaCove, as sketchybar does. Alacritty is as see-through as Ghostty (0.75), the focused window's right edge is blue instead of purple, and the bar's logo and workspace numbers are spaced as on the Mac.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.22.0",
+      "date": "2026-12-25",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "The Linux desktop is Core's, so every distro can have it (linux-desktop/, lib/desktop-lib.sh, blib_main in lib/bootstrap-lib.sh). i3, the three-island polybar, picom and Alacritty over RDP were built for Kali in dotfiles-Debian; the configs move here, with the bar's logo and the wallpaper picked per distro and the colours generated from theme/palette.toml. An OS repo turns it on by declaring bootstrap_desktop(), which installs its own package names: ./bootstrap.sh --desktop then also installs the CaskaydiaCove Nerd Font (pinned, SHA-256-checked), enables xrdp on systemd or OpenRC, makes an RDP login open i3 where the distro's xrdp would not, opens 3389 in firewalld, and links the configs. For a distro that packages no xrdp (Arch, Gentoo), blib_build_xrdp builds it and its Xorg driver from pinned commits. It makes the TLS certificate a package left out, and reports an xrdp that has no X server to start. A distro that ships no wallpaper gets one drawn from the palette, and one whose Xfce panel has no layout of its own gets a single menu bar, shown when the pointer touches the top edge. Without the hook the flag is unknown, exactly as before, and a headless box is untouched.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.21.0",
@@ -231,63 +263,6 @@
       ]
     },
     {
-      "repo": "dotfiles-core",
-      "version": "v7.20.1",
-      "date": "2026-12-14",
-      "groups": [
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "A fleet with no community-maintained repo no longer stops every release fan-out (.github/workflows/sync-fanout.yml). The step that reads the # community markers from scripts/os-repos.txt ran grep under set -euo pipefail, and grep exits 1 when nothing matches: removing the last marker would have aborted the fan-out before a single repo was cloned, on every release. No match now means \"no auto-merge repos\"; only a real grep error (an unreadable list) still stops the step.",
-              "kind": "fix"
-            },
-            {
-              "text": "Making a pane or window on your own box mid-ssh no longer needs F12 first (tmux/tmux.conf). Nested-tmux passthrough sends every key, C-a included, to the remote tmux, so a split beside the ssh meant fn+F12, split, and F12 again on the way back. While passthrough is on, C-b is now this tmux's prefix: C-b | / C-b c act here, the new pane drops passthrough by itself, and returning to the ssh pane restores it. C-b C-b sends a literal C-b through. C-a still goes to the remote box.",
-              "kind": "feature"
-            },
-            {
-              "text": "The v7.20.0 fan-out was refused by its own audit (scripts/gen-porting-matrix.sh). dotfiles-Debian's Kali Mac-parity tier (dotgibson/dotfiles-Debian#108) now installs gping, lnav, shellcheck, shfmt and git-absorb from apt, but the package table still asserted each Kali cell as \"available, not installed\", so gen-porting-matrix --check failed and sync-fanout opened no PRs. The five cells are now derived (=).",
-              "kind": "fix"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.0",
-      "date": "2026-12-13",
-      "groups": [
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
-              "kind": "fix"
-            }
-          ]
-        },
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "Mouse scrolling and drag-to-copy in tmux (tmux/tmux.conf, tmux/tmux.reset.conf). Nested-tmux passthrough swapped the session's key table for off, which held only F12, so while ssh'd out the mouse wheel and drag were dropped unless the far side asked for the mouse: an ssh to a box without tmux could not be scrolled back or selected at all. The off table now carries tmux's own wheel/drag/click defaults. Separately, dragging a selection now copies it to the system clipboard (through clip) on release and keeps it highlighted; before, the drag only selected and the copy needed a y.",
-              "kind": "config"
-            },
-            {
-              "text": "Shell output vanishing from tmux scrollback (zsh/00-tools.zsh). A full-screen program that dies without restoring the terminal leaves the pane on the alternate screen, and the shell carried on there: nothing written on the alternate screen enters tmux's history, and tmux 3.8's default wheel binding hands the wheel to an alternate-screen pane instead of entering copy mode, so the output could neither be scrolled nor recovered with capture-pane. Inside tmux, every prompt now switches the pane back to the main screen first (?1047l, a no-op on a healthy pane).",
-              "kind": "config"
-            },
-            {
-              "text": "starship: the Kali dragon no longer touches the user name. The glyph draws wider than its cell and swallowed the one space after it; [os.symbols] Kali now has two.",
-              "kind": "fix"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "groups": [
@@ -303,6 +278,10 @@
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "Windows Terminal shows the font the Mac shows: JetBrainsMono Nerd Font (windows-terminal/settings.json), with Ghostty's 12px padding instead of none. The default was CaskaydiaCove, copied from the Mac's Ghostty config, but the Mac was never displaying it: the quoted name matched no font there and Ghostty fell back to its built-in JetBrains Mono. JetBrainsMono-NF was already in packages/scoopfile.json. Zebar keeps CaskaydiaCove, as sketchybar does.",
+              "kind": "config"
+            },
             {
               "text": "psmux bar: even spacing, state glyph first (psmux/psmux.conf). Parity with dotgibson/dotfiles-core#1312. The session segment now reads 󰆍 main (orange 󰠠 with the prefix held, yellow 󰆏 in copy mode) instead of a trailing indicator padded to five cells. Segments sit flush to the bar's edges with exactly one space between them: the twelve-cell cwd→clock and two-cell clock→power gaps are gone. window-status-style and window-status-current-style are pinned to default so the active tab's underline stays centred. Core #1319's off-table mouse bindings are deliberately NOT ported: psmux looks mouse keys up in copy-mode and root only, never the session key table, so wheel scrolling already works during ssh passthrough. psmux.conf now says so beside the F12 binds.",
               "kind": "config"
@@ -1654,6 +1633,14 @@
           "category": "Added",
           "items": [
             {
+              "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown.",
+              "kind": "config"
+            },
+            {
+              "text": "A terminal on the desktop gets its own tmux session, through DOTFILES_TMUX_SESSION, instead of mirroring an ssh login. Closing the auto-attached session now ends the login rather than switching to another session.",
+              "kind": "feature"
+            },
+            {
               "text": "jc is installed from dnf (dotgibson/dotfiles-core#1208). jc converts the output of common commands (ps, df, dig, ip, ...) to JSON for jq/yq. Fedora packages it on every supported release — jc 1.26.0 on F43, F44, F45 and rawhide (F46), shipping /usr/bin/jc and pulling python3-jc — so it is one line in install/packages.txt, and the atomic edition layers it from the same list with no change. This is the OS half of a fleet ratchet: Core's core-doctor probe and PORTING-MATRIX.md row land after the OS repos install it.",
               "kind": "feature"
             },
@@ -1762,6 +1749,14 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown. xrdp is only in the AUR, so Core builds it from pinned source.",
+              "kind": "config"
+            },
+            {
+              "text": "A terminal on the desktop gets its own tmux session, through DOTFILES_TMUX_SESSION, instead of mirroring an ssh login. Closing the auto-attached session now ends the login rather than switching to another session.",
+              "kind": "feature"
+            },
             {
               "text": "jc is installed (dotgibson/dotfiles-core#1208). extra/jc converts the output of ps, ss, dig and friends to JSON (ss -tlnp | jc --ss | jq), next to gron in install/packages.txt. This is the OS-first step of the fleet ratchet: Core adds the detection line, the core-doctor data / net row and the PORTING-MATRIX row once the OS repos install it.",
               "kind": "feature"
@@ -2171,6 +2166,14 @@
       "category": "Added",
       "kind": "config",
       "text": "Nested tmux over ssh: psmux steps aside (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Every Linux box now auto-attaches tmux on an ssh login, so ssh host from a psmux pane used to mean two bars and psmux eating C-a. A pwsh ssh wrapper now puts the pane's psmux session in passthrough (prefix None, key table off, status hidden) for the length of an interactive login and restores it in finally; F12 toggles it by hand. It sends LC_DOTFILES_DEPTH=1 (new SendEnv) so the remote bar reads 󰒋 host · L2. Remote commands, -N/-f/-T/-W, redirected output, shells outside psmux and DOTFILES_TMUX_NEST=0 go straight to ssh.exe. Parity with dotgibson/dotfiles-core#1318. psmux's own auto-launch still skips ssh logins INTO Windows.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Windows Terminal shows the font the Mac shows: JetBrainsMono Nerd Font (windows-terminal/settings.json), with Ghostty's 12px padding instead of none. The default was CaskaydiaCove, copied from the Mac's Ghostty config, but the Mac was never displaying it: the quoted name matched no font there and Ghostty fell back to its built-in JetBrains Mono. JetBrainsMono-NF was already in packages/scoopfile.json. Zebar keeps CaskaydiaCove, as sketchybar does.",
       "core": false
     },
     {
@@ -4185,6 +4188,22 @@
       "repo": "dotfiles-Fedora",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "config",
+      "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "A terminal on the desktop gets its own tmux session, through DOTFILES_TMUX_SESSION, instead of mirroring an ssh login. Closing the auto-attached session now ends the login rather than switching to another session.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "feature",
       "text": "jc is installed from dnf (dotgibson/dotfiles-core#1208). jc converts the output of common commands (ps, df, dig, ip, ...) to JSON for jq/yq. Fedora packages it on every supported release — jc 1.26.0 on F43, F44, F45 and rawhide (F46), shipping /usr/bin/jc and pulling python3-jc — so it is one line in install/packages.txt, and the atomic edition layers it from the same list with no change. This is the OS half of a fleet ratchet: Core's core-doctor probe and PORTING-MATRIX.md row land after the OS repos install it.",
       "core": false
@@ -4355,6 +4374,22 @@
       "category": "Removed",
       "kind": "config",
       "text": "A stale 4.5 MB orphaned worktree copy under .claude/worktrees/, and the obsolete zsh/local.zsh ignore entry (host overrides have lived at ~/.config/zsh/99-local.zsh since v4).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown. xrdp is only in the AUR, so Core builds it from pinned source.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "A terminal on the desktop gets its own tmux session, through DOTFILES_TMUX_SESSION, instead of mirroring an ssh login. Closing the auto-attached session now ends the login rather than switching to another session.",
       "core": false
     },
     {
@@ -5071,6 +5106,24 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.22.1",
+      "date": "2026-12-25",
+      "category": "Changed",
+      "kind": "config",
+      "text": "The Linux desktop looks like the Mac's (linux-desktop/, lib/desktop-lib.sh). The terminal font is now JetBrainsMono Nerd Font at the Mac's letter and line size. The configs had copied CaskaydiaCove Nerd Font from the Mac's Ghostty config, but the Mac never showed it: the name was in single quotes, which Ghostty keeps as part of the name, so it fell back to its built-in JetBrains Mono. --desktop installs both families (pinned, SHA-256-checked); the bar keeps CaskaydiaCove, as sketchybar does. Alacritty is as see-through as Ghostty (0.75), the focused window's right edge is blue instead of purple, and the bar's logo and workspace numbers are spaced as on the Mac.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.22.0",
+      "date": "2026-12-25",
+      "category": "Added",
+      "kind": "config",
+      "text": "The Linux desktop is Core's, so every distro can have it (linux-desktop/, lib/desktop-lib.sh, blib_main in lib/bootstrap-lib.sh). i3, the three-island polybar, picom and Alacritty over RDP were built for Kali in dotfiles-Debian; the configs move here, with the bar's logo and the wallpaper picked per distro and the colours generated from theme/palette.toml. An OS repo turns it on by declaring bootstrap_desktop(), which installs its own package names: ./bootstrap.sh --desktop then also installs the CaskaydiaCove Nerd Font (pinned, SHA-256-checked), enables xrdp on systemd or OpenRC, makes an RDP login open i3 where the distro's xrdp would not, opens 3389 in firewalld, and links the configs. For a distro that packages no xrdp (Arch, Gentoo), blib_build_xrdp builds it and its Xorg driver from pinned commits. It makes the TLS certificate a package left out, and reports an xrdp that has no X server to start. A distro that ships no wallpaper gets one drawn from the palette, and one whose Xfce panel has no layout of its own gets a single menu bar, shown when the pointer touches the top edge. Without the hook the flag is unknown, exactly as before, and a headless box is untouched.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.21.0",
       "date": "2026-12-21",
       "category": "Added",
@@ -5121,69 +5174,6 @@
       "category": "Changed",
       "kind": "config",
       "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.1",
-      "date": "2026-12-14",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "A fleet with no community-maintained repo no longer stops every release fan-out (.github/workflows/sync-fanout.yml). The step that reads the # community markers from scripts/os-repos.txt ran grep under set -euo pipefail, and grep exits 1 when nothing matches: removing the last marker would have aborted the fan-out before a single repo was cloned, on every release. No match now means \"no auto-merge repos\"; only a real grep error (an unreadable list) still stops the step.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.1",
-      "date": "2026-12-14",
-      "category": "Fixed",
-      "kind": "feature",
-      "text": "Making a pane or window on your own box mid-ssh no longer needs F12 first (tmux/tmux.conf). Nested-tmux passthrough sends every key, C-a included, to the remote tmux, so a split beside the ssh meant fn+F12, split, and F12 again on the way back. While passthrough is on, C-b is now this tmux's prefix: C-b | / C-b c act here, the new pane drops passthrough by itself, and returning to the ssh pane restores it. C-b C-b sends a literal C-b through. C-a still goes to the remote box.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.1",
-      "date": "2026-12-14",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "The v7.20.0 fan-out was refused by its own audit (scripts/gen-porting-matrix.sh). dotfiles-Debian's Kali Mac-parity tier (dotgibson/dotfiles-Debian#108) now installs gping, lnav, shellcheck, shfmt and git-absorb from apt, but the package table still asserted each Kali cell as \"available, not installed\", so gen-porting-matrix --check failed and sync-fanout opened no PRs. The five cells are now derived (=).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.0",
-      "date": "2026-12-13",
-      "category": "Added",
-      "kind": "fix",
-      "text": "Nested tmux over ssh: one bar, one prefix, a depth pill (tmux/scripts/tmux-nest.sh). With tmux on every box, ssh host from a tmux pane used to mean two status bars and an outer tmux eating C-a; the workaround was to skip tmux over ssh, which threw away the live session a dropped link should leave behind. Now a zsh ssh wrapper puts the OUTER session in passthrough for the length of an interactive login (prefix None, key table off, status hidden) and restores it when ssh returns, Ctrl-C and dropped links included. F12 toggles passthrough by hand, and moving to another pane or window re-syncs it. The inner bar grows a cyan 󰒋 host · L2 pill when it runs over ssh or more than one tmux layer deep; the count travels as LC_DOTFILES_DEPTH (new SendEnv in ssh/config, accepted by the stock AcceptEnv LANG LC_* on Debian/Ubuntu/Kali/macOS). Remote commands, -N/-f/ -T/-W, non-ttys and shells outside tmux go straight to command ssh; DOTFILES_TMUX_NEST=0 turns the automatic half off. OS layers that skip tmux over ssh (dotfiles-Debian, dotfiles-Windows) can drop that skip once this release lands.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.0",
-      "date": "2026-12-13",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "Mouse scrolling and drag-to-copy in tmux (tmux/tmux.conf, tmux/tmux.reset.conf). Nested-tmux passthrough swapped the session's key table for off, which held only F12, so while ssh'd out the mouse wheel and drag were dropped unless the far side asked for the mouse: an ssh to a box without tmux could not be scrolled back or selected at all. The off table now carries tmux's own wheel/drag/click defaults. Separately, dragging a selection now copies it to the system clipboard (through clip) on release and keeps it highlighted; before, the drag only selected and the copy needed a y.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.0",
-      "date": "2026-12-13",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "Shell output vanishing from tmux scrollback (zsh/00-tools.zsh). A full-screen program that dies without restoring the terminal leaves the pane on the alternate screen, and the shell carried on there: nothing written on the alternate screen enters tmux's history, and tmux 3.8's default wheel binding hands the wheel to an alternate-screen pane instead of entering copy mode, so the output could neither be scrolled nor recovered with capture-pane. Inside tmux, every prompt now switches the pane back to the main screen first (?1047l, a no-op on a healthy pane).",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.20.0",
-      "date": "2026-12-13",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "starship: the Kali dragon no longer touches the user name. The glyph draws wider than its cell and swallowed the one space after it; [os.symbols] Kali now has two.",
       "core": true
     },
     {
