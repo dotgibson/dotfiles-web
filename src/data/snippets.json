@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "generatedFrom": {
     "clean": true,
     "repos": {
@@ -10,31 +10,31 @@
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "dd61a9d274664ddeb032c2257f1b7594a23c9c3d",
+        "commit": "ad117eb56c76fc63bb6962175be675d2fd20c6db",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "6e317ac8aac217364363d53389e689a11f4fa4b6",
+        "commit": "e7674257e01feb9f29e0eea9651907efc5d13a81",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "df429ad2a0d679cd547bbce6b510990f485a6763",
+        "commit": "6037c4c6bd7aa5446d3b2d4146dd5819b1752036",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "70bbae5730547f6e89fc65a9f6898931e7886693",
+        "commit": "85d5ef94181ca493f9105206e5f6020bf9de363c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "d171a9f461f1ba43835a06bcd0987f2058ea61bf",
+        "commit": "1dcb3fc3fd10cd27c8bf47a02de7f9bd37f829ed",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
