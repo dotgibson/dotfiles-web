@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "747664e53872cc288f85af8a8421a92b6031ca91",
+        "commit": "7fc90eafac13dd2d88d1e59ba6b241048e50f744",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "fbb90b5443c86ab113f0bf81cd09e2271f883c8c",
+        "commit": "c31048bb168a7df5f43b5b486ed8ec5662b01276",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -184,6 +184,21 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.22.1",
@@ -1985,6 +2000,10 @@
           "category": "Changed",
           "items": [
             {
+              "text": "The desktop is now Core's, the same one on every Linux distro (core/linux-desktop/, Core v7.22.1), and this repo's own desktop/ is gone. ./bootstrap.sh --desktop works as before, and now matches the Mac's terminal: JetBrains Mono at the Mac's size and spacing. The bar shows the distro's own logo, a menu bar appears at the top edge, and there is a wallpaper. This repo keeps only the package names. On a box that already runs the desktop, re-run ./bootstrap.sh --desktop right after pulling: until then its links point at the deleted folder. A plain or --links-only run repairs those links too.",
+              "kind": "config"
+            },
+            {
               "text": "tmux auto-attaches over ssh too (os/debian.zsh). The $SSH_CONNECTION skip is gone: an ssh login lands in the persistent main session, so a dropped link no longer loses your work. The skip existed to avoid nested tmux; Core now handles nesting itself (the outer tmux goes passthrough for the length of the ssh and the bar here shows 󰒋 <host> · L2, dotgibson/dotfiles-core#1318). DEBIAN_NO_TMUX / DOTFILES_NO_AUTOTMUX still opt out. Merge after the Core release carrying #1318 has synced here, or the first ssh login nests the old way.",
               "kind": "config"
             },
@@ -2160,6 +2179,14 @@
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
+      "core": true
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -4782,6 +4809,14 @@
       "category": "Added",
       "kind": "feature",
       "text": "verified_install handles all three shapes upstreams actually ship — .tar.gz, plain .gz (tree-sitter) and .zip (procs) — and takes an optional inner-binary name for assets whose executable is named differently from the command.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "The desktop is now Core's, the same one on every Linux distro (core/linux-desktop/, Core v7.22.1), and this repo's own desktop/ is gone. ./bootstrap.sh --desktop works as before, and now matches the Mac's terminal: JetBrains Mono at the Mac's size and spacing. The bar shows the distro's own logo, a menu bar appears at the top edge, and there is a wallpaper. This repo keeps only the package names. On a box that already runs the desktop, re-run ./bootstrap.sh --desktop right after pulling: until then its links point at the deleted folder. A plain or --links-only run repairs those links too.",
       "core": false
     },
     {
