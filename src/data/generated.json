@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-27",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "7fc90eafac13dd2d88d1e59ba6b241048e50f744",
+        "commit": "675fe7c69bb322109fbb5cd384801d332ad3d325",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -34,43 +34,43 @@
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "ad117eb56c76fc63bb6962175be675d2fd20c6db",
+        "commit": "43b0baca49a1f98235e762668b264a8cc70cc35c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "e7674257e01feb9f29e0eea9651907efc5d13a81",
+        "commit": "1fc75edcc524e8e48f737dff3b0ccf9799c59c8c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "c31048bb168a7df5f43b5b486ed8ec5662b01276",
+        "commit": "37eb1f793a146984ed2065f23c6a05881d895dec",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "9bbe104b940d49b94c6bd27b118aabc3c6bc5900",
+        "commit": "dac5a22254a632dac2989c21ccf29aaaed2e2a6a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "85d5ef94181ca493f9105206e5f6020bf9de363c",
+        "commit": "dd03a80cab94612f7bce71db37486dd754f89581",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "189e974dde95cec98681f2d5d08da286e9681e4c",
+        "commit": "a52cbf009674adaafec8441b49cccb8c0a7e11f6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "816c4843385f171106e62d1f19d4ee1743b3d69f",
+        "commit": "d649af7ab63344a39aee446fcbc39a6011797a7b",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -194,6 +194,28 @@
             {
               "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
               "kind": "config"
+            }
+          ]
+        },
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
+              "kind": "config"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "The Linux bar's round ends come back after a checkout moves. polybar/launch.sh skipped the font link whenever fontconfig still listed the font, and its cache goes on listing a link that is dead. It now checks where the link points.",
+              "kind": "perf"
+            },
+            {
+              "text": "Gentoo's desktop shows a Gentoo wallpaper when x11-themes/gentoo10-backgrounds is installed, instead of the drawn one.",
+              "kind": "fix"
             }
           ]
         }
@@ -1559,6 +1581,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "dotsync finds this checkout wherever it was cloned, instead of assuming ~/dotfiles-Fedora.",
+              "kind": "fix"
+            },
+            {
               "text": "The package-name gate is green on F45 again, and shfmt still lands there. Since fedora:latest became F45 (2026-10-20), tealdeer, procs and shfmt no longer resolve: the first two are orphaned (already documented), and shfmt is packaged through F44 only, with no golang-mvdan-sh in F45 or rawhide. The scheduled resolve gate has been red since 2026-11-04. The three stay in install/packages.txt for F43/F44, now marked # fallback: <how>, and the gate reads a copy without the marked names, so every other name must still resolve on the newest release. shfmt had no fallback, so an F45 box silently went without it; bootstrap.sh now go installs mvdan.cc/sh/v3/cmd/shfmt where dnf did not supply it, and the dry-run plan lists it.",
               "kind": "fix"
             },
@@ -1647,6 +1673,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "The desktop shows the Fedora release's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
+              "kind": "feature"
+            },
             {
               "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown.",
               "kind": "config"
@@ -1765,6 +1795,10 @@
           "category": "Added",
           "items": [
             {
+              "text": "The desktop shows Arch's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
+              "kind": "feature"
+            },
+            {
               "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown. xrdp is only in the AUR, so Core builds it from pinned source.",
               "kind": "config"
             },
@@ -1825,6 +1859,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "dotsync finds this checkout wherever it was cloned, instead of assuming ~/dotfiles-Arch.",
+              "kind": "fix"
+            },
             {
               "text": "The Go fallback installs Go before it uses it. On a box with no go, bootstrap's mise exec go@latest arm never fetched a toolchain: Core's mise/config.toml sets auto_install = false, and mise 2026.10.7 carries that into exec_auto_install. So the exec failed in about two seconds and every Go-installed extra was skipped. It now runs mise install go@latest first, which is a no-op once Go is present (dotgibson/dotfiles-Fedora#209 found it).",
               "kind": "config"
@@ -1930,6 +1968,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "The desktop shows Debian's own wallpaper on Debian (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
+              "kind": "feature"
+            },
             {
               "text": "yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj now install with the bootstrap, on noble, trixie and Kali alike. None of them is in any of the three archives, so they used to be \"cargo install it yourself\". bootstrap.sh now calls Core's blib_install_tool_assets, which fetches each missing one as a pinned release binary, checks its SHA-256 and copies it to ~/.local/bin. No compiling, and a tool already on PATH is left alone. DOTFILES_TOOL_ASSETS=0 turns it off. Takes effect with the first Core release that carries the helper; until then the call is skipped.",
               "kind": "feature"
@@ -2185,6 +2227,30 @@
       "category": "Added",
       "kind": "config",
       "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "perf",
+      "text": "The Linux bar's round ends come back after a checkout moves. polybar/launch.sh skipped the font link whenever fontconfig still listed the font, and its cache goes on listing a link that is dead. It now checks where the link points.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Gentoo's desktop shows a Gentoo wallpaper when x11-themes/gentoo10-backgrounds is installed, instead of the drawn one.",
       "core": true
     },
     {
@@ -4048,6 +4114,14 @@
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
+      "text": "dotsync finds this checkout wherever it was cloned, instead of assuming ~/dotfiles-Fedora.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
       "text": "The package-name gate is green on F45 again, and shfmt still lands there. Since fedora:latest became F45 (2026-10-20), tealdeer, procs and shfmt no longer resolve: the first two are orphaned (already documented), and shfmt is packaged through F44 only, with no golang-mvdan-sh in F45 or rawhide. The scheduled resolve gate has been red since 2026-11-04. The three stay in install/packages.txt for F43/F44, now marked # fallback: <how>, and the gate reads a copy without the marked names, so every other name must still resolve on the newest release. shfmt had no fallback, so an F45 box silently went without it; bootstrap.sh now go installs mvdan.cc/sh/v3/cmd/shfmt where dnf did not supply it, and the dry-run plan lists it.",
       "core": false
     },
@@ -4209,6 +4283,14 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "install/packages.txt dates the wget virtualisation to F40, not F42. Fedora's Wget2asWget change targeted Fedora Linux 40 — the note was two releases late. The rest of it (no package literally named wget, default provider wget2-wget, pin wget1-wget for classic semantics) was already correct.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "The desktop shows the Fedora release's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
       "core": false
     },
     {
@@ -4407,6 +4489,14 @@
       "repo": "dotfiles-Arch",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "feature",
+      "text": "The desktop shows Arch's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "config",
       "text": "./bootstrap.sh --desktop installs the i3 desktop, reached over RDP (install/desktop-packages.txt, bootstrap_desktop()). The configs, the bar's font and the services are Core's (core/linux-desktop/), so this needs the Core release that ships them; before it, the flag is unknown. xrdp is only in the AUR, so Core builds it from pinned source.",
       "core": false
@@ -4513,6 +4603,14 @@
       "category": "Added",
       "kind": "security",
       "text": "CODEOWNERS, pull_request_template.md, SECURITY.md, and this file.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "dotsync finds this checkout wherever it was cloned, instead of assuming ~/dotfiles-Arch.",
       "core": false
     },
     {
@@ -4681,6 +4779,14 @@
       "category": "Security",
       "kind": "security",
       "text": "starship now has a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3, High). On 1.10.0 through 1.27.0 the prompt's rust module runs a path read from a repo's rust-toolchain file, so cloning a hostile repo and cd-ing into it runs its code — and Core's prompt enables that module. The pinned STARSHIP_VERSION moves 1.26.0 → 1.28.0, and the Kali line in install/packages.txt carries min:1.28.0, so a Kali box whose apt build is older (1.27.0 today) gets the pinned release instead and is told to purge the apt copy.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "The desktop shows Debian's own wallpaper on Debian (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
       "core": false
     },
     {
