@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-28",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "675fe7c69bb322109fbb5cd384801d332ad3d325",
+        "commit": "ee951448d5e3b13ee7ac8673000530c908a78ef8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -16,7 +16,7 @@
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "8093c7da07f5cc94d077ce5a840d175fc4c4c199",
+        "commit": "aae05296c12368f3075577267e2fce14bddcba2d",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,13 +46,13 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "37eb1f793a146984ed2065f23c6a05881d895dec",
+        "commit": "4c2e5e0bcdc254d97e764ce9c47bda5c4f6245f5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "dac5a22254a632dac2989c21ccf29aaaed2e2a6a",
+        "commit": "3c571c37c28ffe545ea10ce2661bf2cc555547fd",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -154,10 +154,10 @@
   "core": {
     "version": "7.22.1",
     "sourcedModules": 14,
-    "zshLoc": 7674,
+    "zshLoc": 7720,
     "gitAliases": 57,
     "pinnedPlugins": 8,
-    "completions": 30
+    "completions": 31
   },
   "packages": {
     "dotfiles-MacBook": 77,
@@ -194,12 +194,24 @@
             {
               "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
               "kind": "config"
+            },
+            {
+              "text": "CI restarts itself when GitHub has no Mac free (.github/workflows/rerun-unassigned.yml, scripts/rerun-unassigned.sh). audit (macos-latest) is a required check, and a shortage of Mac runners cancelled it before a step had run, which blocked the merge until someone restarted it by hand. Only that case is retried, up to eight attempts; a real failure, a timeout or a run a newer push replaced is left alone.",
+              "kind": "feature"
+            },
+            {
+              "text": "keep [name] starts or rejoins a tmux session that survives a dropped ssh connection (zsh/30-functions.zsh). Run it on the server, before the long job. Closing it or detaching from it ends the login too. An ssh login says so in one line when a session is still running, and Tab after keep lists them.",
+              "kind": "feature"
             }
           ]
         },
         {
           "category": "Changed",
           "items": [
+            {
+              "text": "During ssh, the tmux on your own machine stays in charge (tmux/tmux.conf, tmux/scripts/tmux-nest.sh, zsh/30-functions.zsh). Its bar no longer disappears, C-a is always its prefix, so new panes and windows open locally, and the bar names the server the active pane is on. An ssh login is now a plain shell: no tmux starts there, so there is no session restore to wait for and one exit leaves. DOTFILES_SSH_TMUX=1 in a server's ~/.zshenv brings the auto-attach back there. A tmux inside another one (keep) uses C-b and shows its bar once it has a second window. This replaces v7.20's hand-over, which hid the local bar and gave up its keys for every ssh; F12 still does that by hand, bar included.",
+              "kind": "feature"
+            },
             {
               "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
               "kind": "config"
@@ -210,11 +222,19 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "tmux older than 3.7 no longer opens with unknown command: new-pane (tmux/tmux.reset.conf). The check for floating panes passed on every version.",
+              "kind": "feature"
+            },
+            {
               "text": "The Linux bar's round ends come back after a checkout moves. polybar/launch.sh skipped the font link whenever fontconfig still listed the font, and its cache goes on listing a link that is dead. It now checks where the link points.",
               "kind": "perf"
             },
             {
               "text": "Gentoo's desktop shows a Gentoo wallpaper when x11-themes/gentoo10-backgrounds is installed, instead of the drawn one.",
+              "kind": "fix"
+            },
+            {
+              "text": "bootstrap.sh no longer asks for a password when sudo doesn't need one. At a terminal it always ran sudo -v, which prompts if any matching rule wants a password, even beside a password-free one. On openSUSE that prompt is for root's password. It now asks only when sudo really needs an answer.",
               "kind": "fix"
             }
           ]
@@ -304,17 +324,12 @@
       "version": "Unreleased",
       "groups": [
         {
-          "category": "Added",
-          "items": [
-            {
-              "text": "Nested tmux over ssh: psmux steps aside (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Every Linux box now auto-attaches tmux on an ssh login, so ssh host from a psmux pane used to mean two bars and psmux eating C-a. A pwsh ssh wrapper now puts the pane's psmux session in passthrough (prefix None, key table off, status hidden) for the length of an interactive login and restores it in finally; F12 toggles it by hand. It sends LC_DOTFILES_DEPTH=1 (new SendEnv) so the remote bar reads 󰒋 host · L2. Remote commands, -N/-f/-T/-W, redirected output, shells outside psmux and DOTFILES_TMUX_NEST=0 go straight to ssh.exe. Parity with dotgibson/dotfiles-core#1318. psmux's own auto-launch still skips ssh logins INTO Windows.",
-              "kind": "config"
-            }
-          ]
-        },
-        {
           "category": "Changed",
           "items": [
+            {
+              "text": "During ssh, psmux stays in charge (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Its bar no longer disappears and C-a stays its prefix, so new panes and windows open on Windows, not on the server. This replaces the unreleased hand-over that hid the bar for every ssh login (dotgibson/dotfiles-core#1318). The pwsh ssh wrapper now only sends LC_DOTFILES_DEPTH=1, so a tmux kept on the server uses C-b. F12 still hands every key to the server by hand. psmux's own auto-launch skips ssh logins INTO Windows.",
+              "kind": "config"
+            },
             {
               "text": "Windows Terminal shows the font the Mac shows: JetBrainsMono Nerd Font (windows-terminal/settings.json), with Ghostty's 12px padding instead of none. The default was CaskaydiaCove, copied from the Mac's Ghostty config, but the Mac was never displaying it: the quoted name matched no font there and Ghostty fell back to its built-in JetBrains Mono. JetBrainsMono-NF was already in packages/scoopfile.json. Zebar keeps CaskaydiaCove, as sketchybar does.",
               "kind": "config"
@@ -2232,9 +2247,41 @@
     {
       "repo": "dotfiles-core",
       "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "CI restarts itself when GitHub has no Mac free (.github/workflows/rerun-unassigned.yml, scripts/rerun-unassigned.sh). audit (macos-latest) is a required check, and a shortage of Mac runners cancelled it before a step had run, which blocked the merge until someone restarted it by hand. Only that case is retried, up to eight attempts; a real failure, a timeout or a run a newer push replaced is left alone.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "keep [name] starts or rejoins a tmux session that survives a dropped ssh connection (zsh/30-functions.zsh). Run it on the server, before the long job. Closing it or detaching from it ends the login too. An ssh login says so in one line when a session is still running, and Tab after keep lists them.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "feature",
+      "text": "During ssh, the tmux on your own machine stays in charge (tmux/tmux.conf, tmux/scripts/tmux-nest.sh, zsh/30-functions.zsh). Its bar no longer disappears, C-a is always its prefix, so new panes and windows open locally, and the bar names the server the active pane is on. An ssh login is now a plain shell: no tmux starts there, so there is no session restore to wait for and one exit leaves. DOTFILES_SSH_TMUX=1 in a server's ~/.zshenv brings the auto-attach back there. A tmux inside another one (keep) uses C-b and shows its bar once it has a second window. This replaces v7.20's hand-over, which hid the local bar and gave up its keys for every ssh; F12 still does that by hand, bar included.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
       "category": "Changed",
       "kind": "config",
       "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "tmux older than 3.7 no longer opens with unknown command: new-pane (tmux/tmux.reset.conf). The check for floating panes passed on every version.",
       "core": true
     },
     {
@@ -2254,11 +2301,19 @@
       "core": true
     },
     {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "bootstrap.sh no longer asks for a password when sudo doesn't need one. At a terminal it always ran sudo -v, which prompts if any matching rule wants a password, even beside a password-free one. On openSUSE that prompt is for root's password. It now asks only when sudo really needs an answer.",
+      "core": true
+    },
+    {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
-      "category": "Added",
+      "category": "Changed",
       "kind": "config",
-      "text": "Nested tmux over ssh: psmux steps aside (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Every Linux box now auto-attaches tmux on an ssh login, so ssh host from a psmux pane used to mean two bars and psmux eating C-a. A pwsh ssh wrapper now puts the pane's psmux session in passthrough (prefix None, key table off, status hidden) for the length of an interactive login and restores it in finally; F12 toggles it by hand. It sends LC_DOTFILES_DEPTH=1 (new SendEnv) so the remote bar reads 󰒋 host · L2. Remote commands, -N/-f/-T/-W, redirected output, shells outside psmux and DOTFILES_TMUX_NEST=0 go straight to ssh.exe. Parity with dotgibson/dotfiles-core#1318. psmux's own auto-launch still skips ssh logins INTO Windows.",
+      "text": "During ssh, psmux stays in charge (powershell/os/30-windows.ps1, psmux/psmux.conf, ssh/config). Its bar no longer disappears and C-a stays its prefix, so new panes and windows open on Windows, not on the server. This replaces the unreleased hand-over that hid the bar for every ssh login (dotgibson/dotfiles-core#1318). The pwsh ssh wrapper now only sends LC_DOTFILES_DEPTH=1, so a tmux kept on the server uses C-b. F12 still hands every key to the server by hand. psmux's own auto-launch skips ssh logins INTO Windows.",
       "core": false
     },
     {
