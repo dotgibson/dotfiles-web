@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "ee951448d5e3b13ee7ac8673000530c908a78ef8",
+        "commit": "496d06cd83ef7495ca1e6b56dbdc8cb2dc7dd280",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -40,13 +40,13 @@
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "1fc75edcc524e8e48f737dff3b0ccf9799c59c8c",
+        "commit": "9b117de1932e3cd281202811fb437e739cd6eeab",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "4c2e5e0bcdc254d97e764ce9c47bda5c4f6245f5",
+        "commit": "a1825550d1dc3ee1a72e915308154bbe4487a8e9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -162,7 +162,7 @@
   "packages": {
     "dotfiles-MacBook": 77,
     "dotfiles-Fedora": 46,
-    "dotfiles-Arch": 50,
+    "dotfiles-Arch": 61,
     "dotfiles-Debian": 60,
     "dotfiles-openSUSE": 58,
     "dotfiles-Alpine": 74,
@@ -209,6 +209,10 @@
           "category": "Changed",
           "items": [
             {
+              "text": "PORTING-MATRIX.md says Arch installs every tool core-doctor checks for. Its ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb cells are now read from dotfiles-Arch's package list, and viddy, carapace and op are pinned downloads there instead of a paru -S hint.",
+              "kind": "config"
+            },
+            {
               "text": "During ssh, the tmux on your own machine stays in charge (tmux/tmux.conf, tmux/scripts/tmux-nest.sh, zsh/30-functions.zsh). Its bar no longer disappears, C-a is always its prefix, so new panes and windows open locally, and the bar names the server the active pane is on. An ssh login is now a plain shell: no tmux starts there, so there is no session restore to wait for and one exit leaves. DOTFILES_SSH_TMUX=1 in a server's ~/.zshenv brings the auto-attach back there. A tmux inside another one (keep) uses C-b and shows its bar once it has a second window. This replaces v7.20's hand-over, which hid the local bar and gave up its keys for every ssh; F12 still does that by hand, bar included.",
               "kind": "feature"
             },
@@ -221,6 +225,14 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "maint-run no longer compiles ruby on Alpine. A runtime the box builds from source (ruby.compile = true) is now left out of the daily upgrade, and the run says when an update is waiting. One ruby patch release had held it for 20 minutes with nothing on screen.",
+              "kind": "fix"
+            },
+            {
+              "text": "maint-run no longer installs runtimes you never asked for. A bare mise upgrade installs every missing tool the config declares. The run now upgrades only what is already installed; mise install is still how you add one.",
+              "kind": "config"
+            },
             {
               "text": "tmux older than 3.7 no longer opens with unknown command: new-pane (tmux/tmux.reset.conf). The check for floating panes passed on every version.",
               "kind": "feature"
@@ -1810,6 +1822,14 @@
           "category": "Added",
           "items": [
             {
+              "text": "A full bootstrap now installs every tool core-doctor checks for. viddy, carapace and op used to be a printed paru -S … hint. They are now SHA-256-checked downloads into ~/.local/bin (viddy from Core's table, the other two from the new install/tool-assets.tsv), skipped when already on PATH. ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb come from pacman, and os/arch.capabilities declares TOOLS_OPTIN=none, so a missing one shows as ✗.",
+              "kind": "feature"
+            },
+            {
+              "text": "unzip and luacheck, for the editor. Without unzip, Mason could not install clangd, stylua, terraform-ls, tflint or kotlin-language-server.",
+              "kind": "feature"
+            },
+            {
               "text": "The desktop shows Arch's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
               "kind": "feature"
             },
@@ -1983,6 +2003,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "A bootable image of the whole setup (image/build.sh): Debian 13 with bootstrap.sh --desktop already run, that starts from a USB stick or in a virtual machine and can be installed from there. For trying on your own machines; nothing is published. Remote desktop is left out of it on purpose. See image/README.md.",
+              "kind": "feature"
+            },
             {
               "text": "The desktop shows Debian's own wallpaper on Debian (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
               "kind": "feature"
@@ -2264,6 +2288,14 @@
       "repo": "dotfiles-core",
       "version": "Unreleased",
       "category": "Changed",
+      "kind": "config",
+      "text": "PORTING-MATRIX.md says Arch installs every tool core-doctor checks for. Its ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb cells are now read from dotfiles-Arch's package list, and viddy, carapace and op are pinned downloads there instead of a paru -S hint.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
       "kind": "feature",
       "text": "During ssh, the tmux on your own machine stays in charge (tmux/tmux.conf, tmux/scripts/tmux-nest.sh, zsh/30-functions.zsh). Its bar no longer disappears, C-a is always its prefix, so new panes and windows open locally, and the bar names the server the active pane is on. An ssh login is now a plain shell: no tmux starts there, so there is no session restore to wait for and one exit leaves. DOTFILES_SSH_TMUX=1 in a server's ~/.zshenv brings the auto-attach back there. A tmux inside another one (keep) uses C-b and shows its bar once it has a second window. This replaces v7.20's hand-over, which hid the local bar and gave up its keys for every ssh; F12 still does that by hand, bar included.",
       "core": true
@@ -2274,6 +2306,22 @@
       "category": "Changed",
       "kind": "config",
       "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "maint-run no longer compiles ruby on Alpine. A runtime the box builds from source (ruby.compile = true) is now left out of the daily upgrade, and the run says when an update is waiting. One ruby patch release had held it for 20 minutes with nothing on screen.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "maint-run no longer installs runtimes you never asked for. A bare mise upgrade installs every missing tool the config declares. The run now upgrades only what is already installed; mise install is still how you add one.",
       "core": true
     },
     {
@@ -4545,6 +4593,22 @@
       "version": "Unreleased",
       "category": "Added",
       "kind": "feature",
+      "text": "A full bootstrap now installs every tool core-doctor checks for. viddy, carapace and op used to be a printed paru -S … hint. They are now SHA-256-checked downloads into ~/.local/bin (viddy from Core's table, the other two from the new install/tool-assets.tsv), skipped when already on PATH. ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb come from pacman, and os/arch.capabilities declares TOOLS_OPTIN=none, so a missing one shows as ✗.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "unzip and luacheck, for the editor. Without unzip, Mason could not install clangd, stylua, terraform-ls, tflint or kotlin-language-server.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
       "text": "The desktop shows Arch's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
       "core": false
     },
@@ -4834,6 +4898,14 @@
       "category": "Security",
       "kind": "security",
       "text": "starship now has a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3, High). On 1.10.0 through 1.27.0 the prompt's rust module runs a path read from a repo's rust-toolchain file, so cloning a hostile repo and cd-ing into it runs its code — and Core's prompt enables that module. The pinned STARSHIP_VERSION moves 1.26.0 → 1.28.0, and the Kali line in install/packages.txt carries min:1.28.0, so a Kali box whose apt build is older (1.27.0 today) gets the pinned release instead and is told to purge the apt copy.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "A bootable image of the whole setup (image/build.sh): Debian 13 with bootstrap.sh --desktop already run, that starts from a USB stick or in a virtual machine and can be installed from there. For trying on your own machines; nothing is published. Remote desktop is left out of it on purpose. See image/README.md.",
       "core": false
     },
     {
