@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "a678bf41c12dc686b8e309509100376bb110e616",
+        "commit": "0bcd7771a462062a371e80d6629713227e86f11d",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.22.1",
+    "current": "v7.23.0",
     "channels": [
+      "v7.23.0",
       "v7.22.1",
       "v7.22.0",
-      "v7.21.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.22.1",
+    "coreVersion": "7.23.0",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.22.1",
         "carried": "7.22.1",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.22.1",
+    "version": "7.23.0",
     "sourcedModules": 14,
     "zshLoc": 7720,
     "gitAliases": 57,
@@ -186,7 +186,8 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
-      "version": "Unreleased",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
       "groups": [
         {
           "category": "Added",
@@ -283,52 +284,6 @@
           "items": [
             {
               "text": "The Linux desktop is Core's, so every distro can have it (linux-desktop/, lib/desktop-lib.sh, blib_main in lib/bootstrap-lib.sh). i3, the three-island polybar, picom and Alacritty over RDP were built for Kali in dotfiles-Debian; the configs move here, with the bar's logo and the wallpaper picked per distro and the colours generated from theme/palette.toml. An OS repo turns it on by declaring bootstrap_desktop(), which installs its own package names: ./bootstrap.sh --desktop then also installs the CaskaydiaCove Nerd Font (pinned, SHA-256-checked), enables xrdp on systemd or OpenRC, makes an RDP login open i3 where the distro's xrdp would not, opens 3389 in firewalld, and links the configs. For a distro that packages no xrdp (Arch, Gentoo), blib_build_xrdp builds it and its Xorg driver from pinned commits. It makes the TLS certificate a package left out, and reports an xrdp that has no X server to start. A distro that ships no wallpaper gets one drawn from the palette, and one whose Xfce panel has no layout of its own gets a single menu bar, shown when the pointer touches the top edge. Without the hook the flag is unknown, exactly as before, and a headless box is untouched.",
-              "kind": "config"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "groups": [
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
-              "kind": "feature"
-            },
-            {
-              "text": "Ansible in the global mise tools (mise/config.toml). ansible = \"latest\" installs the full community package into its own venv, so ansible-playbook, ansible-galaxy and ansible-vault are on PATH after mise install. It uses mise's registry short name on purpose: that entry exposes the ansible-core commands, which an explicit pipx:ansible would not. Installs through uv, which every OS layer already ships. A new box gets it from bootstrap. An already-provisioned box keeps its own ~/.config/mise/config.toml (a copy, never overwritten; bootstrap only reports the drift), so run mise use -g ansible there.",
-              "kind": "config"
-            }
-          ]
-        },
-        {
-          "category": "Fixed",
-          "items": [
-            {
-              "text": "lazygit no longer edits the vendored core/ copy on first launch. lazygit 0.66+ migrates the deprecated gui.branchColors key and writes ~/.config/lazygit/config.yml back — a symlink into core/lazygit/config.yml — so a box read as TAMPERED and its next sync stalled. The branch colours now sit at gui.theme.branchColorPatterns, the form lazygit itself writes, so there is nothing left for it to migrate. lazygit older than 0.66 ignores that key and simply shows main/master uncoloured.",
-              "kind": "config"
-            }
-          ]
-        },
-        {
-          "category": "Changed",
-          "items": [
-            {
-              "text": "The atuin daemon guard version-gates itself off on atuin ≥ 18.28.0 (zsh/00-tools.zsh, zsh/30-functions.zsh, atuin/config.toml). The guard works around atuin silently discarding history when the daemon is enabled but unreachable — a premise the atuin-guard-verify dispatch measured GONE at 18.28.0 (dotgibson/dotfiles-core#1326): atuin now writes the row locally and warns on stderr. On an atuin at or above the fix the guard reads the version once (cached), unhooks, and leaves the daemon setting untouched, since its degrade (ATUIN_DAEMON__ENABLED=false) would otherwise delete the autostart launcher Alpine and macOS depend on. Below 18.28.0 it behaves exactly as before; the 18.24–18.27 gap is unmeasured, so the gate is conservative and keeps the guard active there. core-doctor reports the stood-down state and version. The anchor recording the last version the discard premise HELD at (18.23.0) is unchanged; a new boundary (_CORE_ATUIN_DISCARD_FIXED_AT) drives the gate.",
-              "kind": "perf"
-            },
-            {
-              "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
-              "kind": "security"
-            },
-            {
-              "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
               "kind": "config"
             }
           ]
@@ -2264,110 +2219,6 @@
     }
   ],
   "feed": [
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "config",
-      "text": "The Linux desktop can show the dotgibson mark in the bar, and open Ghostty without a graphics card (linux-desktop/i3/display-setup, linux-desktop/i3/term). dotgibson in ~/.config/dotfiles/desktop-logo puts the mark, gradient ring included, where the distro's logo is; ghostty or alacritty in ~/.config/dotfiles/desktop-terminal picks the terminal instead of the OpenGL check. Both are off by default; dotfiles-Debian's bootable image is what they are for.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "config",
-      "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "feature",
-      "text": "CI restarts itself when GitHub has no Mac free (.github/workflows/rerun-unassigned.yml, scripts/rerun-unassigned.sh). audit (macos-latest) is a required check, and a shortage of Mac runners cancelled it before a step had run, which blocked the merge until someone restarted it by hand. Only that case is retried, up to eight attempts; a real failure, a timeout or a run a newer push replaced is left alone.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "feature",
-      "text": "keep [name] starts or rejoins a tmux session that survives a dropped ssh connection (zsh/30-functions.zsh). Run it on the server, before the long job. Closing it or detaching from it ends the login too. An ssh login says so in one line when a session is still running, and Tab after keep lists them.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "PORTING-MATRIX.md says Arch installs every tool core-doctor checks for. Its ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb cells are now read from dotfiles-Arch's package list, and viddy, carapace and op are pinned downloads there instead of a paru -S hint.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "feature",
-      "text": "During ssh, the tmux on your own machine stays in charge (tmux/tmux.conf, tmux/scripts/tmux-nest.sh, zsh/30-functions.zsh). Its bar no longer disappears, C-a is always its prefix, so new panes and windows open locally, and the bar names the server the active pane is on. An ssh login is now a plain shell: no tmux starts there, so there is no session restore to wait for and one exit leaves. DOTFILES_SSH_TMUX=1 in a server's ~/.zshenv brings the auto-attach back there. A tmux inside another one (keep) uses C-b and shows its bar once it has a second window. This replaces v7.20's hand-over, which hid the local bar and gave up its keys for every ssh; F12 still does that by hand, bar included.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Changed",
-      "kind": "config",
-      "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "maint-run no longer compiles ruby on Alpine. A runtime the box builds from source (ruby.compile = true) is now left out of the daily upgrade, and the run says when an update is waiting. One ruby patch release had held it for 20 minutes with nothing on screen.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "maint-run no longer installs runtimes you never asked for. A bare mise upgrade installs every missing tool the config declares. The run now upgrades only what is already installed; mise install is still how you add one.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "feature",
-      "text": "tmux older than 3.7 no longer opens with unknown command: new-pane (tmux/tmux.reset.conf). The check for floating panes passed on every version.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "perf",
-      "text": "The Linux bar's round ends come back after a checkout moves. polybar/launch.sh skipped the font link whenever fontconfig still listed the font, and its cache goes on listing a link that is dead. It now checks where the link points.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "Gentoo's desktop shows a Gentoo wallpaper when x11-themes/gentoo10-backgrounds is installed, instead of the drawn one.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "bootstrap.sh no longer asks for a password when sudo doesn't need one. At a terminal it always ran sudo -v, which prompts if any matching rule wants a password, even beside a password-free one. On openSUSE that prompt is for root's password. It now asks only when sudo really needs an answer.",
-      "core": true
-    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -5386,6 +5237,123 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Added",
+      "kind": "config",
+      "text": "The Linux desktop can show the dotgibson mark in the bar, and open Ghostty without a graphics card (linux-desktop/i3/display-setup, linux-desktop/i3/term). dotgibson in ~/.config/dotfiles/desktop-logo puts the mark, gradient ring included, where the distro's logo is; ghostty or alacritty in ~/.config/dotfiles/desktop-terminal picks the terminal instead of the OpenGL check. Both are off by default; dotfiles-Debian's bootable image is what they are for.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Added",
+      "kind": "config",
+      "text": "make test-vm puts a release or a branch on a test VM (scripts/test-vm.sh), for the distros nobody has a physical machine for. try fedora v7.22.1 installs that release and its desktop, --core <branch> tests Core before it is released, --reset first rolls the Proxmox VM back to its ready snapshot, and save makes that snapshot. The VMs are listed in ~/.config/dotfiles/test-vms, not in the repo, and a reset is refused unless Proxmox's own name for the VM id matches.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Added",
+      "kind": "feature",
+      "text": "CI restarts itself when GitHub has no Mac free (.github/workflows/rerun-unassigned.yml, scripts/rerun-unassigned.sh). audit (macos-latest) is a required check, and a shortage of Mac runners cancelled it before a step had run, which blocked the merge until someone restarted it by hand. Only that case is retried, up to eight attempts; a real failure, a timeout or a run a newer push replaced is left alone.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Added",
+      "kind": "feature",
+      "text": "keep [name] starts or rejoins a tmux session that survives a dropped ssh connection (zsh/30-functions.zsh). Run it on the server, before the long job. Closing it or detaching from it ends the login too. An ssh login says so in one line when a session is still running, and Tab after keep lists them.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Changed",
+      "kind": "config",
+      "text": "PORTING-MATRIX.md says Arch installs every tool core-doctor checks for. Its ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb cells are now read from dotfiles-Arch's package list, and viddy, carapace and op are pinned downloads there instead of a paru -S hint.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Changed",
+      "kind": "feature",
+      "text": "During ssh, the tmux on your own machine stays in charge (tmux/tmux.conf, tmux/scripts/tmux-nest.sh, zsh/30-functions.zsh). Its bar no longer disappears, C-a is always its prefix, so new panes and windows open locally, and the bar names the server the active pane is on. An ssh login is now a plain shell: no tmux starts there, so there is no session restore to wait for and one exit leaves. DOTFILES_SSH_TMUX=1 in a server's ~/.zshenv brings the auto-attach back there. A tmux inside another one (keep) uses C-b and shows its bar once it has a second window. This replaces v7.20's hand-over, which hid the local bar and gave up its keys for every ssh; F12 still does that by hand, bar included.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Changed",
+      "kind": "config",
+      "text": "scripts/test-vm.sh keeps the repo in ~/code/dotgibson/ on the VM, as on the other machines, instead of the home folder.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "maint-run no longer compiles ruby on Alpine. A runtime the box builds from source (ruby.compile = true) is now left out of the daily upgrade, and the run says when an update is waiting. One ruby patch release had held it for 20 minutes with nothing on screen.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "maint-run no longer installs runtimes you never asked for. A bare mise upgrade installs every missing tool the config declares. The run now upgrades only what is already installed; mise install is still how you add one.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "tmux older than 3.7 no longer opens with unknown command: new-pane (tmux/tmux.reset.conf). The check for floating panes passed on every version.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "perf",
+      "text": "The Linux bar's round ends come back after a checkout moves. polybar/launch.sh skipped the font link whenever fontconfig still listed the font, and its cache goes on listing a link that is dead. It now checks where the link points.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Gentoo's desktop shows a Gentoo wallpaper when x11-themes/gentoo10-backgrounds is installed, instead of the drawn one.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "bootstrap.sh no longer asks for a password when sudo doesn't need one. At a terminal it always ran sudo -v, which prompts if any matching rule wants a password, even beside a password-free one. On openSUSE that prompt is for root's password. It now asks only when sudo really needs an answer.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.22.1",
       "date": "2026-12-25",
       "category": "Changed",
@@ -5400,60 +5368,6 @@
       "category": "Added",
       "kind": "config",
       "text": "The Linux desktop is Core's, so every distro can have it (linux-desktop/, lib/desktop-lib.sh, blib_main in lib/bootstrap-lib.sh). i3, the three-island polybar, picom and Alacritty over RDP were built for Kali in dotfiles-Debian; the configs move here, with the bar's logo and the wallpaper picked per distro and the colours generated from theme/palette.toml. An OS repo turns it on by declaring bootstrap_desktop(), which installs its own package names: ./bootstrap.sh --desktop then also installs the CaskaydiaCove Nerd Font (pinned, SHA-256-checked), enables xrdp on systemd or OpenRC, makes an RDP login open i3 where the distro's xrdp would not, opens 3389 in firewalld, and links the configs. For a distro that packages no xrdp (Arch, Gentoo), blib_build_xrdp builds it and its Xorg driver from pinned commits. It makes the TLS certificate a package left out, and reports an xrdp that has no X server to start. A distro that ships no wallpaper gets one drawn from the palette, and one whose Xfce panel has no layout of its own gets a single menu bar, shown when the pointer touches the top edge. Without the hook the flag is unknown, exactly as before, and a headless box is untouched.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "category": "Added",
-      "kind": "feature",
-      "text": "Core tools without compiling, on any Linux distro (lib/tool-assets.tsv, blib_install_tool_assets in lib/bootstrap-lib.sh). yazi, viddy, ouch, jnv, ast-grep, hyperfine, watchexec and jj are probed by Core but not packaged everywhere: Kali has none of them, Fedora and Gentoo only hyperfine. An OS repo can now call blib_install_tool_assets after its own package install, and each tool that is still missing is fetched as a pinned release binary, checked against its SHA-256 and copied to ~/.local/bin. A tool already on PATH is skipped, so the package manager always wins. A checksum mismatch installs nothing. x86_64 and aarch64 are pinned; a glibc-only build is skipped on a musl box. DOTFILES_TOOL_ASSETS=0 turns it off, and make update-tool-assets refreshes the hashes after a version bump.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "category": "Added",
-      "kind": "config",
-      "text": "Ansible in the global mise tools (mise/config.toml). ansible = \"latest\" installs the full community package into its own venv, so ansible-playbook, ansible-galaxy and ansible-vault are on PATH after mise install. It uses mise's registry short name on purpose: that entry exposes the ansible-core commands, which an explicit pipx:ansible would not. Installs through uv, which every OS layer already ships. A new box gets it from bootstrap. An already-provisioned box keeps its own ~/.config/mise/config.toml (a copy, never overwritten; bootstrap only reports the drift), so run mise use -g ansible there.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "category": "Fixed",
-      "kind": "config",
-      "text": "lazygit no longer edits the vendored core/ copy on first launch. lazygit 0.66+ migrates the deprecated gui.branchColors key and writes ~/.config/lazygit/config.yml back — a symlink into core/lazygit/config.yml — so a box read as TAMPERED and its next sync stalled. The branch colours now sit at gui.theme.branchColorPatterns, the form lazygit itself writes, so there is nothing left for it to migrate. lazygit older than 0.66 ignores that key and simply shows main/master uncoloured.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "category": "Changed",
-      "kind": "perf",
-      "text": "The atuin daemon guard version-gates itself off on atuin ≥ 18.28.0 (zsh/00-tools.zsh, zsh/30-functions.zsh, atuin/config.toml). The guard works around atuin silently discarding history when the daemon is enabled but unreachable — a premise the atuin-guard-verify dispatch measured GONE at 18.28.0 (dotgibson/dotfiles-core#1326): atuin now writes the row locally and warns on stderr. On an atuin at or above the fix the guard reads the version once (cached), unhooks, and leaves the daemon setting untouched, since its degrade (ATUIN_DAEMON__ENABLED=false) would otherwise delete the autostart launcher Alpine and macOS depend on. Below 18.28.0 it behaves exactly as before; the 18.24–18.27 gap is unmeasured, so the gate is conservative and keeps the guard active there. core-doctor reports the stood-down state and version. The anchor recording the last version the discard premise HELD at (18.23.0) is unchanged; a new boundary (_CORE_ATUIN_DISCARD_FIXED_AT) drives the gate.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "category": "Changed",
-      "kind": "security",
-      "text": "Core releases have a weekly ceiling and four out-of-band triggers (RELEASE-STRATEGY.md §2). Routine content batches into at most one release a week, cut after Monday's freshness PR; a security fix, a regression on a real box, a dead fan-out or a sync PR held red by a Core defect ships the same day as a patch. Changes that vendor nothing out never justify a release on their own. A new subsection says how a release reaches the two upkeep tiers: four hand-merged repos behind the canary, six community repos that auto-merge and are not, and dotfiles-Windows in neither. The stale \"every 1–2 days\" measurement is replaced with the pace the tags actually show.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.21.0",
-      "date": "2026-12-21",
-      "category": "Changed",
-      "kind": "config",
-      "text": "Community-maintained repos take Core releases by auto-merge (sync-fanout.yml, scripts/os-repos.txt). A trailing # community marker in the fleet list now marks dotfiles-Arch, -Fedora, -NixOS, -Alpine, -Gentoo and -openSUSE. Their sync PR is set to auto-merge (squash) and lands once that repo's required checks pass; MacBook, Debian and the role repos still merge by hand, canary first. Every reader of the list now strips a trailing comment with the whitespace before it, and freshness.yml's clone loop, which only skipped whole-line comments, strips trailing ones too.",
       "core": true
     },
     {
