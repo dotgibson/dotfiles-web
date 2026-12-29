@@ -4,13 +4,13 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "84a09f26b2df0bad06b9a0c941411cc1957520f5",
+        "commit": "6c20d52afe058956c4e6d5ab14be7b86f8d7e188",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "b596ae00fcb6499ecbe2788e5190cb36e8ee1be6",
+        "commit": "e57e7cce744c1a86453ad70f1c09821335e19c4c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,55 +22,55 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "3981eaf62df9f0d15780cb5d34101dae58ac6edf",
+        "commit": "ebcb076cbd2f65f3df7225c5ee7637d637edf3e5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "d85b6f0d2f69f52b9382fba59af317f4cae5afd0",
+        "commit": "261cb9f2c24ed29332773aae3f615c44158e260e",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "9dbc2c5b5c07f7df1e07a2766223b5e9439fe7c3",
+        "commit": "e3bbfc834d53ea4d9a51fa594f7b6b75dbd15cc3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "20e29272b3c40676fc666e5a7c78d80b394e0cc3",
+        "commit": "d69977ddbb0241e9aa79d252cb6b2612241cecfa",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "f94a3cff56cddf4be0be4866ddc8320a76d95237",
+        "commit": "15196aea159333b1aebb544d97bd7d253ad5d0ad",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "dbbf51efbab39d9c78ba780ece75bbad18485c77",
+        "commit": "7a7a1a8ff3f19f701540b6243bb6af6fc0b9442e",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "2b540d08d11b21d34d9b039af9b4c16b1ba00710",
+        "commit": "8b27a95381aa13e696a9356bcdc897bd89435b4e",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "7a2846947326dd2fd99b53524e27ca2c02d6b696",
+        "commit": "80745a2d8668a8378e3f565c50af77d9b52420db",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "5caac0a8754098af74619cce9673fda69bb28d2f",
+        "commit": "e0d779b3b63f334fdbf388a25dfd1532d30a3bc8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -94,9 +94,9 @@
     "coreVersion": "7.24.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -105,59 +105,59 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.23.0",
-        "carried": "7.23.0",
-        "status": "behind"
+        "ref": "v7.24.0",
+        "carried": "7.24.0",
+        "status": "current"
       }
     }
   },
   "core": {
     "version": "7.24.0",
     "sourcedModules": 14,
-    "zshLoc": 7720,
+    "zshLoc": 7874,
     "gitAliases": 57,
     "pinnedPlugins": 8,
-    "completions": 31
+    "completions": 32
   },
   "packages": {
     "dotfiles-MacBook": 77,
@@ -184,6 +184,34 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "A box can keep itself up to date (maint-install --auto, maint/dotfiles-release.sh). Every day it installs the newest published release of its dotfiles, if there is one, then runs the usual maintenance and upgrades system packages, whether or not there was a release. A release that stops the shell from starting is put back by itself; maint-run --undo puts one back by hand. Off by default. System packages stay manual where the OS repo does not allow unattended upgrades (Kali, Arch, Gentoo, Alpine, NixOS, openSUSE Tumbleweed and MicroOS). Where it does, --auto adds a sudo rule for exactly those upgrade commands. New packages in a release still need ./bootstrap.sh, and the shell says so.",
+              "kind": "config"
+            },
+            {
+              "text": "PKG_UNATTENDED_ARGS, an optional capability: extra arguments for the unattended system upgrade, so Debian can tell dpkg to keep edited config files instead of stopping to ask.",
+              "kind": "config"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "maint-run upgrades the tools Mason installed in Neovim (maint/mason-upgrade.lua). It only refreshed Mason's catalogue, so language servers and formatters stayed at the version they were first installed at.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.24.0",
@@ -2240,6 +2268,30 @@
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "A box can keep itself up to date (maint-install --auto, maint/dotfiles-release.sh). Every day it installs the newest published release of its dotfiles, if there is one, then runs the usual maintenance and upgrades system packages, whether or not there was a release. A release that stops the shell from starting is put back by itself; maint-run --undo puts one back by hand. Off by default. System packages stay manual where the OS repo does not allow unattended upgrades (Kali, Arch, Gentoo, Alpine, NixOS, openSUSE Tumbleweed and MicroOS). Where it does, --auto adds a sudo rule for exactly those upgrade commands. New packages in a release still need ./bootstrap.sh, and the shell says so.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "PKG_UNATTENDED_ARGS, an optional capability: extra arguments for the unattended system upgrade, so Debian can tell dpkg to keep edited config files instead of stopping to ask.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "maint-run upgrades the tools Mason installed in Neovim (maint/mason-upgrade.lua). It only refreshed Mason's catalogue, so language servers and formatters stayed at the version they were first installed at.",
+      "core": true
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
