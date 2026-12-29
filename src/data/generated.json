@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "6c20d52afe058956c4e6d5ab14be7b86f8d7e188",
+        "commit": "4ba8a815723cec24a6ccdc3a100631333eca59a9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "ebcb076cbd2f65f3df7225c5ee7637d637edf3e5",
+        "commit": "b11bb1722505c040c6bc106641bd18dccb06ac92",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "15196aea159333b1aebb544d97bd7d253ad5d0ad",
+        "commit": "2d286069921e19b9923759f600ce6afe6a9bf178",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -204,6 +204,14 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "The Linux lock screen hides the desktop (linux-desktop/picom/). picom treated i3lock as an unfocused window and made it 5% see-through, so open windows and their text showed behind it. It is solid now, up to the corners of the screen.",
+              "kind": "fix"
+            },
+            {
+              "text": "Ghostty's stars stand still on Linux (linux-desktop/ghostty/shaders/space.glsl). They were meant to, but every redraw moved them to a new place, so they jumped while typing.",
+              "kind": "feature"
+            },
             {
               "text": "maint-run upgrades the tools Mason installed in Neovim (maint/mason-upgrade.lua). It only refreshed Mason's catalogue, so language servers and formatters stayed at the version they were first installed at.",
               "kind": "fix"
@@ -993,6 +1001,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Per-host package skips (bootstrap.sh, _host_skips). --install on Kali can now leave a package out on one named host while the list stays whole for every other box. First entry: docker.io on ragnarok, which sits on two networks and must not route between them; dockerd turns IPv4 forwarding on at every start. A dry run names what it skips.",
+              "kind": "feature"
+            },
             {
               "text": "Rubeus (install/offensive-packages.txt, Credential attacks). Kali's apt rubeus — GhostPack's C# Kerberos-abuse toolset, the Windows half the :ad reference already leans on (over-pass-the-hash, S4U, kerberoast/asreproast, and the unconstrained-delegation TGT monitor it names outright). Same shape as mimikatz: a Windows binary dropped on the target (/usr/share/windows-resources/rubeus/Rubeus.exe + a /usr/bin/rubeus shim), not run on the box. kali-linux-everything only, so the line is required. The BadSuccessor note's \"SharpSuccessor + Rubeus — neither of which this layer ships\" is corrected: Rubeus now ships, SharpSuccessor still does not.",
               "kind": "security"
@@ -2289,6 +2301,22 @@
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
+      "text": "The Linux lock screen hides the desktop (linux-desktop/picom/). picom treated i3lock as an unfocused window and made it 5% see-through, so open windows and their text showed behind it. It is solid now, up to the corners of the screen.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "Ghostty's stars stand still on Linux (linux-desktop/ghostty/shaders/space.glsl). They were meant to, but every redraw moved them to a new place, so they jumped while typing.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
       "text": "maint-run upgrades the tools Mason installed in Neovim (maint/mason-upgrade.lua). It only refreshed Mason's catalogue, so language servers and formatters stayed at the version they were first installed at.",
       "core": true
     },
@@ -3002,6 +3030,14 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Per-host package skips (bootstrap.sh, _host_skips). --install on Kali can now leave a package out on one named host while the list stays whole for every other box. First entry: docker.io on ragnarok, which sits on two networks and must not route between them; dockerd turns IPv4 forwarding on at every start. A dry run names what it skips.",
       "core": false
     },
     {
