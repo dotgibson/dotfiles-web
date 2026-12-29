@@ -3,7 +3,7 @@
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "660127f1d0384b716536c86615c241321df003e7"
+    "commit": "d85b6f0d2f69f52b9382fba59af317f4cae5afd0"
   },
   "ruleCount": 127,
   "documentCount": 151,

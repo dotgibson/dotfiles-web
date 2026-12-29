@@ -4,73 +4,73 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "0bcd7771a462062a371e80d6629713227e86f11d",
+        "commit": "84a09f26b2df0bad06b9a0c941411cc1957520f5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "6037c4c6bd7aa5446d3b2d4146dd5819b1752036",
+        "commit": "b596ae00fcb6499ecbe2788e5190cb36e8ee1be6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Windows": {
-        "commit": "aae05296c12368f3075577267e2fce14bddcba2d",
+        "commit": "9004c9d55425e22a20cb228445ff724658b969b2",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "1dcb3fc3fd10cd27c8bf47a02de7f9bd37f829ed",
+        "commit": "3981eaf62df9f0d15780cb5d34101dae58ac6edf",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "660127f1d0384b716536c86615c241321df003e7",
+        "commit": "d85b6f0d2f69f52b9382fba59af317f4cae5afd0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "43b0baca49a1f98235e762668b264a8cc70cc35c",
+        "commit": "9dbc2c5b5c07f7df1e07a2766223b5e9439fe7c3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "9b117de1932e3cd281202811fb437e739cd6eeab",
+        "commit": "20e29272b3c40676fc666e5a7c78d80b394e0cc3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "a1825550d1dc3ee1a72e915308154bbe4487a8e9",
+        "commit": "f94a3cff56cddf4be0be4866ddc8320a76d95237",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "3c571c37c28ffe545ea10ce2661bf2cc555547fd",
+        "commit": "dbbf51efbab39d9c78ba780ece75bbad18485c77",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "dd03a80cab94612f7bce71db37486dd754f89581",
+        "commit": "2b540d08d11b21d34d9b039af9b4c16b1ba00710",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "a52cbf009674adaafec8441b49cccb8c0a7e11f6",
+        "commit": "7a2846947326dd2fd99b53524e27ca2c02d6b696",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "d649af7ab63344a39aee446fcbc39a6011797a7b",
+        "commit": "5caac0a8754098af74619cce9673fda69bb28d2f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,20 +82,20 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.23.0",
+    "current": "v7.24.0",
     "channels": [
+      "v7.24.0",
       "v7.23.0",
       "v7.22.1",
-      "v7.22.0",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.23.0",
+    "coreVersion": "7.24.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Windows": {
@@ -105,54 +105,54 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Defense": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Arch": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Debian": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.22.1",
-        "carried": "7.22.1",
+        "ref": "v7.23.0",
+        "carried": "7.23.0",
         "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.23.0",
+    "version": "7.24.0",
     "sourcedModules": 14,
     "zshLoc": 7720,
     "gitAliases": 57,
@@ -167,7 +167,7 @@
     "dotfiles-openSUSE": 58,
     "dotfiles-Alpine": 74,
     "dotfiles-Gentoo": 42,
-    "dotfiles-Offense-offensive": 89
+    "dotfiles-Offense-offensive": 90
   },
   "ci": {
     "dotfiles-core": true,
@@ -184,6 +184,35 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.24.0",
+      "date": "2026-12-28",
+      "groups": [
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "Ghostty on the Linux desktop looks like the Mac's (linux-desktop/ghostty/, linux-desktop/picom/, linux-desktop/i3/config). Its corners are the Mac's 18px instead of 9, and the ring keeps its width round the curve: Ghostty draws it (ring.css), because i3's is square and picom only trimmed its outside away. The Mac's star field is behind the text too, standing still, because moving it costs two CPU cores without a graphics card.",
+              "kind": "config"
+            },
+            {
+              "text": "The Linux bar and windows sit where the Mac's do (linux-desktop/polybar/, linux-desktop/i3/). Measured on a Mac screenshot: the bar's islands have 9px corners instead of half-round ends and start 10px from the sides, and a window stops 2px above the bottom of the screen.",
+              "kind": "config"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "The right end of the Linux bar is no longer cut off on a narrow screen (linux-desktop/i3/display-setup). At 1280px, where a VM starts, the power button and the island's round end were past its edge. Below 1400px the clock now gives up the space it does not use, and the free-disk readout is left out.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.23.0",
@@ -275,22 +304,6 @@
       ]
     },
     {
-      "repo": "dotfiles-core",
-      "version": "v7.22.0",
-      "date": "2026-12-25",
-      "groups": [
-        {
-          "category": "Added",
-          "items": [
-            {
-              "text": "The Linux desktop is Core's, so every distro can have it (linux-desktop/, lib/desktop-lib.sh, blib_main in lib/bootstrap-lib.sh). i3, the three-island polybar, picom and Alacritty over RDP were built for Kali in dotfiles-Debian; the configs move here, with the bar's logo and the wallpaper picked per distro and the colours generated from theme/palette.toml. An OS repo turns it on by declaring bootstrap_desktop(), which installs its own package names: ./bootstrap.sh --desktop then also installs the CaskaydiaCove Nerd Font (pinned, SHA-256-checked), enables xrdp on systemd or OpenRC, makes an RDP login open i3 where the distro's xrdp would not, opens 3389 in firewalld, and links the configs. For a distro that packages no xrdp (Arch, Gentoo), blib_build_xrdp builds it and its Xorg driver from pinned commits. It makes the TLS certificate a package left out, and reports an xrdp that has no X server to start. A distro that ships no wallpaper gets one drawn from the palette, and one whose Xfce panel has no layout of its own gets a single menu bar, shown when the pointer touches the top edge. Without the hook the flag is unknown, exactly as before, and a headless box is untouched.",
-              "kind": "config"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "groups": [
@@ -322,6 +335,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "A new box gets the three-island bar, not Zebar's sample (install.ps1). The widget pack was linked, but Zebar opens whatever ~/.glzr/zebar/settings.json names, and on first start it writes one naming its own sample. The installer now seeds that file, replacing only a missing one or Zebar's untouched default.",
+              "kind": "config"
+            },
             {
               "text": "starship follows Core again (starship/.core-ref, vendor-sync.yml). The vendored starship.toml carried a sticky pinned = v7.3.0 from September, so every Tuesday run honoured the pin, reported \"already in step\" and never moved; it was missing Core #1320 (the Kali dragon's two-space gap). Re-vendored at Core's branch tip with the pin dropped, and vendor-sync now raises a warning and a summary line on every run while a .core-ref row records a pin, so a pin is a visible decision instead of a silent freeze.",
               "kind": "fix"
@@ -948,6 +965,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Rubeus (install/offensive-packages.txt, Credential attacks). Kali's apt rubeus — GhostPack's C# Kerberos-abuse toolset, the Windows half the :ad reference already leans on (over-pass-the-hash, S4U, kerberoast/asreproast, and the unconstrained-delegation TGT monitor it names outright). Same shape as mimikatz: a Windows binary dropped on the target (/usr/share/windows-resources/rubeus/Rubeus.exe + a /usr/bin/rubeus shim), not run on the box. kali-linux-everything only, so the line is required. The BadSuccessor note's \"SharpSuccessor + Rubeus — neither of which this layer ships\" is corrected: Rubeus now ships, SharpSuccessor still does not.",
+              "kind": "security"
+            },
             {
               "text": "F5 fills in the hostname and domain you enumerated. mklab knows the IP, not the name, so <hostname>/<domain> stayed tokens in the workbench copy. Press F5 (or :Fill) in a box's filled handbook: it asks for both, fills every token in that copy and in the box's other .filled handbooks, saves HOSTNAME/DOMAIN to scope/scope.txt (adding the lines above IN SCOPE on a lab made before they existed), and prints the /etc/hosts line. It refuses on the tracked reference. hacktheplanet points at it in Setup and Scanning.",
               "kind": "feature"
@@ -2263,6 +2284,14 @@
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
       "category": "Fixed",
+      "kind": "config",
+      "text": "A new box gets the three-island bar, not Zebar's sample (install.ps1). The widget pack was linked, but Zebar opens whatever ~/.glzr/zebar/settings.json names, and on first start it writes one naming its own sample. The installer now seeds that file, replacing only a missing one or Zebar's untouched default.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "version": "Unreleased",
+      "category": "Fixed",
       "kind": "fix",
       "text": "starship follows Core again (starship/.core-ref, vendor-sync.yml). The vendored starship.toml carried a sticky pinned = v7.3.0 from September, so every Tuesday run honoured the pin, reported \"already in step\" and never moved; it was missing Core #1320 (the Kali dragon's two-space gap). Re-vendored at Core's branch tip with the pin dropped, and vendor-sync now raises a warning and a summary line on every run while a .core-ref row records a pin, so a pin is a visible decision instead of a silent freeze.",
       "core": false
@@ -2921,6 +2950,14 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "redup printed \"go not installed\" for an intentionally empty tool list, and ran searchsploit -u without the privilege its root-owned checkout needs.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "security",
+      "text": "Rubeus (install/offensive-packages.txt, Credential attacks). Kali's apt rubeus — GhostPack's C# Kerberos-abuse toolset, the Windows half the :ad reference already leans on (over-pass-the-hash, S4U, kerberoast/asreproast, and the unconstrained-delegation TGT monitor it names outright). Same shape as mimikatz: a Windows binary dropped on the target (/usr/share/windows-resources/rubeus/Rubeus.exe + a /usr/bin/rubeus shim), not run on the box. kali-linux-everything only, so the line is required. The BadSuccessor note's \"SharpSuccessor + Rubeus — neither of which this layer ships\" is corrected: Rubeus now ships, SharpSuccessor still does not.",
       "core": false
     },
     {
@@ -5237,6 +5274,33 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.24.0",
+      "date": "2026-12-28",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Ghostty on the Linux desktop looks like the Mac's (linux-desktop/ghostty/, linux-desktop/picom/, linux-desktop/i3/config). Its corners are the Mac's 18px instead of 9, and the ring keeps its width round the curve: Ghostty draws it (ring.css), because i3's is square and picom only trimmed its outside away. The Mac's star field is behind the text too, standing still, because moving it costs two CPU cores without a graphics card.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.24.0",
+      "date": "2026-12-28",
+      "category": "Changed",
+      "kind": "config",
+      "text": "The Linux bar and windows sit where the Mac's do (linux-desktop/polybar/, linux-desktop/i3/). Measured on a Mac screenshot: the bar's islands have 9px corners instead of half-round ends and start 10px from the sides, and a window stops 2px above the bottom of the screen.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.24.0",
+      "date": "2026-12-28",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The right end of the Linux bar is no longer cut off on a narrow screen (linux-desktop/i3/display-setup). At 1280px, where a VM starts, the power button and the island's round end were past its edge. Below 1400px the clock now gives up the space it does not use, and the free-disk readout is left out.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.23.0",
       "date": "2026-12-28",
       "category": "Added",
@@ -5359,15 +5423,6 @@
       "category": "Changed",
       "kind": "config",
       "text": "The Linux desktop looks like the Mac's (linux-desktop/, lib/desktop-lib.sh). The terminal font is now JetBrainsMono Nerd Font at the Mac's letter and line size. The configs had copied CaskaydiaCove Nerd Font from the Mac's Ghostty config, but the Mac never showed it: the name was in single quotes, which Ghostty keeps as part of the name, so it fell back to its built-in JetBrains Mono. --desktop installs both families (pinned, SHA-256-checked); the bar keeps CaskaydiaCove, as sketchybar does. Alacritty is as see-through as Ghostty (0.75), the focused window's right edge is blue instead of purple, and the bar's logo and workspace numbers are spaced as on the Mac.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.22.0",
-      "date": "2026-12-25",
-      "category": "Added",
-      "kind": "config",
-      "text": "The Linux desktop is Core's, so every distro can have it (linux-desktop/, lib/desktop-lib.sh, blib_main in lib/bootstrap-lib.sh). i3, the three-island polybar, picom and Alacritty over RDP were built for Kali in dotfiles-Debian; the configs move here, with the bar's logo and the wallpaper picked per distro and the colours generated from theme/palette.toml. An OS repo turns it on by declaring bootstrap_desktop(), which installs its own package names: ./bootstrap.sh --desktop then also installs the CaskaydiaCove Nerd Font (pinned, SHA-256-checked), enables xrdp on systemd or OpenRC, makes an RDP login open i3 where the distro's xrdp would not, opens 3389 in firewalld, and links the configs. For a distro that packages no xrdp (Arch, Gentoo), blib_build_xrdp builds it and its Xorg driver from pinned commits. It makes the TLS certificate a package left out, and reports an xrdp that has no X server to start. A distro that ships no wallpaper gets one drawn from the palette, and one whose Xfce panel has no layout of its own gets a single menu bar, shown when the pointer touches the top edge. Without the hook the flag is unknown, exactly as before, and a headless box is untouched.",
       "core": true
     },
     {
