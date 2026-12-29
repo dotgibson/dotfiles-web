@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "4ba8a815723cec24a6ccdc3a100631333eca59a9",
+        "commit": "68778d491c18baddeca57648fb63613910dade5f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -82,21 +82,21 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.24.0",
+    "current": "v7.25.0",
     "channels": [
+      "v7.25.0",
       "v7.24.0",
       "v7.23.0",
-      "v7.22.1",
       "main"
     ]
   },
   "drift": {
-    "coreVersion": "7.24.0",
+    "coreVersion": "7.25.0",
     "repos": {
       "dotfiles-MacBook": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -107,52 +107,52 @@
       "dotfiles-Offense": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Defense": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Fedora": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Arch": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Debian": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Alpine": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-Gentoo": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       },
       "dotfiles-NixOS": {
         "ref": "v7.24.0",
         "carried": "7.24.0",
-        "status": "current"
+        "status": "behind"
       }
     }
   },
   "core": {
-    "version": "7.24.0",
+    "version": "7.25.0",
     "sourcedModules": 14,
     "zshLoc": 7874,
     "gitAliases": 57,
@@ -186,7 +186,8 @@
   "changelog": [
     {
       "repo": "dotfiles-core",
-      "version": "Unreleased",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
       "groups": [
         {
           "category": "Added",
@@ -206,6 +207,10 @@
           "items": [
             {
               "text": "The Linux lock screen hides the desktop (linux-desktop/picom/). picom treated i3lock as an unfocused window and made it 5% see-through, so open windows and their text showed behind it. It is solid now, up to the corners of the screen.",
+              "kind": "fix"
+            },
+            {
+              "text": "The Linux drop-down terminal no longer uses the CPU while hidden (linux-desktop/i3/). It started at login, and a Ghostty window hidden before it was ever shown keeps repainting: without a GPU, about half of what a visible terminal costs, all day. The first alt-space starts it now, so that one press takes a moment longer.",
               "kind": "fix"
             },
             {
@@ -318,22 +323,6 @@
             {
               "text": "bootstrap.sh no longer asks for a password when sudo doesn't need one. At a terminal it always ran sudo -v, which prompts if any matching rule wants a password, even beside a password-free one. On openSUSE that prompt is for root's password. It now asks only when sudo really needs an answer.",
               "kind": "fix"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.22.1",
-      "date": "2026-12-25",
-      "groups": [
-        {
-          "category": "Changed",
-          "items": [
-            {
-              "text": "The Linux desktop looks like the Mac's (linux-desktop/, lib/desktop-lib.sh). The terminal font is now JetBrainsMono Nerd Font at the Mac's letter and line size. The configs had copied CaskaydiaCove Nerd Font from the Mac's Ghostty config, but the Mac never showed it: the name was in single quotes, which Ghostty keeps as part of the name, so it fell back to its built-in JetBrains Mono. --desktop installs both families (pinned, SHA-256-checked); the bar keeps CaskaydiaCove, as sketchybar does. Alacritty is as see-through as Ghostty (0.75), the focused window's right edge is blue instead of purple, and the bar's logo and workspace numbers are spaced as on the Mac.",
-              "kind": "config"
             }
           ]
         }
@@ -2280,46 +2269,6 @@
     }
   ],
   "feed": [
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "config",
-      "text": "A box can keep itself up to date (maint-install --auto, maint/dotfiles-release.sh). Every day it installs the newest published release of its dotfiles, if there is one, then runs the usual maintenance and upgrades system packages, whether or not there was a release. A release that stops the shell from starting is put back by itself; maint-run --undo puts one back by hand. Off by default. System packages stay manual where the OS repo does not allow unattended upgrades (Kali, Arch, Gentoo, Alpine, NixOS, openSUSE Tumbleweed and MicroOS). Where it does, --auto adds a sudo rule for exactly those upgrade commands. New packages in a release still need ./bootstrap.sh, and the shell says so.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Added",
-      "kind": "config",
-      "text": "PKG_UNATTENDED_ARGS, an optional capability: extra arguments for the unattended system upgrade, so Debian can tell dpkg to keep edited config files instead of stopping to ask.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "The Linux lock screen hides the desktop (linux-desktop/picom/). picom treated i3lock as an unfocused window and made it 5% see-through, so open windows and their text showed behind it. It is solid now, up to the corners of the screen.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "feature",
-      "text": "Ghostty's stars stand still on Linux (linux-desktop/ghostty/shaders/space.glsl). They were meant to, but every redraw moved them to a new place, so they jumped while typing.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "Unreleased",
-      "category": "Fixed",
-      "kind": "fix",
-      "text": "maint-run upgrades the tools Mason installed in Neovim (maint/mason-upgrade.lua). It only refreshed Mason's catalogue, so language servers and formatters stayed at the version they were first installed at.",
-      "core": true
-    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -5362,6 +5311,60 @@
     },
     {
       "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
+      "category": "Added",
+      "kind": "config",
+      "text": "A box can keep itself up to date (maint-install --auto, maint/dotfiles-release.sh). Every day it installs the newest published release of its dotfiles, if there is one, then runs the usual maintenance and upgrades system packages, whether or not there was a release. A release that stops the shell from starting is put back by itself; maint-run --undo puts one back by hand. Off by default. System packages stay manual where the OS repo does not allow unattended upgrades (Kali, Arch, Gentoo, Alpine, NixOS, openSUSE Tumbleweed and MicroOS). Where it does, --auto adds a sudo rule for exactly those upgrade commands. New packages in a release still need ./bootstrap.sh, and the shell says so.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
+      "category": "Added",
+      "kind": "config",
+      "text": "PKG_UNATTENDED_ARGS, an optional capability: extra arguments for the unattended system upgrade, so Debian can tell dpkg to keep edited config files instead of stopping to ask.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The Linux lock screen hides the desktop (linux-desktop/picom/). picom treated i3lock as an unfocused window and made it 5% see-through, so open windows and their text showed behind it. It is solid now, up to the corners of the screen.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The Linux drop-down terminal no longer uses the CPU while hidden (linux-desktop/i3/). It started at login, and a Ghostty window hidden before it was ever shown keeps repainting: without a GPU, about half of what a visible terminal costs, all day. The first alt-space starts it now, so that one press takes a moment longer.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "Ghostty's stars stand still on Linux (linux-desktop/ghostty/shaders/space.glsl). They were meant to, but every redraw moved them to a new place, so they jumped while typing.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "maint-run upgrades the tools Mason installed in Neovim (maint/mason-upgrade.lua). It only refreshed Mason's catalogue, so language servers and formatters stayed at the version they were first installed at.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
       "version": "v7.24.0",
       "date": "2026-12-28",
       "category": "Changed",
@@ -5502,15 +5505,6 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "bootstrap.sh no longer asks for a password when sudo doesn't need one. At a terminal it always ran sudo -v, which prompts if any matching rule wants a password, even beside a password-free one. On openSUSE that prompt is for root's password. It now asks only when sudo really needs an answer.",
-      "core": true
-    },
-    {
-      "repo": "dotfiles-core",
-      "version": "v7.22.1",
-      "date": "2026-12-25",
-      "category": "Changed",
-      "kind": "config",
-      "text": "The Linux desktop looks like the Mac's (linux-desktop/, lib/desktop-lib.sh). The terminal font is now JetBrainsMono Nerd Font at the Mac's letter and line size. The configs had copied CaskaydiaCove Nerd Font from the Mac's Ghostty config, but the Mac never showed it: the name was in single quotes, which Ghostty keeps as part of the name, so it fell back to its built-in JetBrains Mono. --desktop installs both families (pinned, SHA-256-checked); the bar keeps CaskaydiaCove, as sketchybar does. Alacritty is as see-through as Ghostty (0.75), the focused window's right edge is blue instead of purple, and the bar's logo and workspace numbers are spaced as on the Mac.",
       "core": true
     },
     {
