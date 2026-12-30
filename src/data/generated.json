@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "0ae7277e3bb8bd9d338e8fc9ca81beed3bfcae48",
+        "commit": "d6559132373ef3100606fa66e5f4031f8a2cdcc9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -193,6 +193,10 @@
           "items": [
             {
               "text": "Install everything inside your home folder, with no admin rights (./bootstrap.sh --home-only, lib/home-lib.sh). For SteamOS, Bazzite and machines you do not administer. zsh, Neovim, tmux and about 40 command-line tools come from pinned, SHA-256-checked downloads (lib/home-tools.tsv, x86-64 and ARM), bash hands over to zsh, and nothing can ask for a password. What the system already has is left alone unless it is too old. The choice is remembered, so the daily update and later runs stay in the home folder, and a re-run upgrades the tools. up says the system updates itself there. An OS repo gets the flag with this release.",
+              "kind": "feature"
+            },
+            {
+              "text": "Undo a home-folder install with one command (./bootstrap.sh --home-remove). It removes the tools, links and daily job that --home-only set up, takes its block out of ~/.bashrc, and puts back the files it had moved aside. Files you have changed, shell history and plugin data are kept and named. --dry-run lists everything first.",
               "kind": "feature"
             }
           ]
@@ -2335,6 +2339,14 @@
       "category": "Added",
       "kind": "feature",
       "text": "Install everything inside your home folder, with no admin rights (./bootstrap.sh --home-only, lib/home-lib.sh). For SteamOS, Bazzite and machines you do not administer. zsh, Neovim, tmux and about 40 command-line tools come from pinned, SHA-256-checked downloads (lib/home-tools.tsv, x86-64 and ARM), bash hands over to zsh, and nothing can ask for a password. What the system already has is left alone unless it is too old. The choice is remembered, so the daily update and later runs stay in the home folder, and a re-run upgrades the tools. up says the system updates itself there. An OS repo gets the flag with this release.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Undo a home-folder install with one command (./bootstrap.sh --home-remove). It removes the tools, links and daily job that --home-only set up, takes its block out of ~/.bashrc, and puts back the files it had moved aside. Files you have changed, shell history and plugin data are kept and named. --dry-run lists everything first.",
       "core": true
     },
     {
