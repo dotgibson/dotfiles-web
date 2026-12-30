@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "68778d491c18baddeca57648fb63613910dade5f",
+        "commit": "5e0981f592e7fd1902a7a5045eba594603920fc3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "e57e7cce744c1a86453ad70f1c09821335e19c4c",
+        "commit": "78aeff07024409ed1aa13f3a30a5311cb42caafb",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,55 +22,55 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "b11bb1722505c040c6bc106641bd18dccb06ac92",
+        "commit": "2abcc31b482baca96a8e08445f17ff9315bbd05a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "261cb9f2c24ed29332773aae3f615c44158e260e",
+        "commit": "8462fc9ec5ea0f7d6f295317ee3085d2ccd6df3a",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "e3bbfc834d53ea4d9a51fa594f7b6b75dbd15cc3",
+        "commit": "360c2189a540a8b7d75a52f73e08db8824578415",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "d69977ddbb0241e9aa79d252cb6b2612241cecfa",
+        "commit": "1ade5dbb220236f174fafa478548483e8ae07c18",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "2d286069921e19b9923759f600ce6afe6a9bf178",
+        "commit": "61ad0e31a30fbb10f656d6103dcafe74f927eb70",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "7a7a1a8ff3f19f701540b6243bb6af6fc0b9442e",
+        "commit": "832cb8668828b14f2d517477ed4624fbda33dbef",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "8b27a95381aa13e696a9356bcdc897bd89435b4e",
+        "commit": "11474ee38830b064a8d06eb447d0c993b290b5bc",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "80745a2d8668a8378e3f565c50af77d9b52420db",
+        "commit": "6272b5659cce36d7d49dde06547c4f35dd4a54e7",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "e0d779b3b63f334fdbf388a25dfd1532d30a3bc8",
+        "commit": "19dbe9fc31b8126f5ca48379ead71b7335da1f35",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -94,9 +94,9 @@
     "coreVersion": "7.25.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -105,56 +105,56 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.24.0",
-        "carried": "7.24.0",
-        "status": "behind"
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       }
     }
   },
   "core": {
     "version": "7.25.0",
     "sourcedModules": 14,
-    "zshLoc": 7874,
+    "zshLoc": 7875,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 32
@@ -184,6 +184,25 @@
     "dotfiles-NixOS": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "maint-install --auto no longer ends in a red pkttyagent error on a box without polkit, such as a plain Debian. The setup had worked; loginctl was looking for a password helper that root does not need.",
+              "kind": "fix"
+            },
+            {
+              "text": "The Linux drop-down terminal no longer fills the window behind it with dots (linux-desktop/i3/term). The two shared one tmux session, so opening the drop-down shrank the big window to its size. The drop-down has its own session, dropdown, now.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.25.0",
@@ -2140,6 +2159,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "An automatic nightly upgrade no longer stops at a config file you edited (PKG_UNATTENDED_ARGS in os/debian.capabilities, Debian and Ubuntu only). When a package shipped a new version of one, dpkg asked which to keep, and with nobody there it failed and left the package half installed. Your version is kept now, with the new one beside it as <file>.dpkg-dist. The upgrade also waits up to ten minutes for unattended-upgrades to finish instead of failing at once. up still asks. If maint-install --auto is already on, run it once more so its sudo rule matches.",
+              "kind": "config"
+            },
+            {
               "text": "The power popup's last icon is no longer clipped. The glyphs draw wider than their cell and polybar clips at the content edge, so the power-off icon lost its right side. Each icon now carries a space either side instead of a module margin.",
               "kind": "fix"
             },
@@ -2269,6 +2292,22 @@
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "maint-install --auto no longer ends in a red pkttyagent error on a box without polkit, such as a plain Debian. The setup had worked; loginctl was looking for a password helper that root does not need.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The Linux drop-down terminal no longer fills the window behind it with dots (linux-desktop/i3/term). The two shared one tmux session, so opening the drop-down shrank the big window to its size. The drop-down has its own session, dropdown, now.",
+      "core": true
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -5059,6 +5098,14 @@
       "category": "Notes on what is deliberately absent",
       "kind": "other",
       "text": "PPAs, in any form. They are keyed to an Ubuntu series and would break the Debian lane; vendor-signed apt repos (Charm, 1Password) are used instead.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "An automatic nightly upgrade no longer stops at a config file you edited (PKG_UNATTENDED_ARGS in os/debian.capabilities, Debian and Ubuntu only). When a package shipped a new version of one, dpkg asked which to keep, and with nobody there it failed and left the package half installed. Your version is kept now, with the new one beside it as <file>.dpkg-dist. The upgrade also waits up to ten minutes for unattended-upgrades to finish instead of failing at once. up still asks. If maint-install --auto is already on, run it once more so its sudo rule matches.",
       "core": false
     },
     {
