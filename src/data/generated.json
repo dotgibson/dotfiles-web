@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "5e0981f592e7fd1902a7a5045eba594603920fc3",
+        "commit": "0ae7277e3bb8bd9d338e8fc9ca81beed3bfcae48",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -34,19 +34,19 @@
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "360c2189a540a8b7d75a52f73e08db8824578415",
+        "commit": "1d6979bcb0d443837286080cfca43b69bd6d1d50",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "1ade5dbb220236f174fafa478548483e8ae07c18",
+        "commit": "3be8ba65675a8ba6664eaf799d5dc568e291c4ac",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "61ad0e31a30fbb10f656d6103dcafe74f927eb70",
+        "commit": "14cc7f6499f3d0e8b5674d8eaee3ec26ab4a3236",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -154,7 +154,7 @@
   "core": {
     "version": "7.25.0",
     "sourcedModules": 14,
-    "zshLoc": 7875,
+    "zshLoc": 7883,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 32
@@ -189,6 +189,15 @@
       "version": "Unreleased",
       "groups": [
         {
+          "category": "Added",
+          "items": [
+            {
+              "text": "Install everything inside your home folder, with no admin rights (./bootstrap.sh --home-only, lib/home-lib.sh). For SteamOS, Bazzite and machines you do not administer. zsh, Neovim, tmux and about 40 command-line tools come from pinned, SHA-256-checked downloads (lib/home-tools.tsv, x86-64 and ARM), bash hands over to zsh, and nothing can ask for a password. What the system already has is left alone unless it is too old. The choice is remembered, so the daily update and later runs stay in the home folder, and a re-run upgrades the tools. up says the system updates itself there. An OS repo gets the flag with this release.",
+              "kind": "feature"
+            }
+          ]
+        },
+        {
           "category": "Fixed",
           "items": [
             {
@@ -197,6 +206,18 @@
             },
             {
               "text": "The Linux drop-down terminal no longer fills the window behind it with dots (linux-desktop/i3/term). The two shared one tmux session, so opening the drop-down shrank the big window to its size. The drop-down has its own session, dropdown, now.",
+              "kind": "fix"
+            },
+            {
+              "text": "tmux 3.2 starts without an invalid option: cursor-style error (tmux/tmux.conf). The option arrived in tmux 3.3, and Enterprise Linux 9 ships 3.2a.",
+              "kind": "config"
+            },
+            {
+              "text": "The daily run says so when a Neovim syntax parser does not build (maint/dotfiles-maint.sh). It logged a ✓ and left new highlight rules on an old parser, which can make Neovim's : line print an error on every key.",
+              "kind": "feature"
+            },
+            {
+              "text": "The daily run repairs a half-installed Neovim syntax parser (maint/dotfiles-maint.sh). Closing Neovim while one was still building left it without its version file, and that one gap stopped every parser from updating, every day.",
               "kind": "fix"
             }
           ]
@@ -1729,6 +1750,14 @@
           "category": "Added",
           "items": [
             {
+              "text": "Bazzite: ./bootstrap.sh --home-only installs everything inside your home folder, with no admin rights. The Fedora check accepts Fedora-like systems for that kind of install.",
+              "kind": "feature"
+            },
+            {
+              "text": "Enterprise Linux 9 and 10 are supported: RHEL, Rocky, AlmaLinux, Oracle Linux and CentOS Stream. --force-os used to offer them, but the run stopped at its first package install with nothing linked, because dnf 4 rejects --skip-unavailable. They now need no flag. The bootstrap enables EPEL and CRB instead of RPM Fusion, gets what those lack from the sources in install/el-tools.tsv, and installs Neovim 0.12.5 from upstream's checksum-verified release (EPEL ships 0.8 and 0.10; Core needs 0.12). --desktop and image-mode (bootc) hosts are refused with a reason. EL 8 and Amazon Linux still need --force-os.",
+              "kind": "feature"
+            },
+            {
               "text": "The desktop shows the Fedora release's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
               "kind": "feature"
             },
@@ -1849,6 +1878,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "Steam Decks: ./bootstrap.sh --home-only installs everything inside your home folder, with no admin rights. A plain run on SteamOS now stops and says so, because SteamOS replaces its system, and any packages with it, on every update.",
+              "kind": "feature"
+            },
             {
               "text": "A full bootstrap now installs every tool core-doctor checks for. viddy, carapace and op used to be a printed paru -S … hint. They are now SHA-256-checked downloads into ~/.local/bin (viddy from Core's table, the other two from the new install/tool-assets.tsv), skipped when already on PATH. ouch, jnv, lnav, gping, hyperfine, watchexec, shellcheck, shfmt and git-absorb come from pacman, and os/arch.capabilities declares TOOLS_OPTIN=none, so a missing one shows as ✗.",
               "kind": "feature"
@@ -2031,6 +2064,10 @@
         {
           "category": "Added",
           "items": [
+            {
+              "text": "The pinned tools install on ARM (aarch64) too. bootstrap.sh skipped all fourteen of them on any CPU but x86-64, so an ARM server or a 64-bit Raspberry Pi got no neovim new enough for Core, no starship, no lazygit and so on. install/tool-versions.env now holds a second hash per tool, scripts/update-tool-checksums.sh refreshes both, make tool-pins checks that each CPU downloads what is pinned for it, and arm64.yml runs the real bootstrap on an ARM machine.",
+              "kind": "feature"
+            },
             {
               "text": "A bootable image of the whole setup (image/build.sh): Debian 13 with bootstrap.sh --desktop already run, that starts from a USB stick or in a virtual machine and can be installed from there. For trying on your own machines; nothing is published. Remote desktop is left out of it on purpose. See image/README.md.",
               "kind": "feature"
@@ -2295,6 +2332,14 @@
     {
       "repo": "dotfiles-core",
       "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Install everything inside your home folder, with no admin rights (./bootstrap.sh --home-only, lib/home-lib.sh). For SteamOS, Bazzite and machines you do not administer. zsh, Neovim, tmux and about 40 command-line tools come from pinned, SHA-256-checked downloads (lib/home-tools.tsv, x86-64 and ARM), bash hands over to zsh, and nothing can ask for a password. What the system already has is left alone unless it is too old. The choice is remembered, so the daily update and later runs stay in the home folder, and a re-run upgrades the tools. up says the system updates itself there. An OS repo gets the flag with this release.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
       "text": "maint-install --auto no longer ends in a red pkttyagent error on a box without polkit, such as a plain Debian. The setup had worked; loginctl was looking for a password helper that root does not need.",
@@ -2306,6 +2351,30 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "The Linux drop-down terminal no longer fills the window behind it with dots (linux-desktop/i3/term). The two shared one tmux session, so opening the drop-down shrank the big window to its size. The drop-down has its own session, dropdown, now.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "tmux 3.2 starts without an invalid option: cursor-style error (tmux/tmux.conf). The option arrived in tmux 3.3, and Enterprise Linux 9 ships 3.2a.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "The daily run says so when a Neovim syntax parser does not build (maint/dotfiles-maint.sh). It logged a ✓ and left new highlight rules on an old parser, which can make Neovim's : line print an error on every key.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The daily run repairs a half-installed Neovim syntax parser (maint/dotfiles-maint.sh). Closing Neovim while one was still building left it without its version file, and that one gap stopped every parser from updating, every day.",
       "core": true
     },
     {
@@ -4369,6 +4438,22 @@
       "version": "Unreleased",
       "category": "Added",
       "kind": "feature",
+      "text": "Bazzite: ./bootstrap.sh --home-only installs everything inside your home folder, with no admin rights. The Fedora check accepts Fedora-like systems for that kind of install.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Enterprise Linux 9 and 10 are supported: RHEL, Rocky, AlmaLinux, Oracle Linux and CentOS Stream. --force-os used to offer them, but the run stopped at its first package install with nothing linked, because dnf 4 rejects --skip-unavailable. They now need no flag. The bootstrap enables EPEL and CRB instead of RPM Fusion, gets what those lack from the sources in install/el-tools.tsv, and installs Neovim 0.12.5 from upstream's checksum-verified release (EPEL ships 0.8 and 0.10; Core needs 0.12). --desktop and image-mode (bootc) hosts are refused with a reason. EL 8 and Amazon Linux still need --force-os.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
       "text": "The desktop shows the Fedora release's own wallpaper (install/desktop-packages.txt), so a box is recognisable at a glance over RDP.",
       "core": false
     },
@@ -4562,6 +4647,14 @@
       "category": "Removed",
       "kind": "config",
       "text": "A stale 4.5 MB orphaned worktree copy under .claude/worktrees/, and the obsolete zsh/local.zsh ignore entry (host overrides have lived at ~/.config/zsh/99-local.zsh since v4).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Steam Decks: ./bootstrap.sh --home-only installs everything inside your home folder, with no admin rights. A plain run on SteamOS now stops and says so, because SteamOS replaces its system, and any packages with it, on every update.",
       "core": false
     },
     {
@@ -4874,6 +4967,14 @@
       "category": "Security",
       "kind": "security",
       "text": "starship now has a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3, High). On 1.10.0 through 1.27.0 the prompt's rust module runs a path read from a repo's rust-toolchain file, so cloning a hostile repo and cd-ing into it runs its code — and Core's prompt enables that module. The pinned STARSHIP_VERSION moves 1.26.0 → 1.28.0, and the Kali line in install/packages.txt carries min:1.28.0, so a Kali box whose apt build is older (1.27.0 today) gets the pinned release instead and is told to purge the apt copy.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "The pinned tools install on ARM (aarch64) too. bootstrap.sh skipped all fourteen of them on any CPU but x86-64, so an ARM server or a 64-bit Raspberry Pi got no neovim new enough for Core, no starship, no lazygit and so on. install/tool-versions.env now holds a second hash per tool, scripts/update-tool-checksums.sh refreshes both, make tool-pins checks that each CPU downloads what is pinned for it, and arm64.yml runs the real bootstrap on an ARM machine.",
       "core": false
     },
     {
