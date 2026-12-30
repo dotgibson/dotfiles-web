@@ -4,19 +4,19 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "5e0981f592e7fd1902a7a5045eba594603920fc3",
+        "commit": "0ae7277e3bb8bd9d338e8fc9ca81beed3bfcae48",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "360c2189a540a8b7d75a52f73e08db8824578415",
+        "commit": "1d6979bcb0d443837286080cfca43b69bd6d1d50",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "1ade5dbb220236f174fafa478548483e8ae07c18",
+        "commit": "3be8ba65675a8ba6664eaf799d5dc568e291c4ac",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
