@@ -8,8 +8,8 @@ order: 1
 # Migrating the Mac from `~/.config`-as-repo → `~/dotfiles-MacBook`
 
 Right now your Mac is the odd one out: the repo **is** `~/.config` (you cloned it
-straight there, and `$ZDOTDIR` + `dotsync` point inside it). The ten other Unix
-machine repos — seven Linux distros, FreeBSD and the two role repos — live at `~/dotfiles-*`
+straight there, and `$ZDOTDIR` + `dotsync` point inside it). The eleven other Unix
+machine repos — eight Linux distros, FreeBSD and the two role repos — live at `~/dotfiles-*`
 and _symlink_ into `~/.config`. This runbook moves the Mac onto that same model so
 `sync-core.sh` and every assumption works uniformly.
 

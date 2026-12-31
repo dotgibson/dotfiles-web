@@ -87,6 +87,17 @@ const platforms = [
     ],
   },
   {
+    // The command assumes git, which a fresh Void lacks; the guide in src/data/install.ts
+    // has that first step.
+    id: 'void',
+    label: 'Void Linux',
+    repo: 'dotfiles-Void',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
     id: 'windows',
     label: 'Windows',
     repo: 'dotfiles-Windows',

@@ -588,4 +588,44 @@ exec zsh`,
     ],
     docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
   },
+  {
+    name: 'dotfiles-Void',
+    layer: 'os',
+    status: 'beta',
+    icon: '◌',
+    blurb:
+      'Void Linux: binary packages from xbps, and runit instead of systemd. Terminal only for now; there is no desktop setup yet.',
+    highlights: ['xbps', 'runit', 'rolling release', 'terminal only'],
+    install: `sudo xbps-install -Syu xbps
+sudo xbps-install -Syu git
+git clone https://github.com/dotgibson/dotfiles-Void ~/dotfiles-Void
+cd ~/dotfiles-Void
+./bootstrap.sh
+exec zsh`,
+    installNote:
+      'For the standard (glibc) edition on Intel, AMD and ARM; the installer refuses the musl edition. It has been installed for real in Void containers on both kinds of processor, not yet on a booted machine. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+    specifics: [
+      {
+        label: 'Services are runit’s',
+        detail:
+          'There is no systemd. svs shows the running services, and svon and svoff turn one on or off. The daily maintenance job runs through cron.',
+      },
+      {
+        label: 'Old packages stay until you ask',
+        detail:
+          'Updates never remove anything. xborphans lists what nothing needs any more and asks first. Reboot after a kernel update before using it, because the kernel still running can be on that list.',
+      },
+      {
+        label: 'Six tools are pinned downloads',
+        detail:
+          'viddy, jnv, sesh and 1Password’s op are not packaged, the packaged tree-sitter is too old for Neovim’s parsers, and shellcheck is not built for ARM. Each download is checked against a SHA-256.',
+      },
+      {
+        label: 'Two package names are traps',
+        detail:
+          'jujutsu is the version-control tool; jj is something else. yq-go is the yq used here; yq is an unrelated Python tool.',
+      },
+    ],
+    docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
+  },
 ];
