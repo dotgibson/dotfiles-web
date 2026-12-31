@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "2c59e18a765728d1ae7d7d79ca08c58bcb6a2845",
+        "commit": "d3a6968893eefd0e25a33a7cedb7adcae41e7da5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -70,13 +70,13 @@
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "19dbe9fc31b8126f5ca48379ead71b7335da1f35",
+        "commit": "9deb5bf0fde1c6b3401fc5abb9b23e4d2b5a5ef5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-FreeBSD": {
-        "commit": "0420d8111cea5862cdac26e335aaf659b4a8562f",
+        "commit": "f6ba074033eb967b2a1e59fec2287d883ad41ff5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -162,7 +162,7 @@
   "core": {
     "version": "7.25.0",
     "sourcedModules": 14,
-    "zshLoc": 7885,
+    "zshLoc": 7905,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 32
@@ -175,7 +175,7 @@
     "dotfiles-openSUSE": 58,
     "dotfiles-Alpine": 74,
     "dotfiles-Gentoo": 42,
-    "dotfiles-FreeBSD": 73,
+    "dotfiles-FreeBSD": 74,
     "dotfiles-Offense-offensive": 90
   },
   "ci": {
@@ -206,6 +206,14 @@
               "kind": "feature"
             },
             {
+              "text": "FreeBSD joins the fleet (scripts/os-repos.txt). dotfiles-FreeBSD gets every Core release from now on, as a community-maintained repo, and has its own columns in PORTING-MATRIX.md.",
+              "kind": "feature"
+            },
+            {
+              "text": "The desktop works on FreeBSD (linux-desktop/, lib/desktop-lib.sh). The bar reads CPU, memory, battery and network without /proc or /sys, --desktop turns on xrdp and the session bus through rc.conf, and the bar and the prompt show FreeBSD's logo. The wallpaper is FreeBSD's own, when wallpapers-freebsd-kde is installed. Shutting down from the power menu asks for your password in a terminal, unless your account may already do it. An OS repo gets the desktop once it declares its packages.",
+              "kind": "feature"
+            },
+            {
               "text": "Undo a home-folder install with one command (./bootstrap.sh --home-remove). It removes the tools, links and daily job that --home-only set up, takes its block out of ~/.bashrc, and puts back the files it had moved aside. Files you have changed, shell history and plugin data are kept and named. --dry-run lists everything first.",
               "kind": "feature"
             }
@@ -215,7 +223,19 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "maint-install no longer says ✓ when nothing was scheduled (zsh/55-maint.zsh). On a machine without crontab it printed command not found: crontab, then a ✓, and turned automatic updates on, but nothing ever ran. It now stops with an error, and does the same when crontab, systemd or launchd refuses the job.",
+              "kind": "fix"
+            },
+            {
+              "text": "Signing in to GitHub no longer blocks automatic updates (git/gitconfig). gh auth login wrote its settings into ~/.gitconfig, which is a link into the dotfiles checkout, and the daily job skips every release while the checkout has an edited file. Git now uses gh's login for GitHub out of the box, so gh has nothing to write. A machine that already has the edit needs git restore core/git/gitconfig once, before it can take this release.",
+              "kind": "config"
+            },
+            {
               "text": "up works on Alpine again (zsh/60-update.zsh). Alpine's setup makes sudo an alias for doas. up took the alias for the real program, so every upgrade stopped with command not found: sudo.",
+              "kind": "fix"
+            },
+            {
+              "text": "up works on FreeBSD (zsh/60-update.zsh). It only looked for the Linux and macOS package managers, so it stopped with \"no supported package manager found\", and the daily \"updates available\" line never appeared.",
               "kind": "fix"
             },
             {
@@ -233,6 +253,10 @@
             {
               "text": "The daily run says so when a Neovim syntax parser does not build (maint/dotfiles-maint.sh). It logged a ✓ and left new highlight rules on an old parser, which can make Neovim's : line print an error on every key.",
               "kind": "feature"
+            },
+            {
+              "text": "The daily run no longer reports a failed tmux plugin on NixOS (maint/dotfiles-maint.sh). Nix supplies tmux's plugin manager as a read-only copy, which it took for missing, so it tried to download itself and the step ended in ✗ every day. A real plugin failure is still reported.",
+              "kind": "fix"
             },
             {
               "text": "The daily run repairs a half-installed Neovim syntax parser (maint/dotfiles-maint.sh). Closing Neovim while one was still building left it without its version file, and that one gap stopped every parser from updating, every day.",
@@ -2365,12 +2389,25 @@
           "category": "Added",
           "items": [
             {
+              "text": "An optional desktop. ./bootstrap.sh --desktop installs i3, the three-island bar and a translucent terminal under a FreeBSD wallpaper, reached over remote desktop (RDP), on FreeBSD 15.2 and 14.5.",
+              "kind": "feature"
+            },
+            {
               "text": "The FreeBSD layer, terminal only. ./bootstrap.sh installs the tools from pkg, links the shared configuration and makes zsh the login shell, on FreeBSD 15.2 and 14.5.",
               "kind": "config"
             },
             {
               "text": "up updates packages and never the base system, including on FreeBSD 15, where the base system can be packages too. It ends with how the base system stands; base-check shows it.",
               "kind": "feature"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "Neovim's Ruby tools install. FreeBSD packages gem apart from ruby, so ruby-lsp and rubocop failed with \"Could not find executable gem\". gem is now installed too.",
+              "kind": "fix"
             }
           ]
         }
@@ -2391,6 +2428,22 @@
       "version": "Unreleased",
       "category": "Added",
       "kind": "feature",
+      "text": "FreeBSD joins the fleet (scripts/os-repos.txt). dotfiles-FreeBSD gets every Core release from now on, as a community-maintained repo, and has its own columns in PORTING-MATRIX.md.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "The desktop works on FreeBSD (linux-desktop/, lib/desktop-lib.sh). The bar reads CPU, memory, battery and network without /proc or /sys, --desktop turns on xrdp and the session bus through rc.conf, and the bar and the prompt show FreeBSD's logo. The wallpaper is FreeBSD's own, when wallpapers-freebsd-kde is installed. Shutting down from the power menu asks for your password in a terminal, unless your account may already do it. An OS repo gets the desktop once it declares its packages.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
       "text": "Undo a home-folder install with one command (./bootstrap.sh --home-remove). It removes the tools, links and daily job that --home-only set up, takes its block out of ~/.bashrc, and puts back the files it had moved aside. Files you have changed, shell history and plugin data are kept and named. --dry-run lists everything first.",
       "core": true
     },
@@ -2399,7 +2452,31 @@
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
+      "text": "maint-install no longer says ✓ when nothing was scheduled (zsh/55-maint.zsh). On a machine without crontab it printed command not found: crontab, then a ✓, and turned automatic updates on, but nothing ever ran. It now stops with an error, and does the same when crontab, systemd or launchd refuses the job.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "Signing in to GitHub no longer blocks automatic updates (git/gitconfig). gh auth login wrote its settings into ~/.gitconfig, which is a link into the dotfiles checkout, and the daily job skips every release while the checkout has an edited file. Git now uses gh's login for GitHub out of the box, so gh has nothing to write. A machine that already has the edit needs git restore core/git/gitconfig once, before it can take this release.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
       "text": "up works on Alpine again (zsh/60-update.zsh). Alpine's setup makes sudo an alias for doas. up took the alias for the real program, so every upgrade stopped with command not found: sudo.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "up works on FreeBSD (zsh/60-update.zsh). It only looked for the Linux and macOS package managers, so it stopped with \"no supported package manager found\", and the daily \"updates available\" line never appeared.",
       "core": true
     },
     {
@@ -2432,6 +2509,14 @@
       "category": "Fixed",
       "kind": "feature",
       "text": "The daily run says so when a Neovim syntax parser does not build (maint/dotfiles-maint.sh). It logged a ✓ and left new highlight rules on an old parser, which can make Neovim's : line print an error on every key.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The daily run no longer reports a failed tmux plugin on NixOS (maint/dotfiles-maint.sh). Nix supplies tmux's plugin manager as a read-only copy, which it took for missing, so it tried to download itself and the step ended in ✗ every day. A real plugin failure is still reported.",
       "core": true
     },
     {
@@ -5550,6 +5635,14 @@
       "repo": "dotfiles-FreeBSD",
       "version": "Unreleased",
       "category": "Added",
+      "kind": "feature",
+      "text": "An optional desktop. ./bootstrap.sh --desktop installs i3, the three-island bar and a translucent terminal under a FreeBSD wallpaper, reached over remote desktop (RDP), on FreeBSD 15.2 and 14.5.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "version": "Unreleased",
+      "category": "Added",
       "kind": "config",
       "text": "The FreeBSD layer, terminal only. ./bootstrap.sh installs the tools from pkg, links the shared configuration and makes zsh the login shell, on FreeBSD 15.2 and 14.5.",
       "core": false
@@ -5560,6 +5653,14 @@
       "category": "Added",
       "kind": "feature",
       "text": "up updates packages and never the base system, including on FreeBSD 15, where the base system can be packages too. It ends with how the base system stands; base-check shows it.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Neovim's Ruby tools install. FreeBSD packages gem apart from ruby, so ruby-lsp and rubocop failed with \"Could not find executable gem\". gem is now installed too.",
       "core": false
     },
     {
