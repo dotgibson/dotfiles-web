@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "generatedFrom": {
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "d6559132373ef3100606fa66e5f4031f8a2cdcc9",
+        "commit": "2c59e18a765728d1ae7d7d79ca08c58bcb6a2845",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "78aeff07024409ed1aa13f3a30a5311cb42caafb",
+        "commit": "650f33664fe1daf0c216f5f661a526aaa893f6c3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -64,7 +64,7 @@
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "6272b5659cce36d7d49dde06547c4f35dd4a54e7",
+        "commit": "e94dc744352f3710107e3bb9335672d8da220250",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -74,11 +74,17 @@
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
+      },
+      "dotfiles-FreeBSD": {
+        "commit": "0420d8111cea5862cdac26e335aaf659b4a8562f",
+        "branch": "main",
+        "defaultBranch": "main",
+        "dirty": false
       }
     }
   },
   "fleet": {
-    "publicRepos": 12,
+    "publicRepos": 13,
     "layers": 3
   },
   "releases": {
@@ -145,13 +151,18 @@
         "ref": "v7.25.0",
         "carried": "7.25.0",
         "status": "current"
+      },
+      "dotfiles-FreeBSD": {
+        "ref": "v7.25.0",
+        "carried": "7.25.0",
+        "status": "current"
       }
     }
   },
   "core": {
     "version": "7.25.0",
     "sourcedModules": 14,
-    "zshLoc": 7883,
+    "zshLoc": 7885,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 32
@@ -164,6 +175,7 @@
     "dotfiles-openSUSE": 58,
     "dotfiles-Alpine": 74,
     "dotfiles-Gentoo": 42,
+    "dotfiles-FreeBSD": 73,
     "dotfiles-Offense-offensive": 90
   },
   "ci": {
@@ -178,7 +190,8 @@
     "dotfiles-openSUSE": true,
     "dotfiles-Alpine": true,
     "dotfiles-Gentoo": true,
-    "dotfiles-NixOS": true
+    "dotfiles-NixOS": true,
+    "dotfiles-FreeBSD": true
   },
   "changelog": [
     {
@@ -202,6 +215,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "up works on Alpine again (zsh/60-update.zsh). Alpine's setup makes sudo an alias for doas. up took the alias for the real program, so every upgrade stopped with command not found: sudo.",
+              "kind": "fix"
+            },
+            {
               "text": "maint-install --auto no longer ends in a red pkttyagent error on a box without polkit, such as a plain Debian. The setup had worked; loginctl was looking for a password helper that root does not need.",
               "kind": "fix"
             },
@@ -219,6 +236,18 @@
             },
             {
               "text": "The daily run repairs a half-installed Neovim syntax parser (maint/dotfiles-maint.sh). Closing Neovim while one was still building left it without its version file, and that one gap stopped every parser from updating, every day.",
+              "kind": "fix"
+            },
+            {
+              "text": "The daily run no longer leaves compilers running after it ends (maint/dotfiles-maint.sh). It closed Neovim while missing syntax parsers were still building, so they were never installed and every run started them again. One of them, gitcommit, makes gcc use memory without limit, enough to fill the swap of a 4 GB machine. The run waits for the builds now, stops any that take too long, and builds with a setting that avoids the runaway.",
+              "kind": "config"
+            },
+            {
+              "text": "The tmux bar shows your IP address on FreeBSD (tmux/scripts/tmux-netinfo.sh). The segment asked ip or macOS's ipconfig, so it stayed blank where only ifconfig exists. Bootstrap's by-hand hint for the login shell names FreeBSD's pw there too.",
+              "kind": "feature"
+            },
+            {
+              "text": "The daily run no longer waits ten minutes on tmux plugins on FreeBSD (maint/dotfiles-maint.sh). FreeBSD's timeout also waits for anything the command leaves running, and the plugin steps leave a tmux server.",
               "kind": "fix"
             }
           ]
@@ -2327,6 +2356,25 @@
           ]
         }
       ]
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "The FreeBSD layer, terminal only. ./bootstrap.sh installs the tools from pkg, links the shared configuration and makes zsh the login shell, on FreeBSD 15.2 and 14.5.",
+              "kind": "config"
+            },
+            {
+              "text": "up updates packages and never the base system, including on FreeBSD 15, where the base system can be packages too. It ends with how the base system stands; base-check shows it.",
+              "kind": "feature"
+            }
+          ]
+        }
+      ]
     }
   ],
   "feed": [
@@ -2344,6 +2392,14 @@
       "category": "Added",
       "kind": "feature",
       "text": "Undo a home-folder install with one command (./bootstrap.sh --home-remove). It removes the tools, links and daily job that --home-only set up, takes its block out of ~/.bashrc, and puts back the files it had moved aside. Files you have changed, shell history and plugin data are kept and named. --dry-run lists everything first.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "up works on Alpine again (zsh/60-update.zsh). Alpine's setup makes sudo an alias for doas. up took the alias for the real program, so every upgrade stopped with command not found: sudo.",
       "core": true
     },
     {
@@ -2384,6 +2440,30 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "The daily run repairs a half-installed Neovim syntax parser (maint/dotfiles-maint.sh). Closing Neovim while one was still building left it without its version file, and that one gap stopped every parser from updating, every day.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "The daily run no longer leaves compilers running after it ends (maint/dotfiles-maint.sh). It closed Neovim while missing syntax parsers were still building, so they were never installed and every run started them again. One of them, gitcommit, makes gcc use memory without limit, enough to fill the swap of a 4 GB machine. The run waits for the builds now, stops any that take too long, and builds with a setting that avoids the runaway.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "The tmux bar shows your IP address on FreeBSD (tmux/scripts/tmux-netinfo.sh). The segment asked ip or macOS's ipconfig, so it stayed blank where only ifconfig exists. Bootstrap's by-hand hint for the login shell names FreeBSD's pw there too.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The daily run no longer waits ten minutes on tmux plugins on FreeBSD (maint/dotfiles-maint.sh). FreeBSD's timeout also waits for anything the command leaves running, and the plugin steps leave a tmux server.",
       "core": true
     },
     {
@@ -5464,6 +5544,22 @@
       "category": "Fixed",
       "kind": "fix",
       "text": ".markdownlint.jsonc's header claimed the rules were \"mirrored from Core rather than CI-enforced\" and that \"lint.yml skips **.md entirely\". Both were true when written and neither survived dotgibson/dotfiles-core#592.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "The FreeBSD layer, terminal only. ./bootstrap.sh installs the tools from pkg, links the shared configuration and makes zsh the login shell, on FreeBSD 15.2 and 14.5.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "up updates packages and never the base system, including on FreeBSD 15, where the base system can be packages too. It ends with how the base system stands; base-check shows it.",
       "core": false
     },
     {
