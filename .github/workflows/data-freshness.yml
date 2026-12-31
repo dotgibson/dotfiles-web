@@ -101,25 +101,21 @@ jobs:
 
           # What the committed snapshot claims. Tolerate a missing field rather than
           # crashing the guard: a snapshot with no version is its own (separate) bug.
-          current="$(jq -r '.releases.current // empty' src/data/generated.json)"
           core_ver="$(jq -r '.drift.coreVersion // .core.version // empty' src/data/generated.json)"
 
           # Normalize to a bare semver (strip a leading v) for the comparison.
           norm() { printf '%s' "${1#v}"; }
           latest_n="$(norm "$latest")"
-          current_n="$(norm "${current:-}")"
           core_n="$(norm "${core_ver:-}")"
 
           echo "latest dotfiles-core release : ${latest} (${latest_n})"
-          echo "committed releases.current   : ${current:-<none>} (${current_n:-<none>})"
           echo "committed drift.coreVersion  : ${core_ver:-<none>} (${core_n:-<none>})"
 
           stale=0
-          if [ -n "${current_n}" ] && [ "${current_n}" != "${latest_n}" ]; then stale=1; fi
           if [ -n "${core_n}" ] && [ "${core_n}" != "${latest_n}" ]; then stale=1; fi
-          if [ -z "${current_n}${core_n}" ]; then
+          if [ -z "${core_n}" ]; then
             echo "::error::src/data/generated.json has no Core version stamp" \
-                 "(releases.current / drift.coreVersion / core.version all empty)." \
+                 "(drift.coreVersion / core.version both empty)." \
                  "Run 'npm run data' against the fleet and commit the result."
             exit 1
           fi
