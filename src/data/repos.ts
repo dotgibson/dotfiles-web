@@ -546,4 +546,46 @@ exec zsh`,
     ],
     docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
   },
+  {
+    name: 'dotfiles-FreeBSD',
+    layer: 'os',
+    status: 'beta',
+    icon: '◭',
+    blurb:
+      'The one BSD. Everything comes from pkg, and updates leave the FreeBSD base system alone. Terminal only for now; there is no desktop setup yet.',
+    highlights: ['pkg', 'not Linux', 'base system left alone', 'terminal only'],
+    install: `# as root, once (put your user name in place of "you"):
+pkg install -y bash git sudo
+echo '%wheel ALL=(ALL:ALL) ALL' > /usr/local/etc/sudoers.d/wheel
+pw groupmod wheel -m you
+# log out and back in as yourself, then:
+git clone https://github.com/dotgibson/dotfiles-FreeBSD ~/dotfiles-FreeBSD
+cd ~/dotfiles-FreeBSD
+./bootstrap.sh
+exec zsh`,
+    installNote:
+      'FreeBSD starts without bash, git or sudo, and the installer needs all three. Tested on FreeBSD 15.2 and 14.5 on Intel and AMD; ARM is untested. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+    specifics: [
+      {
+        label: 'Packages and the base system stay apart',
+        detail:
+          'On FreeBSD 15 the base system can itself be made of packages, so a plain pkg upgrade would replace the kernel too. pkgu upgrades only your packages, and base-check says how the base system stands and which command updates it.',
+      },
+      {
+        label: 'Languages come from pkg',
+        detail:
+          'Node, Python, Go, Ruby, Rust and Lua are FreeBSD packages here. mise, which installs them on the Linux distros, is not used.',
+      },
+      {
+        label: 'Two tools are missing',
+        detail: 'sesh and watchexec have no FreeBSD package, so they are left out.',
+      },
+      {
+        label: 'Beware the package named op',
+        detail:
+          'It is a sudo-like tool, not the 1Password command. That one is 1password-client2.',
+      },
+    ],
+    docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
+  },
 ];

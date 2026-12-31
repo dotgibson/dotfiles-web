@@ -379,4 +379,21 @@ export const targets: BootstrapTarget[] = [
       'It never runs chsh. Declare the login shell in nix/nixos.nix (users.users.<you>.shell = pkgs.zsh — the bootstrap prints the line), rebuild, then log in again.',
     ],
   },
+  {
+    // Not Linux, but the same driver: it hands over to blib_main with no private flags.
+    id: 'freebsd',
+    label: 'FreeBSD',
+    repo: 'dotfiles-FreeBSD',
+    dialect: 'sh',
+    entry: './bootstrap.sh',
+    cloneDir: '~/dotfiles-FreeBSD',
+    modules: true,
+    blurb:
+      'Everything from pkg, with the FreeBSD base system left alone. Terminal only for now. Install bash, git and sudo as root first.',
+    flags: [linksOnly, dryRun],
+    notes: [
+      'FreeBSD starts without bash, git or sudo. As root, run `pkg install -y bash git sudo` and give your user sudo before this command; the README has the exact lines.',
+      'Tested on FreeBSD 15.2 and 14.5 on Intel and AMD. ARM is untested.',
+    ],
+  },
 ];

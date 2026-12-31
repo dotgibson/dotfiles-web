@@ -50,13 +50,13 @@ const short = (n: string) => n.replace(/^dotfiles-/, '');
 // ── layout (viewBox units) ────────────────────────────────────────────────────
 const W = 980;
 const H = 470;
-const padX = 28;
+const padX = 16;
 const N = consumers.length;
 // Defensive (component is data-driven from repos.ts): never divide by zero — a
 // core-only list renders just the hub — and never emit a negative/oversized node
 // width as the fleet grows. Below ~56px nodes start to crowd but the SVG stays valid.
 const slot = (W - 2 * padX) / Math.max(N, 1);
-const nodeW = Math.max(56, Math.min(112, slot - 14));
+const nodeW = Math.max(56, Math.min(112, slot - 7));
 const nodeH = 58;
 const rowY = 320; // top edge of the consumer-node row
 const coreW = 250;
@@ -73,10 +73,9 @@ const nodes = consumers.map((r, i) => {
     name: r.name,
     label: short(r.name),
     layer: r.layer,
-    // Subtitles sit under a ~70-unit node once the row holds eleven, where 10.5px mono is
-    // ~6.3 units a glyph: the old 'OS + offensive' / 'OS + defensive' (88 units each)
-    // collided with each other as neighbours. Twelve glyphs clears between two neighbours.
-    sub: r.layer === 'role' ? (r.name === 'dotfiles-Defense' ? 'OS + defense' : 'OS + offense') : r.layer === 'host' ? `${r.mirrors?.length ?? 0} mirrors` : layerMeta[r.layer].label,
+    // Subtitles sit inside a ~72-unit node once the row holds twelve, where 10.5px mono is
+    // ~6.3 units a glyph: 'OS + offense' (76 units) spills over the box, eleven glyphs fit.
+    sub: r.layer === 'role' ? (r.name === 'dotfiles-Defense' ? '+ defense' : '+ offense') : r.layer === 'host' ? `${r.mirrors?.length ?? 0} mirrors` : layerMeta[r.layer].label,
     x: cx - nodeW / 2,
     cx,
     dashed: r.layer === 'host', // Windows: select-asset mirror, not the full Core tree
