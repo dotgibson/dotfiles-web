@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "generatedFrom": {
     "repo": "dotfiles-core",
     "path": "theme/palette.toml",
-    "commit": "d6559132373ef3100606fa66e5f4031f8a2cdcc9",
+    "commit": "2c59e18a765728d1ae7d7d79ca08c58bcb6a2845",
     "branch": "main",
     "defaultBranch": "main",
     "dirty": false,

@@ -76,6 +76,17 @@ const platforms = [
     ],
   },
   {
+    // The command assumes bash, git and sudo, which a fresh FreeBSD lacks; the guide in
+    // src/data/install.ts has that first step.
+    id: 'freebsd',
+    label: 'FreeBSD',
+    repo: 'dotfiles-FreeBSD',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
     id: 'windows',
     label: 'Windows',
     repo: 'dotfiles-Windows',

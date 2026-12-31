@@ -209,4 +209,41 @@ export const platforms: Platform[] = [
       },
     ],
   },
+  {
+    // Its own platform, not a line in `linux`: a fresh FreeBSD has no bash, git or sudo, so
+    // there is a step as root before the clone.
+    id: 'freebsd',
+    label: 'FreeBSD',
+    repo: 'dotfiles-FreeBSD',
+    available: true,
+    intro:
+      'The same terminal on FreeBSD, installed from its own packages. Tested on 15.2 and 14.5 on Intel and AMD; ARM is untested, and there is no desktop setup yet.',
+    steps: [
+      {
+        title: 'Prepare the system, as root',
+        body: 'FreeBSD starts without bash, git or sudo, and the installer needs all three. Put your own user name in place of you, then log out and back in as yourself.',
+        code: "pkg install -y bash git sudo\necho '%wheel ALL=(ALL:ALL) ALL' > /usr/local/etc/sudoers.d/wheel\npw groupmod wheel -m you",
+      },
+      {
+        title: 'Clone the repo',
+        body: 'Core is already vendored under core/, so the clone is self-contained.',
+        code: 'git clone https://github.com/dotgibson/dotfiles-FreeBSD ~/dotfiles-FreeBSD\ncd ~/dotfiles-FreeBSD',
+      },
+      {
+        title: 'Preview the plan (optional)',
+        body: 'Lists every package and link it would add, and changes nothing.',
+        code: './bootstrap.sh --dry-run',
+      },
+      {
+        title: 'Install',
+        body: 'Installs the packages, links the configuration and makes zsh your login shell. It is safe to run again.',
+        code: './bootstrap.sh\nexec zsh',
+      },
+      {
+        title: 'Updating later',
+        body: 'pkgu upgrades your packages and never the base system. base-check says how the base system stands and which command updates it.',
+        code: 'pkgu\nbase-check',
+      },
+    ],
+  },
 ];
