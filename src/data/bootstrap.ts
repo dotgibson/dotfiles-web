@@ -389,7 +389,7 @@ export const targets: BootstrapTarget[] = [
     cloneDir: '~/dotfiles-FreeBSD',
     modules: true,
     blurb:
-      'Everything from pkg, with the FreeBSD base system left alone. Terminal only for now. Install bash, git and sudo as root first.',
+      'Everything from pkg, with the FreeBSD base system left alone. Add --desktop for the i3 desktop. Install bash, git and sudo as root first.',
     flags: [linksOnly, dryRun],
     notes: [
       'FreeBSD starts without bash, git or sudo. As root, run `pkg install -y bash git sudo` and give your user sudo before this command; the README has the exact lines.',
@@ -405,7 +405,7 @@ export const targets: BootstrapTarget[] = [
     cloneDir: '~/dotfiles-Void',
     modules: true,
     blurb:
-      'Everything from xbps, with cron turned on as a runit service. Terminal only for now. Install git first.',
+      'Everything from xbps, with cron turned on as a runit service. Add --desktop for the i3 desktop. Install git first.',
     flags: [linksOnly, dryRun],
     notes: [
       'A new Void system has no git. Run `sudo xbps-install -Syu xbps` and `sudo xbps-install -Syu git` before this command.',

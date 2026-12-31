@@ -217,7 +217,7 @@ export const platforms: Platform[] = [
     repo: 'dotfiles-FreeBSD',
     available: true,
     intro:
-      'The same terminal on FreeBSD, installed from its own packages. Tested on 15.2 and 14.5 on Intel and AMD; ARM is untested, and there is no desktop setup yet.',
+      'The same terminal on FreeBSD, installed from its own packages. Tested on 15.2 and 14.5 on Intel and AMD; ARM is untested. The desktop is optional.',
     steps: [
       {
         title: 'Prepare the system, as root',
@@ -240,9 +240,14 @@ export const platforms: Platform[] = [
         code: './bootstrap.sh\nexec zsh',
       },
       {
+        title: 'Desktop (optional)',
+        body: 'Adds the i3 desktop and remote access to it. Set a password, then connect any remote desktop (RDP) client to the machine. The login opens the desktop, with a FreeBSD wallpaper.',
+        code: './bootstrap.sh --desktop\nsudo passwd "$USER"',
+      },
+      {
         title: 'Updating later',
-        body: 'pkgu upgrades your packages and never the base system. base-check says how the base system stands and which command updates it.',
-        code: 'pkgu\nbase-check',
+        body: 'up updates your packages and never the base system. It ends by saying how the base system stands and which command updates it.',
+        code: 'up',
       },
     ],
   },
@@ -254,7 +259,7 @@ export const platforms: Platform[] = [
     repo: 'dotfiles-Void',
     available: true,
     intro:
-      'The same terminal on Void Linux, installed from its own packages. For the standard (glibc) edition on Intel, AMD and ARM; the musl edition is not supported, and there is no desktop setup yet.',
+      'The same terminal on Void Linux, installed from its own packages. For the standard (glibc) edition on Intel, AMD and ARM; the musl edition is not supported. The desktop is optional.',
     steps: [
       {
         title: 'Install git',
@@ -277,9 +282,14 @@ export const platforms: Platform[] = [
         code: './bootstrap.sh\nexec zsh',
       },
       {
+        title: 'Desktop (optional)',
+        body: 'Adds the i3 desktop and remote access to it, which is built from source in a few minutes. Set a password, then connect any remote desktop (RDP) client to the machine. The login opens the desktop, with Void’s logo as the wallpaper. Run the installer with --desktop again after an upgrade of xorg-server.',
+        code: './bootstrap.sh --desktop\nsudo passwd "$USER"',
+      },
+      {
         title: 'Updating later',
-        body: 'xbu updates the whole system, because Void has no safe way to update only some packages. Reboot after a kernel update.',
-        code: 'xbu',
+        body: 'up updates the whole system, because Void has no safe way to update only some packages. Reboot after a kernel update.',
+        code: 'up',
       },
     ],
   },
