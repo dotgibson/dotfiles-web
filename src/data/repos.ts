@@ -552,8 +552,8 @@ exec zsh`,
     status: 'beta',
     icon: '◭',
     blurb:
-      'The one BSD. Everything comes from pkg, and updates leave the FreeBSD base system alone. Terminal only for now; there is no desktop setup yet.',
-    highlights: ['pkg', 'not Linux', 'base system left alone', 'terminal only'],
+      'The one BSD. Everything comes from pkg, and updates leave the FreeBSD base system alone. The tiling desktop is optional.',
+    highlights: ['pkg', 'not Linux', 'base system left alone', 'optional desktop'],
     install: `# as root, once (put your user name in place of "you"):
 pkg install -y bash git sudo
 echo '%wheel ALL=(ALL:ALL) ALL' > /usr/local/etc/sudoers.d/wheel
@@ -564,12 +564,12 @@ cd ~/dotfiles-FreeBSD
 ./bootstrap.sh
 exec zsh`,
     installNote:
-      'FreeBSD starts without bash, git or sudo, and the installer needs all three. Tested on FreeBSD 15.2 and 14.5 on Intel and AMD; ARM is untested. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+      'FreeBSD starts without bash, git or sudo, and the installer needs all three. Tested on FreeBSD 15.2 and 14.5 on Intel and AMD; ARM is untested. Flags: --desktop (the i3 desktop over RDP), --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
     specifics: [
       {
         label: 'Packages and the base system stay apart',
         detail:
-          'On FreeBSD 15 the base system can itself be made of packages, so a plain pkg upgrade would replace the kernel too. pkgu upgrades only your packages, and base-check says how the base system stands and which command updates it.',
+          'On FreeBSD 15 the base system can itself be made of packages, so a plain pkg upgrade would replace the kernel too. up updates only your packages, then says how the base system stands and which command updates it.',
       },
       {
         label: 'Languages come from pkg',
@@ -594,8 +594,8 @@ exec zsh`,
     status: 'beta',
     icon: '◌',
     blurb:
-      'Void Linux: binary packages from xbps, and runit instead of systemd. Terminal only for now; there is no desktop setup yet.',
-    highlights: ['xbps', 'runit', 'rolling release', 'terminal only'],
+      'Void Linux: binary packages from xbps, and runit instead of systemd. The tiling desktop is optional.',
+    highlights: ['xbps', 'runit', 'rolling release', 'optional desktop'],
     install: `sudo xbps-install -Syu xbps
 sudo xbps-install -Syu git
 git clone https://github.com/dotgibson/dotfiles-Void ~/dotfiles-Void
@@ -603,7 +603,7 @@ cd ~/dotfiles-Void
 ./bootstrap.sh
 exec zsh`,
     installNote:
-      'For the standard (glibc) edition on Intel, AMD and ARM; the installer refuses the musl edition. It has been installed for real in Void containers on both kinds of processor, not yet on a booted machine. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+      'For the standard (glibc) edition on Intel, AMD and ARM; the installer refuses the musl edition. It has been installed for real in Void containers on both kinds of processor, not yet on a booted machine. Flags: --desktop (the i3 desktop over RDP), --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
     specifics: [
       {
         label: 'Services are runit’s',
