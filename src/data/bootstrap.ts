@@ -396,4 +396,20 @@ export const targets: BootstrapTarget[] = [
       'Tested on FreeBSD 15.2 and 14.5 on Intel and AMD. ARM is untested.',
     ],
   },
+  {
+    id: 'void',
+    label: 'Void Linux',
+    repo: 'dotfiles-Void',
+    dialect: 'sh',
+    entry: './bootstrap.sh',
+    cloneDir: '~/dotfiles-Void',
+    modules: true,
+    blurb:
+      'Everything from xbps, with cron turned on as a runit service. Terminal only for now. Install git first.',
+    flags: [linksOnly, dryRun],
+    notes: [
+      'A new Void system has no git. Run `sudo xbps-install -Syu xbps` and `sudo xbps-install -Syu git` before this command.',
+      'For the standard (glibc) edition, on Intel, AMD and ARM. The musl edition is refused with a message.',
+    ],
+  },
 ];

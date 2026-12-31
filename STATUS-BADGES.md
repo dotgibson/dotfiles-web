@@ -1,5 +1,5 @@
 <!--
-  STATUS-BADGES.md — copy-paste CI status badges for the thirteen-repo fleet.
+  STATUS-BADGES.md — copy-paste CI status badges for the fourteen-repo fleet.
 
   Two ready-to-integrate blocks:
     1. Markdown table  — drop into any README / docs page.
@@ -13,7 +13,7 @@
 
   Workflow file per repo:
     • dotfiles-core / -MacBook / -Windows  → ci.yml   (full existing pipeline)
-    • the ten distro/role repos            → lint.yml (shellcheck · shfmt · syntax)
+    • the eleven distro/role repos         → lint.yml (shellcheck · shfmt · syntax)
 
   When a repo's primary workflow file is renamed, update the matching row/card.
 -->
@@ -39,6 +39,7 @@ Live build status for every repository in the fleet. Owner: **dotgibson**.
 | [dotfiles-Gentoo](https://github.com/dotgibson/dotfiles-Gentoo) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-Gentoo/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-Gentoo/actions/workflows/lint.yml) |
 | [dotfiles-NixOS](https://github.com/dotgibson/dotfiles-NixOS) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-NixOS/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-NixOS/actions/workflows/lint.yml) |
 | [dotfiles-FreeBSD](https://github.com/dotgibson/dotfiles-FreeBSD) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-FreeBSD/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-FreeBSD/actions/workflows/lint.yml) |
+| [dotfiles-Void](https://github.com/dotgibson/dotfiles-Void) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml) |
 
 ## 2. HTML grid block (Astro showcase)
 
@@ -50,7 +51,7 @@ component.
 ```html
 <section class="ci-badges" aria-label="Fleet CI status">
   <h2 class="ci-badges__title">Continuous integration</h2>
-  <p class="ci-badges__lead">Live build status across the thirteen-repo fleet.</p>
+  <p class="ci-badges__lead">Live build status across the fourteen-repo fleet.</p>
 
   <div class="ci-badges__grid">
     <!-- Core -->
@@ -181,6 +182,16 @@ component.
       </div>
       <img class="ci-card__badge" loading="lazy" alt="dotfiles-FreeBSD lint status"
         src="https://github.com/dotgibson/dotfiles-FreeBSD/actions/workflows/lint.yml/badge.svg" />
+    </a>
+
+    <!-- Void -->
+    <a class="ci-card" href="https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml" target="_blank" rel="noopener">
+      <div class="ci-card__head">
+        <span class="ci-card__name">◌ dotfiles-Void</span>
+        <span class="ci-card__layer tone-blue">OS-native</span>
+      </div>
+      <img class="ci-card__badge" loading="lazy" alt="dotfiles-Void lint status"
+        src="https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml/badge.svg" />
     </a>
   </div>
 </section>

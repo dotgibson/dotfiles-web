@@ -246,4 +246,41 @@ export const platforms: Platform[] = [
       },
     ],
   },
+  {
+    // Its own platform, not a line in `linux`: a fresh Void has no git, and the installer
+    // updates the whole system first because Void is a rolling release.
+    id: 'void',
+    label: 'Void Linux',
+    repo: 'dotfiles-Void',
+    available: true,
+    intro:
+      'The same terminal on Void Linux, installed from its own packages. For the standard (glibc) edition on Intel, AMD and ARM; the musl edition is not supported, and there is no desktop setup yet.',
+    steps: [
+      {
+        title: 'Install git',
+        body: 'A new Void system has no git. The first line updates the package manager itself, which Void asks for before anything else.',
+        code: 'sudo xbps-install -Syu xbps\nsudo xbps-install -Syu git',
+      },
+      {
+        title: 'Clone the repo',
+        body: 'Core is already vendored under core/, so the clone is self-contained.',
+        code: 'git clone https://github.com/dotgibson/dotfiles-Void ~/dotfiles-Void\ncd ~/dotfiles-Void',
+      },
+      {
+        title: 'Preview the plan (optional)',
+        body: 'Lists every package and link it would add, and changes nothing.',
+        code: './bootstrap.sh --dry-run',
+      },
+      {
+        title: 'Install',
+        body: 'Updates the system, installs the packages, links the configuration, turns on cron and makes zsh your login shell. It is safe to run again.',
+        code: './bootstrap.sh\nexec zsh',
+      },
+      {
+        title: 'Updating later',
+        body: 'xbu updates the whole system, because Void has no safe way to update only some packages. Reboot after a kernel update.',
+        code: 'xbu',
+      },
+    ],
+  },
 ];
