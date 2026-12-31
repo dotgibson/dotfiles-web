@@ -35,7 +35,7 @@ snapshot. What CI actually guarantees:
   if it predates recent activity in the source repo say so rather than certifying the
   numbers.
 - **`generated.json` used to be the weakly-checked one, and that is what changed.** It was
-  never outside a gate — `check` has always compared `.releases.current` /
+  never outside a gate — `check` has always compared
   `.drift.coreVersion` against the latest `dotfiles-core` release — but that is one string
   out of ~2200 lines, so package counts, CI flags, the changelog, `fleet.publicRepos`,
   every `core.*` metric and all twelve per-repo `drift` entries went unvalidated. That is

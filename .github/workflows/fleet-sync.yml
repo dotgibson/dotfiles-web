@@ -82,9 +82,9 @@ jobs:
   #   2. has any repo in scripts/fleet-repos.txt moved past the SHA the committed data was
   #      generated from?                                            (fourteen API calls)
   #
-  # Neither subsumes the other, which is why both are kept. releases.current is derived from
-  # Core's CHANGELOG.md headings rather than from the releases API (deriveReleases() in
-  # collect-metrics.mjs), so a release cut on an already-committed commit moves no head SHA
+  # Neither subsumes the other, which is why both are kept. drift.coreVersion is read from
+  # Core's own core.version file rather than from the releases API (collect-metrics.mjs), so
+  # a release cut on an already-committed commit moves no head SHA
   # and only (1) sees it; everything in the list above moves a head SHA without touching a
   # version string and only (2) sees it. The same reasoning keeps data-freshness.yml's
   # `check` job beside its `derived-data` job.
@@ -270,7 +270,7 @@ jobs:
           # identically (strip a leading v) so the two guards can never disagree about what
           # "level" means. An absent stamp normalizes to empty, never matches a real tag, and
           # so refreshes — the right call for a snapshot that can't say what it documents.
-          committed="$(jq -r '.releases.current // .drift.coreVersion // empty' src/data/generated.json)"
+          committed="$(jq -r '.drift.coreVersion // .core.version // empty' src/data/generated.json)"
           norm() { printf '%s' "${1#v}"; }
           behind=no
           if [ -n "${LATEST}" ] && [ "$(norm "$LATEST")" != "$(norm "${committed:-}")" ]; then
