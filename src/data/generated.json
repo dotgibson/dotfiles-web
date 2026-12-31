@@ -4,13 +4,13 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "25c10c00dfb2210c8826dc387ea716d97c097a0d",
+        "commit": "9703a3105fc6701b04ffa7a4c7019cc49cc51304",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "650f33664fe1daf0c216f5f661a526aaa893f6c3",
+        "commit": "d67bdc7b75bcebb5f6f10815afe7dec43eee248e",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,67 +22,67 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "2abcc31b482baca96a8e08445f17ff9315bbd05a",
+        "commit": "cc706670b9f17c4ff6f25669f4dbe1428492acb0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "8462fc9ec5ea0f7d6f295317ee3085d2ccd6df3a",
+        "commit": "d456b7758f31492f169424d455998bfb1c60fe85",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "1d6979bcb0d443837286080cfca43b69bd6d1d50",
+        "commit": "ab325f983ec32a7224655dfd8fd554380e432ff5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Arch": {
-        "commit": "3be8ba65675a8ba6664eaf799d5dc568e291c4ac",
+        "commit": "af1fe326378c6adcc5bd455ca05d3c6489c40fe6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "14cc7f6499f3d0e8b5674d8eaee3ec26ab4a3236",
+        "commit": "48ec47ad322f38096eea264f0cb60618b3c88ce6",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "832cb8668828b14f2d517477ed4624fbda33dbef",
+        "commit": "bd93678f89e7fbc4bfc8242a2c2df21f627cf611",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "563a69c8635d31871bfe786ba61c00367c5d9f13",
+        "commit": "88ba27a8555ecb277ccab6e11a8d7cbabc2907e5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "e94dc744352f3710107e3bb9335672d8da220250",
+        "commit": "8d795b7d860882f6ffe523f825b739c67c03fcb0",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-NixOS": {
-        "commit": "9deb5bf0fde1c6b3401fc5abb9b23e4d2b5a5ef5",
+        "commit": "64cbf5030c5bfd93f752d7cbfcd07be9d62a140f",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-FreeBSD": {
-        "commit": "f6ba074033eb967b2a1e59fec2287d883ad41ff5",
+        "commit": "5322897ac664c45f71e77268d91c7e0e864d5ff9",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Void": {
-        "commit": "f2377e800ea88c46ad3e4ede65df77d687799114",
+        "commit": "b3c356dfd1d2afe62e2e0c268bccee049d61ded3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -103,9 +103,9 @@
     "coreVersion": "7.26.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -114,66 +114,66 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Arch": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Alpine": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Gentoo": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-NixOS": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-FreeBSD": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       },
       "dotfiles-Void": {
-        "ref": "v7.25.0",
-        "carried": "7.25.0",
-        "status": "behind"
+        "ref": "v7.26.0",
+        "carried": "7.26.0",
+        "status": "current"
       }
     }
   },
   "core": {
     "version": "7.26.0",
     "sourcedModules": 14,
-    "zshLoc": 7907,
+    "zshLoc": 7935,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 32
@@ -187,7 +187,7 @@
     "dotfiles-Alpine": 74,
     "dotfiles-Gentoo": 42,
     "dotfiles-FreeBSD": 74,
-    "dotfiles-Void": 57,
+    "dotfiles-Void": 58,
     "dotfiles-Offense-offensive": 90
   },
   "ci": {
@@ -207,6 +207,51 @@
     "dotfiles-Void": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "Void Linux joins the fleet (scripts/os-repos.txt). dotfiles-Void gets every Core release from now on, as a community-maintained repo, and has its own columns in PORTING-MATRIX.md.",
+              "kind": "feature"
+            }
+          ]
+        },
+        {
+          "category": "Changed",
+          "items": [
+            {
+              "text": "Git's file-system monitor is off by default (git/gitconfig). It leaves one background process running for every repo that is touched, including each tmux, zsh and Neovim plugin: 74 of them, about 389 MB, on a new Bazzite machine. For one big repo, turn it on there with git config core.fsmonitor true. Processes already running stop at the next restart.",
+              "kind": "config"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "Typing is no longer garbled on a home-folder install (lib/home-lib.sh). The zsh it downloads could not find its terminal descriptions, so it could not move the cursor and pwd showed as pwdpw. New installs are right, and an existing one is repaired by its next daily update or ./bootstrap.sh run.",
+              "kind": "feature"
+            },
+            {
+              "text": "A home-folder install no longer tries sudo at every prompt. The prompt's sudo marker did, and for someone who may not use sudo each try was an error in the system log. The marker is off there (zsh/00-tools.zsh).",
+              "kind": "fix"
+            },
+            {
+              "text": "core-doctor on a home-folder install stops listing nine tools as missing that such an install never brings, and stops naming a package manager that is not yours to use, such as Bazzite's brew.",
+              "kind": "fix"
+            },
+            {
+              "text": "--home-remove names every folder it keeps, including ~/.atuin, where your shell history and its key can be.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.26.0",
@@ -2371,6 +2416,10 @@
           "category": "Fixed",
           "items": [
             {
+              "text": "The prompt's ❖ and ✘, and the ✨ in Core's update line, no longer show as empty boxes on the desktop. The terminal font lacks them, so two fallback fonts are installed too. Run ./bootstrap.sh --desktop again to get them.",
+              "kind": "fix"
+            },
+            {
               "text": "Neovim's Ruby tools install. FreeBSD packages gem apart from ruby, so ruby-lsp and rubocop failed with \"Could not find executable gem\". gem is now installed too.",
               "kind": "fix"
             }
@@ -2403,11 +2452,72 @@
               "kind": "config"
             }
           ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "The prompt's ❖ and ✘, and the ✨ in Core's update line, no longer show as empty boxes on the desktop. The terminal font lacks them, so two fallback fonts are installed too. Run ./bootstrap.sh --desktop again to get them.",
+              "kind": "fix"
+            },
+            {
+              "text": "Typed letters no longer double inside tmux (p showed as ppwd). Void does not install the description of tmux's terminal, so zsh could not move the cursor back to draw its suggestion. ncurses-term is now in the package list; run ./bootstrap.sh again to get it.",
+              "kind": "fix"
+            }
+          ]
         }
       ]
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "Void Linux joins the fleet (scripts/os-repos.txt). dotfiles-Void gets every Core release from now on, as a community-maintained repo, and has its own columns in PORTING-MATRIX.md.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Changed",
+      "kind": "config",
+      "text": "Git's file-system monitor is off by default (git/gitconfig). It leaves one background process running for every repo that is touched, including each tmux, zsh and Neovim plugin: 74 of them, about 389 MB, on a new Bazzite machine. For one big repo, turn it on there with git config core.fsmonitor true. Processes already running stop at the next restart.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "Typing is no longer garbled on a home-folder install (lib/home-lib.sh). The zsh it downloads could not find its terminal descriptions, so it could not move the cursor and pwd showed as pwdpw. New installs are right, and an existing one is repaired by its next daily update or ./bootstrap.sh run.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "A home-folder install no longer tries sudo at every prompt. The prompt's sudo marker did, and for someone who may not use sudo each try was an error in the system log. The marker is off there (zsh/00-tools.zsh).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "core-doctor on a home-folder install stops listing nine tools as missing that such an install never brings, and stops naming a package manager that is not yours to use, such as Bazzite's brew.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "--home-remove names every folder it keeps, including ~/.atuin, where your shell history and its key can be.",
+      "core": true
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",
@@ -5517,6 +5627,14 @@
       "version": "Unreleased",
       "category": "Fixed",
       "kind": "fix",
+      "text": "The prompt's ❖ and ✘, and the ✨ in Core's update line, no longer show as empty boxes on the desktop. The terminal font lacks them, so two fallback fonts are installed too. Run ./bootstrap.sh --desktop again to get them.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
       "text": "Neovim's Ruby tools install. FreeBSD packages gem apart from ruby, so ruby-lsp and rubocop failed with \"Could not find executable gem\". gem is now installed too.",
       "core": false
     },
@@ -5542,6 +5660,22 @@
       "category": "Changed",
       "kind": "config",
       "text": "Running ./bootstrap.sh again installs only what is missing, so xbps no longer prints an error for every package that is already there.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Void",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "The prompt's ❖ and ✘, and the ✨ in Core's update line, no longer show as empty boxes on the desktop. The terminal font lacks them, so two fallback fonts are installed too. Run ./bootstrap.sh --desktop again to get them.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Void",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "Typed letters no longer double inside tmux (p showed as ppwd). Void does not install the description of tmux's terminal, so zsh could not move the cursor back to draw its suggestion. ncurses-term is now in the package list; run ./bootstrap.sh again to get it.",
       "core": false
     },
     {
