@@ -29,19 +29,13 @@ export function isValidRef(channel: string): boolean {
 }
 
 // Release channels surfaced by the docs version-switcher (Get Started + Generator).
-// DERIVED FROM THE FLEET, not hand-maintained: scripts/collect-metrics.mjs reads
-// dotfiles-core's CHANGELOG version headers and writes them to
-// `generated.json.releases` (the newest few releases + the rolling 'main'). The site
-// just consumes that snapshot — cut a release, regenerate the data, and the switcher
-// updates itself. The docs still never hit the GitHub API at build time, so every
-// published install command stays deterministic and an older rebuild can't silently
-// change which versions it offers.
+// Read from `generated.json.releases`, which scripts/collect-metrics.mjs writes. Today that
+// is only 'main', because the OS and role repos do not carry Core's tags; see the note there.
 //
-//   • 'main' is always the rolling channel — clones track the default branch, so no
+//   • 'main' is always the rolling channel: clones track the default branch, so no
 //     `--branch` flag is emitted.
-//   • Each tag (e.g. 'v2.2.0') pins a hermetic release: because Core is vendored as a
-//     real copy and the commit is recorded in `core.lock`, a tagged OS-repo clone carries
-//     the exact Core it was tested with, so the same three-command install works for ANY tag.
+//   • A tag (e.g. 'v2.2.0') emits `--branch <tag>`, so it must exist in EVERY repo the
+//     install commands clone.
 //
 // Defensive: an older generated.json without `releases`, or any malformed entry,
 // degrades to a main-only rolling pill rather than throwing. Typed with widened

@@ -593,25 +593,12 @@ for (const name of osRepos) {
   driftRepos[name] = { ref, carried, status };
 }
 
-// ── Release channels for the docs version-switcher (derived from the fleet) ──
-// dotfiles-core's CHANGELOG version headers are the canonical release list; the
-// switcher offers the newest few releases plus the rolling 'main'. Cutting a
-// release and regenerating this file updates the switcher automatically, so
-// src/data/site.ts never hand-maintains a version list. Degrades to main-only
-// when core has no tagged releases yet.
-const MAX_RELEASE_CHANNELS = 3;
-function deriveReleases() {
-  const file = join(coreDir, 'CHANGELOG.md');
-  if (!existsSync(file)) return { current: 'main', channels: ['main'] };
-  const tags = [];
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
-    const m = line.match(/^##\s+\[(v\d+\.\d+\.\d+)\]/); // released headers only (skip [Unreleased])
-    if (m && !tags.includes(m[1])) tags.push(m[1]); // CHANGELOG is newest-first
-  }
-  if (!tags.length) return { current: 'main', channels: ['main'] };
-  return { current: tags[0], channels: [...tags.slice(0, MAX_RELEASE_CHANNELS), 'main'] };
-}
-const releases = deriveReleases();
+// ── Release channels for the docs version-switcher ───────────────────────────
+// Only the rolling 'main'. The tags in dotfiles-core's CHANGELOG are Core's own: every OS
+// and role repo has its own version line (dotfiles-Fedora v1.3.x, dotfiles-NixOS v0.1.x),
+// so `git clone --branch <Core tag>` of any of them fails with "Remote branch not found".
+// Offering a pinned version again needs one list of tags PER REPO here, not Core's.
+const releases = { current: 'main', channels: ['main'] };
 
 // Provenance stamp, same rationale as corpus.json / coverage.json but per-repo, since
 // this file's figures come from twelve sources rather than one. Until now generated.json

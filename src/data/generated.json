@@ -82,11 +82,8 @@
     "layers": 3
   },
   "releases": {
-    "current": "v7.25.0",
+    "current": "main",
     "channels": [
-      "v7.25.0",
-      "v7.24.0",
-      "v7.23.0",
       "main"
     ]
   },

@@ -60,11 +60,17 @@ const showSelect = channels.length > 1 || release.current !== 'main';
       <div class="card verbar">
         <div class="verbar__copy">
           <h3>Version</h3>
-          <p class="muted">
-            Pick a release to pin the commands below. Tagged releases are
-            <strong>hermetic</strong> — Core is vendored, so an older tag installs exactly
-            what it shipped with. <code>main</code> tracks the latest commit.
-          </p>
+          {
+            showSelect ? (
+              <p class="muted">
+                Pick a release to pin the commands below. <code>main</code> tracks the latest commit.
+              </p>
+            ) : (
+              <p class="muted">
+                The commands below install <code>main</code>, the latest version of each repo.
+              </p>
+            )
+          }
         </div>
         {
           showSelect ? (
