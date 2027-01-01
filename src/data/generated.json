@@ -4,13 +4,13 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "453dbe576e7a1b30f7492aa557ff36b6a4574784",
+        "commit": "5215219b826ebb38060f169284b31da403c33c1b",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "b803006a0550f9306104b7efd8736ddfeaf569bd",
+        "commit": "1ee728ef711e9e106bf944cb5071d4e589a58ef8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,13 +52,13 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "7eae1942e29d6013cf1b16c7aac1692500890d9d",
+        "commit": "fb45b9f72d86410c7dd10658e9303f1fe9fc87ef",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "4e0c8a62a9bf82a440425718fd0d7f53ddfe2b32",
+        "commit": "e5c5c2c0c7f17e7c6cfdb6b47e377926668ea9ff",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -184,7 +184,7 @@
     "dotfiles-Arch": 61,
     "dotfiles-Debian": 60,
     "dotfiles-openSUSE": 58,
-    "dotfiles-Alpine": 74,
+    "dotfiles-Alpine": 75,
     "dotfiles-Gentoo": 42,
     "dotfiles-FreeBSD": 74,
     "dotfiles-Void": 58,
@@ -207,6 +207,21 @@
     "dotfiles-Void": true
   },
   "changelog": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "./bootstrap.sh finishes after an automatic update that asked for it (lib/bootstrap-lib.sh). When the daily update's note named only that one repo, the run stopped at its last step with exit 1 and no message, so the note stayed and every new shell kept asking for the same command.",
+              "kind": "feature"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repo": "dotfiles-core",
       "version": "v7.26.1",
@@ -2446,6 +2461,14 @@
     }
   ],
   "feed": [
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "./bootstrap.sh finishes after an automatic update that asked for it (lib/bootstrap-lib.sh). When the daily update's note named only that one repo, the run stopped at its last step with exit 1 and no message, so the note stayed and every new shell kept asking for the same command.",
+      "core": true
+    },
     {
       "repo": "dotfiles-Windows",
       "version": "Unreleased",

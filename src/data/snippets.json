@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "453dbe576e7a1b30f7492aa557ff36b6a4574784",
+        "commit": "5215219b826ebb38060f169284b31da403c33c1b",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,13 +22,13 @@
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "b803006a0550f9306104b7efd8736ddfeaf569bd",
+        "commit": "1ee728ef711e9e106bf944cb5071d4e589a58ef8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Alpine": {
-        "commit": "4e0c8a62a9bf82a440425718fd0d7f53ddfe2b32",
+        "commit": "e5c5c2c0c7f17e7c6cfdb6b47e377926668ea9ff",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
