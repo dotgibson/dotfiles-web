@@ -4,7 +4,7 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "4e1affbd2f12a662d2b9e72244c9b8e652eb0850",
+        "commit": "fdc7411e076629ee9c0f959fcc91ea56318e70e8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,19 +22,19 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "4abff789f511ca85732396d169ce3696f2b8fb0c",
+        "commit": "e4704b9eb7c67a2d32138b3c60dd893640655817",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "da3289206a394b0e3c3b713a2129eca0c670c667",
+        "commit": "586ee332d1c5ac0c1d8db0e3ff8fa320dcb6151d",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "ca9a56d28ab1004f58b86e2f53d10b6b5453495a",
+        "commit": "2310c1418579515172477bbfda8f29f7fb31d5a5",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -52,7 +52,7 @@
         "dirty": false
       },
       "dotfiles-openSUSE": {
-        "commit": "fb45b9f72d86410c7dd10658e9303f1fe9fc87ef",
+        "commit": "6687e7aa9491e63d5d22bc3d3f833f4b24479a65",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -64,7 +64,7 @@
         "dirty": false
       },
       "dotfiles-Gentoo": {
-        "commit": "07cb6031d68be3c4968ce1c4d97d94feed3814d9",
+        "commit": "4fe787134d6e345e014b647f5e2f9c05ad75a0c3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -86,11 +86,29 @@
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
+      },
+      "dotfiles-Termux": {
+        "commit": "3def5533484a1c44c57b068edc282f25cd852521",
+        "branch": "main",
+        "defaultBranch": "main",
+        "dirty": false
+      },
+      "dotfiles-OpenBSD": {
+        "commit": "4f41f06182f4cf4ba8c56340f83e6dada677c82f",
+        "branch": "main",
+        "defaultBranch": "main",
+        "dirty": false
+      },
+      "dotfiles-NetBSD": {
+        "commit": "d5992be9f622b696fe506cc752ce69ed9f358534",
+        "branch": "main",
+        "defaultBranch": "main",
+        "dirty": false
       }
     }
   },
   "fleet": {
-    "publicRepos": 14,
+    "publicRepos": 17,
     "layers": 3
   },
   "releases": {
@@ -167,13 +185,28 @@
         "ref": "v7.26.1",
         "carried": "7.26.1",
         "status": "current"
+      },
+      "dotfiles-Termux": {
+        "ref": "v7.26.1",
+        "carried": "7.26.1",
+        "status": "current"
+      },
+      "dotfiles-OpenBSD": {
+        "ref": "v7.26.1",
+        "carried": "7.26.1",
+        "status": "current"
+      },
+      "dotfiles-NetBSD": {
+        "ref": "v7.26.1",
+        "carried": "7.26.1",
+        "status": "current"
       }
     }
   },
   "core": {
     "version": "7.26.1",
     "sourcedModules": 14,
-    "zshLoc": 7952,
+    "zshLoc": 7962,
     "gitAliases": 57,
     "pinnedPlugins": 8,
     "completions": 32
@@ -188,6 +221,9 @@
     "dotfiles-Gentoo": 42,
     "dotfiles-FreeBSD": 74,
     "dotfiles-Void": 58,
+    "dotfiles-Termux": 73,
+    "dotfiles-OpenBSD": 48,
+    "dotfiles-NetBSD": 56,
     "dotfiles-Offense-offensive": 90
   },
   "ci": {
@@ -204,7 +240,10 @@
     "dotfiles-Gentoo": true,
     "dotfiles-NixOS": true,
     "dotfiles-FreeBSD": true,
-    "dotfiles-Void": true
+    "dotfiles-Void": true,
+    "dotfiles-Termux": true,
+    "dotfiles-OpenBSD": true,
+    "dotfiles-NetBSD": true
   },
   "changelog": [
     {
@@ -236,6 +275,26 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "The daily update no longer fails on a parser Neovim is still building (maint/dotfiles-maint.sh). Some syntax parsers need another one (C++ needs C). On a new machine the second could still be building, and the whole parser update stopped with an error. It is now finished first, like any other half-installed parser.",
+              "kind": "feature"
+            },
+            {
+              "text": "The scheduled daily run respects DOTFILES_OFFLINE (maint/dotfiles-maint.sh). It is set in a zsh startup file, which no scheduler reads, so only maint-run ever saw it. The runner now asks the shell, and an offline box also skips the Mason upgrades.",
+              "kind": "perf"
+            },
+            {
+              "text": "maint-run --undo takes back only the last update (maint/dotfiles-release.sh). With two checkouts on a box, it could also revert one that was last updated weeks before.",
+              "kind": "fix"
+            },
+            {
+              "text": "maint-install 07:00 --auto is refused instead of setting the time and dropping --auto, and --auto says so where the package manager runs through doas (zsh/55-maint.zsh).",
+              "kind": "config"
+            },
+            {
+              "text": "A Mason tool that times out ends that step (maint/mason-upgrade.lua), so the next tool no longer builds beside it.",
+              "kind": "fix"
+            },
             {
               "text": "./bootstrap.sh finishes after an automatic update that asked for it (lib/bootstrap-lib.sh). When the daily update's note named only that one repo, the run stopped at its last step with exit 1 and no message, so the note stayed and every new shell kept asking for the same command.",
               "kind": "feature"
@@ -691,6 +750,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "Doc-count drift (#362, #363). The AD CS escalation range is now ESC1–17 across the ad / hacktheplanet / ippsec field references and CLAUDE.md (certipy v5.1.0 added ESC17, the WSUS/HTTPS template abuse), and install/offensive-packages.txt's cloud block now says 62 companion red entries are cloud/SaaS/CI-CD (was a stale 59). #364 (the offensive-docs routine) is closed — its weekly run is filtered by the cyber-safety gate and it was the same orphaned routine the fleet-trim removed elsewhere.",
+              "kind": "feature"
+            },
             {
               "text": "workbench right column is exactly the gutter plus 80 columns. It was a flat 40% (too narrow on a laptop), then 40% but at least 88 (too wide on a big screen, so the notes ran far past the 80-column marker). It is now nvim's gutter (line numbers + sign column, 6 columns on the references) plus 80, on any screen; the shell pane takes the rest. WORKBENCH_RIGHT_WIDTH overrides. The notes pane turns line numbers, the sign column and colorcolumn=80 back on (dotfiles-nvim switches them off for markdown), so both right panes end at the same edge.",
               "kind": "fix"
@@ -1439,6 +1502,10 @@
           "category": "Changed",
           "items": [
             {
+              "text": "htpx.pin → 97ebaf76ebd8 (3.4.0+9, untagged — htpx#157/#161). Catches the pin up with upstream main (drift issue #384), picking up four attacks added since adc4e040: the autologon-creds pair (autologon-creds-registry ↔ autologon-creds-sysmon13), the DCSync-rights pair (dcsync-rights-writedacl ↔ dcsync-rights-5136), the osint-username-enum red entry, and htpx#161's azure-diagnostic-settings-disable ↔ azure-diagnostic-settings-activity pair. HTPX-COVERAGE.md, PURPLE-LOOP.md and EMULATION-PLANS.md regenerate off the new pin (118→122 attacks). All four land as honest non-closed states — three as *no detection here (by design)* (companion-only analytics with no replay plane in docker/validation/) and osint-username-enum as *unpaired upstream* (off-estate OSINT with no defender telemetry; 1→2 unpaired). No Sigma rule is fabricated for any of them; the closed count is unchanged at 97. This pin deliberately does not track Offense's companion.lock or htpx's release tags — the bump is a reviewed decision, which is the whole point of the coverage diff. Closes #384.",
+              "kind": "config"
+            },
+            {
               "text": "htpx.pin → 1df2f577c459 (3.4.0+4, untagged — the cloud attack track, htpx#154). Picks up htpx's 8 new AWS + Azure/Entra red↔blue pairs (SSM exec, Secrets Manager dump, CloudTrail tampering, IMDS creds; AzureHound, managed-identity token, storage exfil, Automation runbook) and the cert-track tags from #153. HTPX-COVERAGE.md (109→117 blue entries) and PURPLE-LOOP.md (110→118 attacks) regenerate off the new pin. All 8 land as *no detection here (by design)* — they are companion-only CloudTrail/KQL analytics with no replay plane in docker/validation/, the same honest state as the existing cloud entries and adaptix-http-beacon; no Sigma rule is fabricated for them. Closed/unproven counts unchanged. /scoreboard on dotfiles-web reads the regenerated PURPLE-LOOP.md.",
               "kind": "feature"
             },
@@ -1606,6 +1673,10 @@
         {
           "category": "Fixed",
           "items": [
+            {
+              "text": "The atomic-edition test runs on Fedora 44. It was still on 42, which has been out of support since 2026-05-28.",
+              "kind": "feature"
+            },
             {
               "text": "dotsync finds this checkout wherever it was cloned, instead of assuming ~/dotfiles-Fedora.",
               "kind": "fix"
@@ -2361,6 +2432,68 @@
           ]
         }
       ]
+    },
+    {
+      "repo": "dotfiles-Termux",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "The Termux layer. ./bootstrap.sh installs the tools from Termux's own packages, links the shared configuration, makes zsh the login shell, and gives the app the fleet's font and colours. No root, and nothing outside the app.",
+              "kind": "config"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-OpenBSD",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "The OpenBSD layer, terminal only. ./bootstrap.sh installs the tools OpenBSD packages, links the shared configuration and makes zsh the login shell, on OpenBSD 8.0.",
+              "kind": "config"
+            },
+            {
+              "text": "up updates packages and never the base system. It ends with how many base patches are waiting and how to install them; base-check shows it.",
+              "kind": "feature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-NetBSD",
+      "version": "Unreleased",
+      "groups": [
+        {
+          "category": "Added",
+          "items": [
+            {
+              "text": "The NetBSD layer, terminal only. ./bootstrap.sh installs the tools pkgsrc has ready made, links the shared configuration and makes zsh the login shell, on NetBSD 11.1.",
+              "kind": "config"
+            },
+            {
+              "text": "up updates packages and never the base system. It ends with which release is running; base-check shows it.",
+              "kind": "feature"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "items": [
+            {
+              "text": "tmux no longer hangs now and then when a command starts it (bin/tmux). A command could wait for good on an answer that had already come, which stopped the daily job's plugin update for ten minutes. On NetBSD tmux now runs without kqueue, as it already does on FreeBSD.",
+              "kind": "fix"
+            }
+          ]
+        }
+      ]
     }
   ],
   "feed": [
@@ -2386,6 +2519,46 @@
       "category": "Changed",
       "kind": "feature",
       "text": "The Alpine test runs on Alpine 3.25 (.github/workflows/ci.yml). Support for 3.21 ended on 2026-11-01.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "The daily update no longer fails on a parser Neovim is still building (maint/dotfiles-maint.sh). Some syntax parsers need another one (C++ needs C). On a new machine the second could still be building, and the whole parser update stopped with an error. It is now finished first, like any other half-installed parser.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "perf",
+      "text": "The scheduled daily run respects DOTFILES_OFFLINE (maint/dotfiles-maint.sh). It is set in a zsh startup file, which no scheduler reads, so only maint-run ever saw it. The runner now asks the shell, and an offline box also skips the Mason upgrades.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "maint-run --undo takes back only the last update (maint/dotfiles-release.sh). With two checkouts on a box, it could also revert one that was last updated weeks before.",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "config",
+      "text": "maint-install 07:00 --auto is refused instead of setting the time and dropping --auto, and --auto says so where the package manager runs through doas (zsh/55-maint.zsh).",
+      "core": true
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "A Mason tool that times out ends that step (maint/mason-upgrade.lua), so the next tool no longer builds beside it.",
       "core": true
     },
     {
@@ -2498,6 +2671,14 @@
       "category": "Removed",
       "kind": "fix",
       "text": "The core_branch fallback in the two core.lock readers. core_branch was renamed core_ref in dotfiles-core#453, and reading both names was correct while it shipped: this repo vendors Core on its own schedule, so locks of both vintages existed in the wild and reading only the new name would have killed sync-core.sh on any repo that had not yet synced. That window is closed — Core declares the field gone as of v5 in VENDORING.md, and no core.lock in the fleet carries it, this repo's included. Gone with it: migrate_branch_to_ref, which rewrote the old key in place so set_field (which replaces, never inserts) would have a line to hit. Nothing needs that any more — sync-core.sh now dies naming core_ref alone, before the pull, if the lock has no such line, which is what licenses the never-insert rule downstream. test/check-core-freshness.sh keeps its soft branch=main default: it is a watcher, not a writer. The CORE_BRANCH env override is untouched — it is that script's own knob, not a lock field (#271).",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "Doc-count drift (#362, #363). The AD CS escalation range is now ESC1–17 across the ad / hacktheplanet / ippsec field references and CLAUDE.md (certipy v5.1.0 added ESC17, the WSUS/HTTPS template abuse), and install/offensive-packages.txt's cloud block now says 62 companion red entries are cloud/SaaS/CI-CD (was a stale 59). #364 (the offensive-docs routine) is closed — its weekly run is filtered by the cyber-safety gate and it was the same orphaned routine the fleet-trim removed elsewhere.",
       "core": false
     },
     {
@@ -3936,6 +4117,14 @@
       "repo": "dotfiles-Defense",
       "version": "Unreleased",
       "category": "Changed",
+      "kind": "config",
+      "text": "htpx.pin → 97ebaf76ebd8 (3.4.0+9, untagged — htpx#157/#161). Catches the pin up with upstream main (drift issue #384), picking up four attacks added since adc4e040: the autologon-creds pair (autologon-creds-registry ↔ autologon-creds-sysmon13), the DCSync-rights pair (dcsync-rights-writedacl ↔ dcsync-rights-5136), the osint-username-enum red entry, and htpx#161's azure-diagnostic-settings-disable ↔ azure-diagnostic-settings-activity pair. HTPX-COVERAGE.md, PURPLE-LOOP.md and EMULATION-PLANS.md regenerate off the new pin (118→122 attacks). All four land as honest non-closed states — three as *no detection here (by design)* (companion-only analytics with no replay plane in docker/validation/) and osint-username-enum as *unpaired upstream* (off-estate OSINT with no defender telemetry; 1→2 unpaired). No Sigma rule is fabricated for any of them; the closed count is unchanged at 97. This pin deliberately does not track Offense's companion.lock or htpx's release tags — the bump is a reviewed decision, which is the whole point of the coverage diff. Closes #384.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "version": "Unreleased",
+      "category": "Changed",
       "kind": "feature",
       "text": "htpx.pin → 1df2f577c459 (3.4.0+4, untagged — the cloud attack track, htpx#154). Picks up htpx's 8 new AWS + Azure/Entra red↔blue pairs (SSM exec, Secrets Manager dump, CloudTrail tampering, IMDS creds; AzureHound, managed-identity token, storage exfil, Automation runbook) and the cert-track tags from #153. HTPX-COVERAGE.md (109→117 blue entries) and PURPLE-LOOP.md (110→118 attacks) regenerate off the new pin. All 8 land as *no detection here (by design)* — they are companion-only CloudTrail/KQL analytics with no replay plane in docker/validation/, the same honest state as the existing cloud entries and adaptix-http-beacon; no Sigma rule is fabricated for them. Closed/unproven counts unchanged. /scoreboard on dotfiles-web reads the regenerated PURPLE-LOOP.md.",
       "core": false
@@ -4234,6 +4423,14 @@
       "category": "Added",
       "kind": "perf",
       "text": "The repo hygiene surface: Makefile, CONTRIBUTING.md, .editorconfig, .gitattributes, and the PR/issue templates. This repo and dotfiles-Offense are deliberate mirrors — equal CI weight at 14 workflows each, and Defense carries *more* tracked files — but Defense was the only repo in the fleet missing all of these at once. The Makefile is the one with immediate value: every gate here was already real and already scripted, but there was no front door, so reproducing CI locally meant reading .github/workflows/ and reconstructing the command list by hand. It wires what exists — tests/lint-shell.sh, tests/test-defense.sh, the four --check drift gates, the methodology and validation-coverage gates, lab-smoke.sh — and reads MARKDOWNLINT_VERSION from the vendored Core pins so a local run matches CI exactly. Offense's target list was not ported wholesale, because that would have recreated in reverse the exact bug Offense's Makefile was written to fix: core-sync, core-lock and the companion-* targets name scripts this repo does not have (Core is pushed *into* here by dotfiles-core's own make sync, and this repo vendors no htpx companion). They are absent rather than stubbed. .gitattributes is the one with teeth. dotfiles-Arch/CLAUDE.md documents what its absence costs when a repo is touched from Windows over a UNC share: a .sh that picks up CRLF gets a shebang of …/env bash\\r and dies with *\"bad interpreter\"* — text that looks perfectly valid and that both shellcheck and bash -n accept. It also pins *.rules, *.zeek and *.pcap, which are this repo's product and are parsed by tools that are not uniformly CRLF-tolerant. Adding this file also makes Defense visible to dotfiles-web's changelog feed, which derives from each repo's CHANGELOG.md and had been skipping this one for want of the file. (dotgibson/dotfiles-Defense#196)",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "feature",
+      "text": "The atomic-edition test runs on Fedora 44. It was still on 42, which has been out of support since 2026-05-28.",
       "core": false
     },
     {
@@ -5530,6 +5727,54 @@
       "category": "Fixed",
       "kind": "fix",
       "text": "Typed letters no longer double inside tmux (p showed as ppwd). Void does not install the description of tmux's terminal, so zsh could not move the cursor back to draw its suggestion. ncurses-term is now in the package list; run ./bootstrap.sh again to get it.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-Termux",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "The Termux layer. ./bootstrap.sh installs the tools from Termux's own packages, links the shared configuration, makes zsh the login shell, and gives the app the fleet's font and colours. No root, and nothing outside the app.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-OpenBSD",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "The OpenBSD layer, terminal only. ./bootstrap.sh installs the tools OpenBSD packages, links the shared configuration and makes zsh the login shell, on OpenBSD 8.0.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-OpenBSD",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "up updates packages and never the base system. It ends with how many base patches are waiting and how to install them; base-check shows it.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-NetBSD",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "config",
+      "text": "The NetBSD layer, terminal only. ./bootstrap.sh installs the tools pkgsrc has ready made, links the shared configuration and makes zsh the login shell, on NetBSD 11.1.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-NetBSD",
+      "version": "Unreleased",
+      "category": "Added",
+      "kind": "feature",
+      "text": "up updates packages and never the base system. It ends with which release is running; base-check shows it.",
+      "core": false
+    },
+    {
+      "repo": "dotfiles-NetBSD",
+      "version": "Unreleased",
+      "category": "Fixed",
+      "kind": "fix",
+      "text": "tmux no longer hangs now and then when a command starts it (bin/tmux). A command could wait for good on an answer that had already come, which stopped the daily job's plugin update for ten minutes. On NetBSD tmux now runs without kqueue, as it already does on FreeBSD.",
       "core": false
     },
     {

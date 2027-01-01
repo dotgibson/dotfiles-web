@@ -61,7 +61,7 @@
 ## About The Project
 
 **`dotfiles-web` is the public showcase + documentation hub** for the
-[dotgibson](https://github.com/dotgibson/) dotfiles system — a fourteen-repo,
+[dotgibson](https://github.com/dotgibson/) dotfiles system — a seventeen-repo,
 three-layer terminal environment (Core → OS-native → Role). It **documents** the
 system rather than configuring a machine, so it is **not** itself one of the three
 layers. Built with [Astro](https://astro.build), themed in **Tokyo Night**, and
@@ -142,7 +142,7 @@ repos into `src/data/`:
 
 | file | collector | source repo |
 | --- | --- | --- |
-| `generated.json` | `collect-metrics.mjs` | the fourteen dotfiles repos |
+| `generated.json` | `collect-metrics.mjs` | the seventeen dotfiles repos |
 | `snippets.json` | `collect-snippets.mjs` | eight curated files across six of them |
 | `corpus.json` | `collect-corpus.mjs` | `htpx` |
 | `coverage.json` | `collect-coverage.mjs` | `dotfiles-Defense` (Sigma rules + `detections/PURPLE-LOOP.md`) |

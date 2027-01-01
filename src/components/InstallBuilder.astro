@@ -98,6 +98,36 @@ const platforms = [
     ],
   },
   {
+    // Assumes the root steps in src/data/install.ts are done: a fresh OpenBSD has no bash or git.
+    id: 'openbsd',
+    label: 'OpenBSD',
+    repo: 'dotfiles-OpenBSD',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
+    // Assumes the root steps in src/data/install.ts are done: a fresh NetBSD has no bash or git.
+    id: 'netbsd',
+    label: 'NetBSD',
+    repo: 'dotfiles-NetBSD',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
+    // Assumes `pkg install git`, the first step in src/data/install.ts.
+    id: 'termux',
+    label: 'Android (Termux)',
+    repo: 'dotfiles-Termux',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
     id: 'windows',
     label: 'Windows',
     repo: 'dotfiles-Windows',
