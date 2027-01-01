@@ -310,7 +310,7 @@ export const platforms: Platform[] = [
       {
         title: 'Prepare the system, as root',
         body: 'OpenBSD starts without bash or git, and doas allows nothing until you say so. The user you made in the installer is already in wheel. For another one, use the last line without its #, with its name in place of you. Then log out and back in as yourself.',
-        code: "pkg_add bash git\necho 'permit persist :wheel' > /etc/doas.conf\n# usermod -G wheel -L staff you",
+        code: "pkg_add bash git\necho 'permit persist :wheel' >> /etc/doas.conf\n# usermod -G wheel -L staff you",
       },
       {
         title: 'Clone the repo',

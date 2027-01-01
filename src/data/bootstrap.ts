@@ -424,7 +424,7 @@ export const targets: BootstrapTarget[] = [
       'Everything from pkg_add, with the OpenBSD base system left alone. The terminal only. Install bash and git as root first.',
     flags: [linksOnly, dryRun],
     notes: [
-      'OpenBSD starts without bash or git, and doas allows nothing yet. As root, run `pkg_add bash git` and `echo "permit persist :wheel" > /etc/doas.conf` before this command.',
+      'OpenBSD starts without bash or git, and doas allows nothing yet. As root, run `pkg_add bash git` and `echo "permit persist :wheel" >> /etc/doas.conf` before this command.',
       'Tested on OpenBSD 8.0 on Intel and AMD. ARM is untested.',
     ],
   },

@@ -694,7 +694,7 @@ cd ~/dotfiles-Termux
     highlights: ['pkg_add', 'doas', 'base system left alone', 'terminal only'],
     install: `# as root, once:
 pkg_add bash git
-echo 'permit persist :wheel' > /etc/doas.conf
+echo 'permit persist :wheel' >> /etc/doas.conf
 # log out and back in as yourself, then:
 git clone https://github.com/dotgibson/dotfiles-OpenBSD ~/dotfiles-OpenBSD
 cd ~/dotfiles-OpenBSD
