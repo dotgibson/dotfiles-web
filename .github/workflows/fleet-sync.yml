@@ -470,6 +470,22 @@ jobs:
           # CSS, because a stamp there would make this line report drift daily and the
           # bot would PR the site stylesheet every morning with no colour having changed.
           git diff --quiet -- "$PALETTE_CSS" || content_changed=yes
+          # Whether the PALETTE half (palette.json + its generated block in global.css)
+          # changed, tracked APART from the rest. A palette diff repaints the whole site —
+          # the one change in this bot's payload the PR body already says to eyeball — so the
+          # auto-merge step below arms only when this is `no`, leaving a restyle for a human.
+          # Computed here, before the no-drift branch reverts the tree, so it is always right.
+          # palette.json is STAMPED (generatedAt and generatedFrom.commit move daily and on
+          # unrelated Core commits), so compare it through the SAME scripts/data-strip.jq the
+          # content-drift loop uses — a plain diff here would read a stamp bump as a restyle
+          # and hold auto-merge back on ordinary days, quietly neutering the feature. The CSS
+          # half carries no stamp (collect-palette.mjs keeps per-run bytes out of it), so it
+          # keeps the plain diff.
+          palette_changed=no
+          pj_old="$(git show HEAD:src/data/palette.json | jq -f scripts/data-strip.jq)"
+          pj_new="$(jq -f scripts/data-strip.jq src/data/palette.json)"
+          { [ "$pj_old" = "$pj_new" ] && git diff --quiet -- "$PALETTE_CSS"; } || palette_changed=yes
+          echo "palette_changed=${palette_changed}" >>"$GITHUB_OUTPUT"
           # Reported as a step output, not just a summary line, because the marker step below
           # keys on it: a fleet state is only worth remembering as swept if the sweep actually
           # found the data in step. Set on BOTH paths so the step's absence and a `yes` can
@@ -492,12 +508,40 @@ jobs:
                   src/data/corpus.json src/data/coverage.json \
                   src/data/palette.json "$PALETTE_CSS" "$MIRROR"
           git commit -m "chore(data): refresh fleet metrics, config snippets, corpus, coverage, palette + porting matrix (fleet-sync bot)"
+          # If this refresh carries a palette restyle, disable any auto-merge a PREVIOUS
+          # routine run armed on this REUSED branch BEFORE the force-push updates the head —
+          # otherwise the restyle could ride that pending auto-merge in the window between
+          # the push and the arm/skip decision below. No-op when no PR exists yet or none was
+          # armed (the error is swallowed); the skip below then never re-arms it.
+          if [ "$palette_changed" = yes ]; then
+            gh pr merge --repo "${OWNER}/${REPO}" --disable-auto "$BRANCH" 2>/dev/null \
+              && echo "🎨 palette restyle — disabled existing auto-merge before updating" >> "$GITHUB_STEP_SUMMARY" \
+              || true
+          fi
           git push -f -u origin "$BRANCH"
           # Idempotent: update the existing PR if one is already open for this branch.
           if [ -z "$(gh pr list --repo "${OWNER}/${REPO}" --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             gh pr create --repo "${OWNER}/${REPO}" --head "$BRANCH" --base "$DEFAULT_BRANCH" \
               --title "chore(data): refresh fleet metrics, config snippets, corpus, coverage, palette + porting matrix" \
-              --body "Automated by the fleet-sync bot. The derived site data (\`generated.json\` — changelog + by-the-numbers; \`snippets.json\` — the Config explorer's baked source files; \`corpus.json\` — the red/blue corpus from htpx; \`coverage.json\` — Sigma detection coverage from dotfiles-Defense; \`palette.json\` plus the generated block in \`global.css\` — the Tokyo Night table, from Core's \`theme/palette.toml\`) was behind the fleet, or the mirrored porting matrix was behind Core's latest release. This regenerates them via \`npm run data\` and re-mirrors \`reference/porting-matrix.md\` via \`npm run mirror\`. A diff in \`global.css\` means Core RESTYLED — look at those colours before merging, because they repaint the site. Review, let the build run, then merge — deploy.yml redeploys on merge."
+              --body "Automated by the fleet-sync bot. The derived site data (\`generated.json\` — changelog + by-the-numbers; \`snippets.json\` — the Config explorer's baked source files; \`corpus.json\` — the red/blue corpus from htpx; \`coverage.json\` — Sigma detection coverage from dotfiles-Defense; \`palette.json\` plus the generated block in \`global.css\` — the Tokyo Night table, from Core's \`theme/palette.toml\`) was behind the fleet, or the mirrored porting matrix was behind Core's latest release. This regenerates them via \`npm run data\` and re-mirrors \`reference/porting-matrix.md\` via \`npm run mirror\`. A diff in \`global.css\` means Core RESTYLED — look at those colours before merging, because they repaint the site. This routine refresh AUTO-MERGES once the \`build\` check is green (deploy.yml redeploys on merge); a palette restyle is the exception and is left for a human to review and merge by hand."
+          fi
+          # Arm auto-merge so the routine refresh merges itself once the required `build`
+          # check is green — Garrett's 2027-01-01 decision to cut the by-hand upkeep on
+          # these (~one PR most days). It is idempotent: on an updated PR that already has
+          # auto-merge it changes nothing, and a human can still merge or cancel it. Squash,
+          # the one bot commit landing clean, matches dotfiles-core's community sync-fanout.
+          # The EXCEPTION is a palette restyle (palette_changed=yes): that repaints the site,
+          # so it is left for a human — the one case the body flags for review. The PR just
+          # needed auto-merge ARMED; it was never blocked, only waiting (a manually-armed
+          # refresh, PR #429, merged itself on green `build` with no human).
+          if [ "${palette_changed}" = no ]; then
+            if gh pr merge --repo "${OWNER}/${REPO}" --auto --squash "$BRANCH"; then
+              echo "🤖 auto-merge armed — merges itself when \`build\` is green" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::could not arm auto-merge on ${BRANCH} — it will wait for a manual merge"
+            fi
+          else
+            echo "🎨 palette restyle in this refresh — left for manual review, not auto-merged" >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "📊 opened/updated PR on \`$BRANCH\`" >> "$GITHUB_STEP_SUMMARY"
 
