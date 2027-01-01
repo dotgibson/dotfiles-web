@@ -1,0 +1,1770 @@
+{
+  "month": "2026-12",
+  "partial": false,
+  "window": {
+    "from": "2026-12-01T00:00:00.000Z",
+    "to": "2027-01-01T00:00:00.000Z"
+  },
+  "totals": {
+    "prs": 256,
+    "botPrs": 220,
+    "directCommits": 21,
+    "reposTouched": 17,
+    "features": 82,
+    "fixes": 74,
+    "releases": 18
+  },
+  "releases": [
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.17.0",
+      "date": "2026-12-03"
+    },
+    {
+      "repo": "htpx",
+      "version": "v3.4.0",
+      "date": "2026-12-04"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.0",
+      "date": "2026-12-05"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.18.1",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.19.0",
+      "date": "2026-12-11"
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "version": "v1.1.0",
+      "date": "2026-12-11"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.0",
+      "date": "2026-12-13"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.20.1",
+      "date": "2026-12-14"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.21.0",
+      "date": "2026-12-21"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.22.1",
+      "date": "2026-12-25"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.22.0",
+      "date": "2026-12-25"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.24.0",
+      "date": "2026-12-28"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.23.0",
+      "date": "2026-12-28"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.25.0",
+      "date": "2026-12-29"
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "version": "v1.1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.26.1",
+      "date": "2026-12-31"
+    },
+    {
+      "repo": "dotfiles-core",
+      "version": "v7.26.0",
+      "date": "2026-12-31"
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "version": "v1.1.2",
+      "date": "2026-12-31"
+    }
+  ],
+  "coverage": {
+    "htpx": {
+      "redAdded": 13,
+      "redRemoved": 0,
+      "blueAdded": 12,
+      "blueRemoved": 0
+    },
+    "sigma": {
+      "added": 1,
+      "removed": 0
+    },
+    "loopClosed": {
+      "start": null,
+      "end": 97
+    }
+  },
+  "writeups": [
+    {
+      "slug": "forest",
+      "title": "forest",
+      "date": "2026-12-13"
+    },
+    {
+      "slug": "sauna",
+      "title": "sauna",
+      "date": "2026-12-15"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "dotfiles-core",
+      "prs": 79,
+      "botPrs": 10,
+      "directCommits": 0,
+      "types": {
+        "other": 14,
+        "fix": 27,
+        "feat": 21,
+        "docs": 11,
+        "ci": 2,
+        "chore": 4
+      },
+      "highlights": [
+        {
+          "sha": "9703a3105fc6",
+          "date": "2026-12-31",
+          "pr": 1388,
+          "type": "fix",
+          "scope": "home-only",
+          "breaking": false,
+          "subject": "garbled typing, sudo at every prompt and leftover git processes"
+        },
+        {
+          "sha": "41dd90f13276",
+          "date": "2026-12-31",
+          "pr": 1387,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "add dotfiles-Void to the fleet"
+        },
+        {
+          "sha": "0fed21a36300",
+          "date": "2026-12-31",
+          "pr": 1384,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "run the desktop on Void Linux"
+        },
+        {
+          "sha": "ce828260783e",
+          "date": "2026-12-31",
+          "pr": 1383,
+          "type": "feat",
+          "scope": "update",
+          "breaking": false,
+          "subject": "support Void Linux's xbps in up and the prompt"
+        },
+        {
+          "sha": "d3a6968893ee",
+          "date": "2026-12-31",
+          "pr": 1380,
+          "type": "fix",
+          "scope": "git",
+          "breaking": false,
+          "subject": "declare gh as GitHub's credential helper so signing in never edits core/"
+        },
+        {
+          "sha": "0f92f302fec2",
+          "date": "2026-12-30",
+          "pr": 1382,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "do not fail the tmux step when TPM comes from the package manager"
+        },
+        {
+          "sha": "180c468d82c1",
+          "date": "2026-12-30",
+          "pr": 1381,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show FreeBSD's own wallpaper on FreeBSD"
+        },
+        {
+          "sha": "280414f874b7",
+          "date": "2026-12-30",
+          "pr": 1379,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "run the desktop on FreeBSD"
+        },
+        {
+          "sha": "74f50ed835f7",
+          "date": "2026-12-31",
+          "pr": 1377,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "add dotfiles-FreeBSD to the fleet"
+        },
+        {
+          "sha": "f87d13628199",
+          "date": "2026-12-30",
+          "pr": 1376,
+          "type": "fix",
+          "scope": "update",
+          "breaking": false,
+          "subject": "let `up` run on FreeBSD"
+        },
+        {
+          "sha": "39044667b0f4",
+          "date": "2026-12-31",
+          "pr": 1375,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "fail when the daily job could not be scheduled"
+        },
+        {
+          "sha": "2c59e18a7657",
+          "date": "2026-12-30",
+          "pr": 1374,
+          "type": "fix",
+          "scope": null,
+          "breaking": false,
+          "subject": "the tmux IP address and the daily run on FreeBSD"
+        },
+        {
+          "sha": "bbf88f687ed7",
+          "date": "2026-12-31",
+          "pr": 1373,
+          "type": "fix",
+          "scope": "up",
+          "breaking": false,
+          "subject": "use doas when sudo is only an alias for it"
+        },
+        {
+          "sha": "eb5489c74796",
+          "date": "2026-12-31",
+          "pr": 1372,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "wait for neovim's parser builds, and keep gcc from running away"
+        },
+        {
+          "sha": "d6559132373e",
+          "date": "2026-12-30",
+          "pr": 1371,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "undo a home-folder install with --home-remove"
+        },
+        {
+          "sha": "0ae7277e3bb8",
+          "date": "2026-12-30",
+          "pr": 1370,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "repair half-installed neovim parsers before updating"
+        },
+        {
+          "sha": "1406e1b482cb",
+          "date": "2026-12-29",
+          "pr": 1369,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install everything in the home folder with --home-only"
+        },
+        {
+          "sha": "80580d3b7d7b",
+          "date": "2026-12-30",
+          "pr": 1368,
+          "type": "fix",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "start cleanly on tmux 3.2"
+        },
+        {
+          "sha": "e31c34c87758",
+          "date": "2026-12-29",
+          "pr": 1367,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "fail the Neovim step when a syntax parser does not build"
+        },
+        {
+          "sha": "5e0981f592e7",
+          "date": "2026-12-29",
+          "pr": 1365,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "stop maint-install --auto ending in a pkttyagent error"
+        },
+        {
+          "sha": "d7109d6d892c",
+          "date": "2026-12-29",
+          "pr": 1366,
+          "type": "fix",
+          "scope": "linux-desktop",
+          "breaking": false,
+          "subject": "give the drop-down terminal its own tmux session"
+        },
+        {
+          "sha": "0d529b1b2cb7",
+          "date": "2026-12-29",
+          "pr": 1363,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "start the Linux drop-down terminal on first use, not hidden at login"
+        },
+        {
+          "sha": "4ba8a815723c",
+          "date": "2026-12-29",
+          "pr": 1362,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "hide the desktop behind the lock screen, stop the stars jumping"
+        },
+        {
+          "sha": "6c20d52afe05",
+          "date": "2026-12-29",
+          "pr": 1361,
+          "type": "feat",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "let a box update its own dotfiles, packages and editor tools daily"
+        },
+        {
+          "sha": "ab14f99b1e42",
+          "date": "2026-12-28",
+          "pr": 1359,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "give Ghostty on Linux the Mac's round ring and star field"
+        },
+        {
+          "sha": "a678bf41c12d",
+          "date": "2026-12-28",
+          "pr": 1357,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "draw our own logo in the Linux bar and let a box pick Ghostty"
+        },
+        {
+          "sha": "a29b564ce446",
+          "date": "2026-12-28",
+          "pr": 1353,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "stop maint-run compiling ruby or installing missing runtimes"
+        },
+        {
+          "sha": "ee951448d5e3",
+          "date": "2026-12-28",
+          "pr": 1352,
+          "type": "feat",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "keep the local tmux in charge during ssh; add keep"
+        },
+        {
+          "sha": "126c047e5e9f",
+          "date": "2026-12-28",
+          "pr": 1350,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "prompt for sudo at a terminal only when it is needed"
+        },
+        {
+          "sha": "675fe7c69bb3",
+          "date": "2026-12-26",
+          "pr": 1349,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "heal the bar font after a checkout moves; Gentoo wallpaper; VM repos in ~/code/dotgibson"
+        },
+        {
+          "sha": "7fc90eafac13",
+          "date": "2026-12-25",
+          "pr": 1348,
+          "type": "feat",
+          "scope": "scripts",
+          "breaking": false,
+          "subject": "add test-vm.sh, to put a release or branch on a test VM"
+        },
+        {
+          "sha": "dcf4b1d5238e",
+          "date": "2026-12-25",
+          "pr": 1345,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "move the Linux desktop into Core"
+        },
+        {
+          "sha": "d59d248d5cb2",
+          "date": "2026-12-21",
+          "pr": 1338,
+          "type": "feat",
+          "scope": "mise",
+          "breaking": false,
+          "subject": "add ansible to the global tools"
+        },
+        {
+          "sha": "d61f2a5dfb76",
+          "date": "2026-12-16",
+          "pr": 1336,
+          "type": "fix",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "version-gate the daemon guard off on atuin >= 18.28.0"
+        },
+        {
+          "sha": "c6321c9e3b62",
+          "date": "2026-12-16",
+          "pr": 1335,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "pinned no-compile downloads for Core tools a distro lacks"
+        },
+        {
+          "sha": "be73278c1f68",
+          "date": "2026-12-16",
+          "pr": 1332,
+          "type": "fix",
+          "scope": "lazygit",
+          "breaking": false,
+          "subject": "stop lazygit rewriting the vendored config on first launch"
+        },
+        {
+          "sha": "1067d742c609",
+          "date": "2026-12-16",
+          "pr": 1334,
+          "type": "fix",
+          "scope": "sync",
+          "breaking": false,
+          "subject": "don't abort the fan-out when no repo is community-maintained"
+        },
+        {
+          "sha": "71ded50bb405",
+          "date": "2026-12-15",
+          "pr": 1331,
+          "type": "fix",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "C-b is the local prefix while ssh passthrough is on"
+        },
+        {
+          "sha": "76eb7e150a18",
+          "date": "2026-12-16",
+          "pr": 1328,
+          "type": "feat",
+          "scope": "sync",
+          "breaking": false,
+          "subject": "auto-merge Core sync PRs on community-maintained repos"
+        },
+        {
+          "sha": "6ed0d94bb163",
+          "date": "2026-12-13",
+          "pr": 1320,
+          "type": "fix",
+          "scope": "starship",
+          "breaking": false,
+          "subject": "two spaces after the Kali dragon"
+        },
+        {
+          "sha": "05f36b1fad8a",
+          "date": "2026-12-13",
+          "pr": 1319,
+          "type": "fix",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "keep scrollback and mouse scroll working; drag-select copies"
+        },
+        {
+          "sha": "32c33fd3547e",
+          "date": "2026-12-12",
+          "pr": 1318,
+          "type": "feat",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "nested tmux over ssh — passthrough, F12 toggle, depth pill"
+        },
+        {
+          "sha": "f06bcc7772e7",
+          "date": "2026-12-11",
+          "pr": 1316,
+          "type": "feat",
+          "scope": "fleet",
+          "breaking": false,
+          "subject": "make fleet-health — live per-repo CI, PR, issue and Core-drift table"
+        },
+        {
+          "sha": "1ff55696c9bc",
+          "date": "2026-12-10",
+          "pr": 1314,
+          "type": "fix",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "pin the verify/bench sandbox data dir for atuin 18.24+"
+        },
+        {
+          "sha": "a042202e8594",
+          "date": "2026-12-10",
+          "pr": 1312,
+          "type": "fix",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "even out status bar pill spacing and centre the tabs"
+        },
+        {
+          "sha": "1fac942a17dd",
+          "date": "2026-12-08",
+          "pr": 1310,
+          "type": "fix",
+          "scope": "test",
+          "breaking": false,
+          "subject": "use cp -R in the new-os-repo suite (ShellCheck SC2336)"
+        },
+        {
+          "sha": "994e3fb26441",
+          "date": "2026-12-05",
+          "pr": 1304,
+          "type": "feat",
+          "scope": "atuin",
+          "breaking": false,
+          "subject": "re-measure the guard's premise when atuin ships a release"
+        },
+        {
+          "sha": "af14f39e9f34",
+          "date": "2026-12-04",
+          "pr": 1303,
+          "type": "feat",
+          "scope": "routines",
+          "breaking": false,
+          "subject": "let claude-routines-call.yml run a caller's own routines"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Debian",
+      "prs": 32,
+      "botPrs": 12,
+      "directCommits": 0,
+      "types": {
+        "feat": 8,
+        "fix": 20,
+        "docs": 4
+      },
+      "highlights": [
+        {
+          "sha": "14cc7f6499f3",
+          "date": "2026-12-29",
+          "pr": 142,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install the pinned tools on ARM too"
+        },
+        {
+          "sha": "61ad0e31a30f",
+          "date": "2026-12-29",
+          "pr": 141,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "keep edited config files in the unattended upgrade"
+        },
+        {
+          "sha": "2d286069921e",
+          "date": "2026-12-29",
+          "pr": 139,
+          "type": "fix",
+          "scope": "image",
+          "breaking": false,
+          "subject": "stop the live session locking itself, measure what idle Ghostty costs"
+        },
+        {
+          "sha": "71005d9dc8e2",
+          "date": "2026-12-28",
+          "pr": 136,
+          "type": "fix",
+          "scope": "image",
+          "breaking": false,
+          "subject": "make the image build, boot and install"
+        },
+        {
+          "sha": "a1825550d1dc",
+          "date": "2026-12-28",
+          "pr": 135,
+          "type": "feat",
+          "scope": "image",
+          "breaking": false,
+          "subject": "a bootable image of the whole setup"
+        },
+        {
+          "sha": "37eb1f793a14",
+          "date": "2026-12-26",
+          "pr": 133,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show Debian's own wallpaper"
+        },
+        {
+          "sha": "c31048bb168a",
+          "date": "2026-12-25",
+          "pr": 132,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": true,
+          "subject": "use Core's shared Linux desktop, drop this repo's own copy"
+        },
+        {
+          "sha": "e1fc1483704f",
+          "date": "2026-12-16",
+          "pr": 128,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install Core's pinned tool downloads on every target"
+        },
+        {
+          "sha": "5d1ceac2c906",
+          "date": "2026-12-16",
+          "pr": 127,
+          "type": "fix",
+          "scope": "security",
+          "breaking": false,
+          "subject": "raise starship to a 1.28.0 floor (GHSA-r2hw-7cvg-2mf3)"
+        },
+        {
+          "sha": "ef3a74acb538",
+          "date": "2026-12-15",
+          "pr": 126,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "power popup's last icon no longer clipped"
+        },
+        {
+          "sha": "f20ee0f47c26",
+          "date": "2026-12-14",
+          "pr": 125,
+          "type": "fix",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "closing the auto-attached session ends the attach"
+        },
+        {
+          "sha": "faecc157a83c",
+          "date": "2026-12-13",
+          "pr": 123,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "keep the power icon clear of the island's right cap"
+        },
+        {
+          "sha": "a0ea2807bd11",
+          "date": "2026-12-13",
+          "pr": 122,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "trim island edge padding with format-padding, which polybar honours"
+        },
+        {
+          "sha": "156a47f2d5f9",
+          "date": "2026-12-13",
+          "pr": 121,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "power menu drops down under the bar; islands hug their contents"
+        },
+        {
+          "sha": "ec07b616f0ca",
+          "date": "2026-12-13",
+          "pr": 120,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "match bar font, logo gap and terminal opacity to the Mac"
+        },
+        {
+          "sha": "697fe202808e",
+          "date": "2026-12-13",
+          "pr": 119,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "match the bar and window ring to the Mac"
+        },
+        {
+          "sha": "9ecfc7de64af",
+          "date": "2026-12-13",
+          "pr": 118,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "fit the bar's right island to its content"
+        },
+        {
+          "sha": "f158f1e7d605",
+          "date": "2026-12-13",
+          "pr": 117,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "air between the bar's Kali logo and the workspace number"
+        },
+        {
+          "sha": "6fb9f9e6bb78",
+          "date": "2026-12-13",
+          "pr": 116,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "wallpaper, own tmux session, full repaints over xrdp"
+        },
+        {
+          "sha": "2a8522c0fa4c",
+          "date": "2026-12-12",
+          "pr": 115,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "reveal Kali's panel from the strip above the bar"
+        },
+        {
+          "sha": "d9c2486da0df",
+          "date": "2026-12-12",
+          "pr": 114,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "left island shows the app name and ends after the weather"
+        },
+        {
+          "sha": "ae997e5f9c5e",
+          "date": "2026-12-12",
+          "pr": 113,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "boot the VM display at the monitor's size, not 1280x800"
+        },
+        {
+          "sha": "d48c091302f3",
+          "date": "2026-12-12",
+          "pr": 112,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "full-screen SPICE console — input drivers, SPICE agent, resize + DPI"
+        },
+        {
+          "sha": "56f1bae5a650",
+          "date": "2026-12-12",
+          "pr": 111,
+          "type": "feat",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "auto-attach main over ssh too"
+        },
+        {
+          "sha": "cf1aea556a38",
+          "date": "2026-12-12",
+          "pr": 110,
+          "type": "fix",
+          "scope": "kali",
+          "breaking": false,
+          "subject": "pin the CaskaydiaCove Nerd Font checksum (nerd-fonts v3.4.0)"
+        },
+        {
+          "sha": "cac110256c74",
+          "date": "2026-12-12",
+          "pr": 109,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "opt-in i3 + polybar + picom + Alacritty layer for Kali over RDP"
+        },
+        {
+          "sha": "4f61481d763d",
+          "date": "2026-12-12",
+          "pr": 108,
+          "type": "feat",
+          "scope": "kali",
+          "breaking": false,
+          "subject": "Mac-parity CLI tier + CaskaydiaCove Nerd Font"
+        },
+        {
+          "sha": "8f888e3bce6e",
+          "date": "2026-12-11",
+          "pr": 107,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "never configure unattended-upgrades on Kali"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Offense",
+      "prs": 25,
+      "botPrs": 19,
+      "directCommits": 0,
+      "types": {
+        "feat": 14,
+        "docs": 6,
+        "fix": 4,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "b11bb1722505",
+          "date": "2026-12-29",
+          "pr": 418,
+          "type": "feat",
+          "scope": "install",
+          "breaking": false,
+          "subject": "skip docker.io on ragnarok"
+        },
+        {
+          "sha": "3981eaf62df9",
+          "date": "2026-12-29",
+          "pr": 416,
+          "type": "feat",
+          "scope": "install",
+          "breaking": false,
+          "subject": "add rubeus to the Kali offensive apt layer"
+        },
+        {
+          "sha": "b618b5e46e3b",
+          "date": "2026-12-17",
+          "pr": 409,
+          "type": "feat",
+          "scope": "handbook",
+          "breaking": false,
+          "subject": "F5 fills the hostname and domain you enumerated"
+        },
+        {
+          "sha": "ed7375062426",
+          "date": "2026-12-17",
+          "pr": 408,
+          "type": "fix",
+          "scope": "workbench",
+          "breaking": false,
+          "subject": "readable folds, gutter+80 right column, filled handbook copy"
+        },
+        {
+          "sha": "8601aa10bca3",
+          "date": "2026-12-17",
+          "pr": 406,
+          "type": "feat",
+          "scope": "hacktheplanet",
+          "breaking": false,
+          "subject": "add Setup section and in-editor jump commands"
+        },
+        {
+          "sha": "01396f04a0f3",
+          "date": "2026-12-17",
+          "pr": 404,
+          "type": "feat",
+          "scope": "offensive",
+          "breaking": false,
+          "subject": "add SOAPy (ADWS collection) and wire the privesc enumerators into the folds"
+        },
+        {
+          "sha": "e6afd4824feb",
+          "date": "2026-12-16",
+          "pr": 403,
+          "type": "fix",
+          "scope": "workbench",
+          "breaking": false,
+          "subject": "keep the right column at least 88 columns wide"
+        },
+        {
+          "sha": "568d4f517ef0",
+          "date": "2026-12-16",
+          "pr": 401,
+          "type": "feat",
+          "scope": "offensive",
+          "breaking": false,
+          "subject": "handbook fold keys (F2/F3/F4) and the workbench layout"
+        },
+        {
+          "sha": "72f56283cf32",
+          "date": "2026-12-14",
+          "pr": 396,
+          "type": "fix",
+          "scope": "offensive",
+          "breaking": false,
+          "subject": "scope-guard roast flags, bhce output path, AD field-ref gotchas"
+        },
+        {
+          "sha": "b078f91b5a8a",
+          "date": "2026-12-11",
+          "pr": 393,
+          "type": "feat",
+          "scope": "offensive",
+          "breaking": false,
+          "subject": "add cloud attack-path field reference"
+        },
+        {
+          "sha": "f971f667fed1",
+          "date": "2026-12-10",
+          "pr": 392,
+          "type": "feat",
+          "scope": "writeup",
+          "breaking": false,
+          "subject": "writeup pipeline — lab write-up → dotfiles-web page, structured by htpx ids"
+        },
+        {
+          "sha": "975c5e37760a",
+          "date": "2026-12-10",
+          "pr": 390,
+          "type": "feat",
+          "scope": "operator",
+          "breaking": false,
+          "subject": "operator MCP server — htpx, notes, scope-guarded recon"
+        },
+        {
+          "sha": "3b1978ebeefc",
+          "date": "2026-12-08",
+          "pr": 389,
+          "type": "feat",
+          "scope": "c2",
+          "breaking": false,
+          "subject": "C2 quick-start pack — Sliver + AdaptixC2 profiles + c2up/c2down"
+        },
+        {
+          "sha": "c159a0932c0d",
+          "date": "2026-12-05",
+          "pr": 388,
+          "type": "feat",
+          "scope": "offensive",
+          "breaking": false,
+          "subject": "engagement lab-in-a-box + AD/Entra field reference"
+        },
+        {
+          "sha": "dea4220b004d",
+          "date": "2026-12-04",
+          "pr": 385,
+          "type": "fix",
+          "scope": "image",
+          "breaking": false,
+          "subject": "skip the SBOM attestation for :full"
+        },
+        {
+          "sha": "8b845269658d",
+          "date": "2026-12-04",
+          "pr": 384,
+          "type": "feat",
+          "scope": "image",
+          "breaking": false,
+          "subject": "the ready-made attack box image"
+        },
+        {
+          "sha": "82171cbc978c",
+          "date": "2026-12-04",
+          "pr": 381,
+          "type": "feat",
+          "scope": "offensive",
+          "breaking": false,
+          "subject": "engagement scope guard for scanners"
+        },
+        {
+          "sha": "685a08678dfe",
+          "date": "2026-12-04",
+          "pr": 380,
+          "type": "feat",
+          "scope": "reporting",
+          "breaking": false,
+          "subject": "mkreport — findings to a finished pentest report"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-web",
+      "prs": 19,
+      "botPrs": 56,
+      "directCommits": 1,
+      "types": {
+        "docs": 7,
+        "feat": 10,
+        "fix": 1,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "c861929e0c4d",
+          "date": "2026-12-31",
+          "pr": 421,
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "subject": "add Void Linux to the site"
+        },
+        {
+          "sha": "a729184b2d58",
+          "date": "2026-12-31",
+          "pr": 418,
+          "type": "fix",
+          "scope": null,
+          "breaking": false,
+          "subject": "stop pinning install commands to a tag the repos lack"
+        },
+        {
+          "sha": "2798dc9cf9df",
+          "date": "2026-12-30",
+          "pr": 417,
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "subject": "add FreeBSD to the site"
+        },
+        {
+          "sha": "93f5fba4dd9f",
+          "date": "2026-12-20",
+          "pr": 394,
+          "type": "feat",
+          "scope": "site",
+          "breaking": false,
+          "subject": "serve from dotgibson.g3rt.com at the domain root"
+        },
+        {
+          "sha": "e8a655ac4ced",
+          "date": "2026-12-14",
+          "pr": 384,
+          "type": "feat",
+          "scope": "nav",
+          "breaking": false,
+          "subject": "one grouped nav for header and footer, add write-ups"
+        },
+        {
+          "sha": "f5b0896df933",
+          "date": "2026-12-11",
+          "pr": 373,
+          "type": "feat",
+          "scope": "scoreboard",
+          "breaking": false,
+          "subject": "per-certification-track coverage view"
+        },
+        {
+          "sha": "6fc8eb9db64d",
+          "date": "2026-12-11",
+          "pr": 372,
+          "type": "feat",
+          "scope": "status",
+          "breaking": false,
+          "subject": "fleet health columns on /status — CI on main, open PRs, issues, stale"
+        },
+        {
+          "sha": "b2dd03b499fa",
+          "date": "2026-12-11",
+          "pr": 371,
+          "type": "feat",
+          "scope": "digest",
+          "breaking": false,
+          "subject": "/digest — a monthly fleet digest built from git history"
+        },
+        {
+          "sha": "3a5b43f96b49",
+          "date": "2026-12-10",
+          "pr": 370,
+          "type": "feat",
+          "scope": "writeups",
+          "breaking": false,
+          "subject": "/writeups — lab write-ups structured by their htpx attacks"
+        },
+        {
+          "sha": "c033c1fca05a",
+          "date": "2026-12-07",
+          "pr": 361,
+          "type": "feat",
+          "scope": "site",
+          "breaking": false,
+          "subject": "add a coverage scoreboard for the purple loop"
+        },
+        {
+          "sha": "61e428e7d743",
+          "date": "2026-12-05",
+          "pr": 358,
+          "type": "feat",
+          "scope": "site",
+          "breaking": false,
+          "subject": "add a Start here page for recruiters and hiring managers"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-nvim",
+      "prs": 12,
+      "botPrs": 6,
+      "directCommits": 0,
+      "types": {
+        "other": 3,
+        "fix": 8,
+        "feat": 1
+      },
+      "highlights": [
+        {
+          "sha": "6674e5ad4eb8",
+          "date": "2026-12-31",
+          "pr": 37,
+          "type": "fix",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "install Mason tools on launch and skip missing linters"
+        },
+        {
+          "sha": "c7156202509c",
+          "date": "2026-12-31",
+          "pr": 35,
+          "type": "fix",
+          "scope": "treesitter",
+          "breaking": false,
+          "subject": "build parsers without -Wall so gcc cannot run away"
+        },
+        {
+          "sha": "6f20da4e99da",
+          "date": "2026-12-30",
+          "pr": 34,
+          "type": "fix",
+          "scope": "snippets",
+          "breaking": false,
+          "subject": "build LuaSnip's regex library with gmake on FreeBSD"
+        },
+        {
+          "sha": "d59936a2d98d",
+          "date": "2026-12-30",
+          "pr": 33,
+          "type": "fix",
+          "scope": "mason",
+          "breaking": false,
+          "subject": "skip tools that have no FreeBSD build"
+        },
+        {
+          "sha": "8f04b35975a5",
+          "date": "2026-12-29",
+          "pr": 32,
+          "type": "fix",
+          "scope": "treesitter",
+          "breaking": false,
+          "subject": "skip parser builds where nothing can compile them"
+        },
+        {
+          "sha": "a5330ffd67ae",
+          "date": "2026-12-29",
+          "pr": 31,
+          "type": "fix",
+          "scope": "treesitter",
+          "breaking": false,
+          "subject": "register installed parsers before the distro's"
+        },
+        {
+          "sha": "bc601f0f1286",
+          "date": "2026-12-27",
+          "pr": 29,
+          "type": "fix",
+          "scope": "mason",
+          "breaking": false,
+          "subject": "request luacheck only where Mason can build it"
+        },
+        {
+          "sha": "e1c57a8be535",
+          "date": "2026-12-11",
+          "pr": 24,
+          "type": "feat",
+          "scope": "nvim",
+          "breaking": false,
+          "subject": "adopt Neovim 0.13 multicursor, put-flash and ui.select"
+        },
+        {
+          "sha": "957c71a3fcc4",
+          "date": "2026-12-11",
+          "pr": 23,
+          "type": "fix",
+          "scope": "gate",
+          "breaking": false,
+          "subject": "wait for async :checkhealth on Neovim 0.13"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Windows",
+      "prs": 11,
+      "botPrs": 4,
+      "directCommits": 0,
+      "types": {
+        "fix": 5,
+        "feat": 2,
+        "docs": 2,
+        "ci": 2
+      },
+      "highlights": [
+        {
+          "sha": "9004c9d55425",
+          "date": "2026-12-28",
+          "pr": 317,
+          "type": "fix",
+          "scope": "install",
+          "breaking": false,
+          "subject": "start the three-island Zebar bar instead of its sample"
+        },
+        {
+          "sha": "aae05296c123",
+          "date": "2026-12-27",
+          "pr": 316,
+          "type": "feat",
+          "scope": "psmux",
+          "breaking": false,
+          "subject": "keep psmux in charge during ssh"
+        },
+        {
+          "sha": "8093c7da07f5",
+          "date": "2026-12-25",
+          "pr": 315,
+          "type": "fix",
+          "scope": "windows-terminal",
+          "breaking": false,
+          "subject": "use the Mac's font and padding"
+        },
+        {
+          "sha": "6fb6ab910cb2",
+          "date": "2026-12-16",
+          "pr": 311,
+          "type": "fix",
+          "scope": "starship",
+          "breaking": false,
+          "subject": "drop the stale v7.3.0 pin and flag sticky pins in vendor-sync"
+        },
+        {
+          "sha": "a11aed9ea7a8",
+          "date": "2026-12-15",
+          "pr": 310,
+          "type": "fix",
+          "scope": "psmux",
+          "breaking": false,
+          "subject": "even out bar spacing and lead with the state glyph (Core #1312 parity)"
+        },
+        {
+          "sha": "aa15bc17fd82",
+          "date": "2026-12-12",
+          "pr": 308,
+          "type": "feat",
+          "scope": "psmux",
+          "breaking": false,
+          "subject": "step aside for a nested remote tmux over ssh"
+        },
+        {
+          "sha": "b059725f012d",
+          "date": "2026-12-07",
+          "pr": 306,
+          "type": "fix",
+          "scope": "psmux",
+          "breaking": false,
+          "subject": "turn mouse copy back on and make copy-mode G reach the bottom"
+        }
+      ]
+    },
+    {
+      "repo": "htpx",
+      "prs": 11,
+      "botPrs": 1,
+      "directCommits": 0,
+      "types": {
+        "docs": 3,
+        "feat": 7,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "6c359a098845",
+          "date": "2026-12-15",
+          "pr": 159,
+          "type": "feat",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "add WriteDacl→DCSync rights-grant pair (ACL abuse)"
+        },
+        {
+          "sha": "eb11bce5258c",
+          "date": "2026-12-15",
+          "pr": 158,
+          "type": "feat",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "add autologon-registry creds pair + OSINT username enum"
+        },
+        {
+          "sha": "adc4e040a010",
+          "date": "2026-12-15",
+          "pr": 155,
+          "type": "feat",
+          "scope": "plans",
+          "breaking": false,
+          "subject": "chain red entries into threat-actor emulation plans"
+        },
+        {
+          "sha": "1df2f577c459",
+          "date": "2026-12-11",
+          "pr": 154,
+          "type": "feat",
+          "scope": "corpus",
+          "breaking": false,
+          "subject": "add cloud attack track — 8 AWS + Azure/Entra red/blue pairs"
+        },
+        {
+          "sha": "8052186d43f1",
+          "date": "2026-12-11",
+          "pr": 153,
+          "type": "feat",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "cert-track tags (certs:) grouping attacks by certification"
+        },
+        {
+          "sha": "863a7c2157ae",
+          "date": "2026-12-08",
+          "pr": 152,
+          "type": "feat",
+          "scope": "entries",
+          "breaking": false,
+          "subject": "AdaptixC2 C2 pairs — SMB named-pipe + HTTP beacon"
+        },
+        {
+          "sha": "ac44bed5d5ad",
+          "date": "2026-12-04",
+          "pr": 149,
+          "type": "feat",
+          "scope": "attack",
+          "breaking": false,
+          "subject": "verify the corpus against ATT&CK v20.1 and keep it current"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Arch",
+      "prs": 10,
+      "botPrs": 14,
+      "directCommits": 0,
+      "types": {
+        "feat": 4,
+        "docs": 5,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "3be8ba65675a",
+          "date": "2026-12-29",
+          "pr": 234,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "point Steam Decks to the home-folder install"
+        },
+        {
+          "sha": "9b117de1932e",
+          "date": "2026-12-27",
+          "pr": 230,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "install every core-doctor tool, plus unzip and luacheck for the editor"
+        },
+        {
+          "sha": "1fc75edcc524",
+          "date": "2026-12-26",
+          "pr": 229,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show Arch's own wallpaper"
+        },
+        {
+          "sha": "6e317ac8aac2",
+          "date": "2026-12-25",
+          "pr": 227,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "add the i3 desktop behind --desktop"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Fedora",
+      "prs": 10,
+      "botPrs": 12,
+      "directCommits": 0,
+      "types": {
+        "feat": 4,
+        "docs": 5,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "1d6979bcb0d4",
+          "date": "2026-12-29",
+          "pr": 238,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "accept Bazzite for the home-folder install"
+        },
+        {
+          "sha": "1e0d2832a6bd",
+          "date": "2026-12-29",
+          "pr": 237,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "support Enterprise Linux 9 and 10"
+        },
+        {
+          "sha": "43b0baca49a1",
+          "date": "2026-12-26",
+          "pr": 233,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show the Fedora release's own wallpaper"
+        },
+        {
+          "sha": "dd61a9d27466",
+          "date": "2026-12-25",
+          "pr": 231,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "add the i3 desktop behind --desktop"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-openSUSE",
+      "prs": 9,
+      "botPrs": 15,
+      "directCommits": 0,
+      "types": {
+        "ci": 2,
+        "fix": 1,
+        "feat": 2,
+        "docs": 4
+      },
+      "highlights": [
+        {
+          "sha": "dc823890dd76",
+          "date": "2026-12-27",
+          "pr": 257,
+          "type": "fix",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "add the Flathub remote as root"
+        },
+        {
+          "sha": "dac5a22254a6",
+          "date": "2026-12-26",
+          "pr": 256,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show openSUSE's own wallpaper"
+        },
+        {
+          "sha": "d0429a2aaf04",
+          "date": "2026-12-25",
+          "pr": 254,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "add the i3 desktop behind --desktop"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Alpine",
+      "prs": 8,
+      "botPrs": 14,
+      "directCommits": 0,
+      "types": {
+        "fix": 2,
+        "feat": 1,
+        "docs": 4,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "563a69c8635d",
+          "date": "2026-12-30",
+          "pr": 249,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "install a fallback font for the prompt symbol"
+        },
+        {
+          "sha": "dd03a80cab94",
+          "date": "2026-12-26",
+          "pr": 245,
+          "type": "fix",
+          "scope": "zsh",
+          "breaking": false,
+          "subject": "dotsync finds the checkout wherever it was cloned"
+        },
+        {
+          "sha": "70bbae573054",
+          "date": "2026-12-25",
+          "pr": 243,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "add the i3 desktop behind --desktop"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Defense",
+      "prs": 8,
+      "botPrs": 14,
+      "directCommits": 0,
+      "types": {
+        "docs": 3,
+        "feat": 3,
+        "chore": 1,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "a4402d01bde1",
+          "date": "2026-12-15",
+          "pr": 381,
+          "type": "feat",
+          "scope": "htpx",
+          "breaking": false,
+          "subject": "emulation-plan detection packs (EMULATION-PLANS.md)"
+        },
+        {
+          "sha": "b759168ce769",
+          "date": "2026-12-08",
+          "pr": 376,
+          "type": "feat",
+          "scope": "detections",
+          "breaking": false,
+          "subject": "SMB-named-pipe C2 beacon detection — C2 quick-start pack"
+        },
+        {
+          "sha": "4afeb4473e97",
+          "date": "2026-12-05",
+          "pr": 375,
+          "type": "feat",
+          "scope": "purple-loop",
+          "breaking": false,
+          "subject": "trace every htpx attack to the proof its detection fires"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-Gentoo",
+      "prs": 8,
+      "botPrs": 16,
+      "directCommits": 0,
+      "types": {
+        "fix": 1,
+        "feat": 2,
+        "docs": 4,
+        "ci": 1
+      },
+      "highlights": [
+        {
+          "sha": "e94dc744352f",
+          "date": "2026-12-30",
+          "pr": 250,
+          "type": "fix",
+          "scope": "maint",
+          "breaking": false,
+          "subject": "schedule the daily job with a systemd timer on systemd boxes"
+        },
+        {
+          "sha": "a52cbf009674",
+          "date": "2026-12-26",
+          "pr": 246,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show a Gentoo wallpaper"
+        },
+        {
+          "sha": "f74cc4013408",
+          "date": "2026-12-25",
+          "pr": 244,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "add the i3 desktop behind --desktop"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-MacBook",
+      "prs": 7,
+      "botPrs": 12,
+      "directCommits": 0,
+      "types": {
+        "feat": 1,
+        "fix": 3,
+        "docs": 3
+      },
+      "highlights": [
+        {
+          "sha": "650f33664fe1",
+          "date": "2026-12-30",
+          "pr": 300,
+          "type": "feat",
+          "scope": "bootstrap",
+          "breaking": false,
+          "subject": "warn on Intel Macs that Homebrew is dropping them"
+        },
+        {
+          "sha": "df429ad2a0d6",
+          "date": "2026-12-25",
+          "pr": 295,
+          "type": "fix",
+          "scope": "ghostty",
+          "breaking": false,
+          "subject": "name JetBrains Mono, the font the terminal really shows"
+        },
+        {
+          "sha": "ba22ec3b1ce7",
+          "date": "2026-12-12",
+          "pr": 291,
+          "type": "fix",
+          "scope": "aerospace",
+          "breaking": false,
+          "subject": "pass every key through to a focused Windows App session"
+        },
+        {
+          "sha": "c0cdf6934a72",
+          "date": "2026-12-09",
+          "pr": 288,
+          "type": "fix",
+          "scope": "tmux",
+          "breaking": false,
+          "subject": "append the battery pill with a leading space only"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-NixOS",
+      "prs": 7,
+      "botPrs": 12,
+      "directCommits": 0,
+      "types": {
+        "fix": 2,
+        "feat": 2,
+        "docs": 3
+      },
+      "highlights": [
+        {
+          "sha": "9deb5bf0fde1",
+          "date": "2026-12-30",
+          "pr": 40,
+          "type": "fix",
+          "scope": "nix",
+          "breaking": false,
+          "subject": "keep the username out of the checkout"
+        },
+        {
+          "sha": "d649af7ab633",
+          "date": "2026-12-26",
+          "pr": 36,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "show the NixOS wallpaper"
+        },
+        {
+          "sha": "6a91ec48f57f",
+          "date": "2026-12-25",
+          "pr": 34,
+          "type": "fix",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "install the terminal's font, JetBrainsMono Nerd Font"
+        },
+        {
+          "sha": "8738bf6aec01",
+          "date": "2026-12-25",
+          "pr": 33,
+          "type": "feat",
+          "scope": "desktop",
+          "breaking": false,
+          "subject": "add the i3 desktop behind --desktop"
+        }
+      ]
+    },
+    {
+      "repo": "dotfiles-FreeBSD",
+      "prs": 0,
+      "botPrs": 2,
+      "directCommits": 10,
+      "types": {
+        "other": 7,
+        "chore": 3
+      },
+      "highlights": []
+    },
+    {
+      "repo": "dotfiles-Void",
+      "prs": 0,
+      "botPrs": 1,
+      "directCommits": 10,
+      "types": {
+        "other": 7,
+        "chore": 3
+      },
+      "highlights": []
+    }
+  ]
+}
