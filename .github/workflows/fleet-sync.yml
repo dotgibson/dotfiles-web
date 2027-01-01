@@ -475,9 +475,16 @@ jobs:
           # the one change in this bot's payload the PR body already says to eyeball — so the
           # auto-merge step below arms only when this is `no`, leaving a restyle for a human.
           # Computed here, before the no-drift branch reverts the tree, so it is always right.
+          # palette.json is STAMPED (generatedAt and generatedFrom.commit move daily and on
+          # unrelated Core commits), so compare it through the SAME scripts/data-strip.jq the
+          # content-drift loop uses — a plain diff here would read a stamp bump as a restyle
+          # and hold auto-merge back on ordinary days, quietly neutering the feature. The CSS
+          # half carries no stamp (collect-palette.mjs keeps per-run bytes out of it), so it
+          # keeps the plain diff.
           palette_changed=no
-          { git diff --quiet -- src/data/palette.json && git diff --quiet -- "$PALETTE_CSS"; } \
-            || palette_changed=yes
+          pj_old="$(git show HEAD:src/data/palette.json | jq -f scripts/data-strip.jq)"
+          pj_new="$(jq -f scripts/data-strip.jq src/data/palette.json)"
+          { [ "$pj_old" = "$pj_new" ] && git diff --quiet -- "$PALETTE_CSS"; } || palette_changed=yes
           echo "palette_changed=${palette_changed}" >>"$GITHUB_OUTPUT"
           # Reported as a step output, not just a summary line, because the marker step below
           # keys on it: a fleet state is only worth remembering as swept if the sweep actually
@@ -501,6 +508,16 @@ jobs:
                   src/data/corpus.json src/data/coverage.json \
                   src/data/palette.json "$PALETTE_CSS" "$MIRROR"
           git commit -m "chore(data): refresh fleet metrics, config snippets, corpus, coverage, palette + porting matrix (fleet-sync bot)"
+          # If this refresh carries a palette restyle, disable any auto-merge a PREVIOUS
+          # routine run armed on this REUSED branch BEFORE the force-push updates the head —
+          # otherwise the restyle could ride that pending auto-merge in the window between
+          # the push and the arm/skip decision below. No-op when no PR exists yet or none was
+          # armed (the error is swallowed); the skip below then never re-arms it.
+          if [ "$palette_changed" = yes ]; then
+            gh pr merge --repo "${OWNER}/${REPO}" --disable-auto "$BRANCH" 2>/dev/null \
+              && echo "🎨 palette restyle — disabled existing auto-merge before updating" >> "$GITHUB_STEP_SUMMARY" \
+              || true
+          fi
           git push -f -u origin "$BRANCH"
           # Idempotent: update the existing PR if one is already open for this branch.
           if [ -z "$(gh pr list --repo "${OWNER}/${REPO}" --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
