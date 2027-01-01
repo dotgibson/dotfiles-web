@@ -514,9 +514,9 @@ jobs:
           # auto-merge it changes nothing, and a human can still merge or cancel it. Squash,
           # the one bot commit landing clean, matches dotfiles-core's community sync-fanout.
           # The EXCEPTION is a palette restyle (palette_changed=yes): that repaints the site,
-          # so it is left for a human — the one case the body flags for review. The bot
-          # commits auto-merge fine under the branch ruleset because they are attributed to a
-          # bot account; only human-authored unsigned commits trip require_extra_approval.
+          # so it is left for a human — the one case the body flags for review. The PR just
+          # needed auto-merge ARMED; it was never blocked, only waiting (a manually-armed
+          # refresh, PR #429, merged itself on green `build` with no human).
           if [ "${palette_changed}" = no ]; then
             if gh pr merge --repo "${OWNER}/${REPO}" --auto --squash "$BRANCH"; then
               echo "🤖 auto-merge armed — merges itself when \`build\` is green" >> "$GITHUB_STEP_SUMMARY"
