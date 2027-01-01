@@ -49,20 +49,24 @@ const short = (n: string) => n.replace(/^dotfiles-/, '');
 
 // ── layout (viewBox units) ────────────────────────────────────────────────────
 const W = 980;
-const H = 470;
 const padX = 16;
 const N = consumers.length;
-// Defensive (component is data-driven from repos.ts): never divide by zero — a
-// core-only list renders just the hub — and never emit a negative/oversized node
-// width as the fleet grows. Below ~56px nodes start to crowd but the SVG stays valid.
-const slot = (W - 2 * padX) / Math.max(N, 1);
-const nodeW = Math.max(56, Math.min(112, slot - 7));
+// One row up to ten boxes, two beyond that: a single row of sixteen squeezes each name to
+// an unreadable size. The second row is shifted by half a slot, so the edges to it run
+// down the gaps between the boxes of the first. Defensive (data-driven from repos.ts):
+// never divide by zero, so a core-only list renders just the hub.
+const rows = N > 10 ? 2 : 1;
+const cols = Math.max(Math.ceil(N / rows), 1);
+const slot = (W - 2 * padX) / (cols + (rows - 1) / 2);
+const nodeW = Math.min(112, slot - 14);
 // Names shrink with the boxes, so the longest one clears the accent bar and the border.
 // Monospace is ~0.6em a glyph; 10 units = the 4-unit bar plus a little air on each side.
 const longest = Math.max(...consumers.map((c) => short(c.name).length), 1);
 const nameSize = Math.min(14, Math.floor(((nodeW - 10) / (longest * 0.6)) * 2) / 2);
 const nodeH = 58;
-const rowY = 320; // top edge of the consumer-node row
+const rowY = rows > 1 ? 250 : 320; // top edge of the first consumer-node row
+const rowGap = 112; // from one row's top edge to the next: box, release label, air
+const H = rowY + (rows - 1) * rowGap + 170;
 const coreW = 250;
 const coreH = 62;
 const coreX = W / 2 - coreW / 2;
@@ -71,16 +75,17 @@ const coreCx = W / 2;
 const coreBottom = coreY + coreH;
 
 const nodes = consumers.map((r, i) => {
-  const cx = padX + slot * (i + 0.5);
+  const row = Math.floor(i / cols);
+  const cx = padX + slot * ((i % cols) + 0.5 + row / 2);
   const d = driftFor(r.name);
   return {
     name: r.name,
     label: short(r.name),
     layer: r.layer,
-    // Subtitles sit inside a ~66-unit node once the row holds thirteen, where 10.5px mono is
-    // ~6.3 units a glyph: 'OS + offense' (76 units) spills over the box, nine glyphs fit.
+    // 10.5px mono is ~6.3 units a glyph, so a ~97-unit box holds about fourteen.
     sub: r.layer === 'role' ? (r.name === 'dotfiles-Defense' ? '+ defense' : '+ offense') : r.layer === 'host' ? `${r.mirrors?.length ?? 0} mirrors` : layerMeta[r.layer].label,
     x: cx - nodeW / 2,
+    y: rowY + row * rowGap,
     cx,
     dashed: r.layer === 'host', // Windows: select-asset mirror, not the full Core tree
     accent: accentVar[layerMeta[r.layer].accent],
@@ -101,10 +106,11 @@ const nodes = consumers.map((r, i) => {
 const hasDrift = nodes.some((n) => n.driftStatus === 'current' || n.driftStatus === 'behind');
 const hasReplicated = nodes.some((n) => n.driftStatus === 'replicated');
 
-// cubic bezier from the core hub's bottom-centre to each node's top-centre
-const edge = (cx: number) => {
+// cubic bezier from the core hub's bottom-centre to each node's top-centre; for the second
+// row it ends in the gap level with the first, then drops straight down
+const edge = (cx: number, y: number) => {
   const my = (coreBottom + rowY) / 2;
-  return `M ${coreCx} ${coreBottom} C ${coreCx} ${my}, ${cx} ${my}, ${cx} ${rowY}`;
+  return `M ${coreCx} ${coreBottom} C ${coreCx} ${my}, ${cx} ${my}, ${cx} ${rowY} V ${y}`;
 };
 ---
 
@@ -123,7 +129,7 @@ const edge = (cx: number) => {
     {
       nodes.map((n) => (
         <path
-          d={edge(n.cx)}
+          d={edge(n.cx, n.y)}
           class={n.dashed ? 'arch-edge arch-edge--mirror' : 'arch-edge'}
           style={n.driftColor ? `stroke:${n.driftColor};opacity:0.85` : undefined}
           fill="none"
@@ -148,25 +154,25 @@ const edge = (cx: number) => {
         <g>
           <rect
             x={n.x}
-            y={rowY}
+            y={n.y}
             width={nodeW}
             height={nodeH}
             rx="9"
             class="arch-node"
             style={`--accent:${n.accent}`}
           />
-          <rect x={n.x} y={rowY} width="4" height={nodeH} rx="2" style={`fill:${n.accent}`} />
-          <text x={n.cx + 2} y={rowY + 26} class="arch-node__name" text-anchor="middle" style={`font-size:${nameSize}px`}>
+          <rect x={n.x} y={n.y} width="4" height={nodeH} rx="2" style={`fill:${n.accent}`} />
+          <text x={n.cx + 2} y={n.y + 26} class="arch-node__name" text-anchor="middle" style={`font-size:${nameSize}px`}>
             {n.label}
           </text>
-          <text x={n.cx + 2} y={rowY + 43} class="arch-node__sub" text-anchor="middle">
+          <text x={n.cx + 2} y={n.y + 43} class="arch-node__sub" text-anchor="middle">
             {n.sub}
           </text>
           {n.driftColor && (
-            <circle cx={n.cx} cy={rowY} r="4.5" class="arch-dot" style={`fill:${n.driftColor}`} />
+            <circle cx={n.cx} cy={n.y} r="4.5" class="arch-dot" style={`fill:${n.driftColor}`} />
           )}
           {n.driftRefLabel && (
-            <text x={n.cx} y={rowY + nodeH + 14} class="arch-ref" text-anchor="middle">{n.driftRefLabel}</text>
+            <text x={n.cx} y={n.y + nodeH + 14} class="arch-ref" text-anchor="middle">{n.driftRefLabel}</text>
           )}
         </g>
       ))

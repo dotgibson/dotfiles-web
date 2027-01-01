@@ -352,6 +352,11 @@ exec zsh`,
         detail:
           'se-restore, se-denials, and se-why helpers ship in os/fedora.zsh — worth knowing, since SELinux context issues are a common troubleshooting surface.',
       },
+      {
+        label: 'Enterprise Linux and Amazon Linux too',
+        detail:
+          'RHEL, Rocky, AlmaLinux, Oracle Linux and CentOS Stream 9 and 10 work with no flag, through EPEL and CRB. So does Amazon Linux 2023, whose own repositories have about half the tools; the rest are downloaded and checked against a SHA-256. The desktop is for Fedora only.',
+      },
     ],
     docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
   },
@@ -428,6 +433,11 @@ exec zsh`,
         detail:
           "openSUSE's analog to RPM Fusion. Not auto-added (the URL differs Tumbleweed-vs-Leap and it is not needed for the CLI stack); add it manually if you want codecs.",
       },
+      {
+        label: 'SUSE Linux Enterprise too',
+        detail:
+          'SLES and SLED 15 and 16 work. Their repositories carry few of these tools, so the rest are downloaded and checked against a SHA-256; turning on SUSE’s free Package Hub first gets a few more. Tested in SUSE’s own containers, not on a registered server. The immutable mode of 16 is refused.',
+      },
     ],
     docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
   },
@@ -464,6 +474,11 @@ exec zsh`,
         label: 'No MAC framework, no flatpak',
         detail:
           "Alpine ships no default SELinux/AppArmor and flatpak isn't idiomatic, so those Fedora/openSUSE helper blocks are removed entirely — keeping the lean/container/rescue layer small.",
+      },
+      {
+        label: 'Nura (postmarketOS) too',
+        detail:
+          'Nura, called postmarketOS until release 26.12, is Alpine underneath, so the same commands work. Some of its images boot systemd, where the daily job runs from a user timer instead of cron. Tested in containers, not yet on a phone or tablet.',
       },
     ],
     docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
@@ -552,7 +567,7 @@ exec zsh`,
     status: 'beta',
     icon: '◭',
     blurb:
-      'The one BSD. Everything comes from pkg, and updates leave the FreeBSD base system alone. The tiling desktop is optional.',
+      'The one BSD with a desktop. Everything comes from pkg, and updates leave the FreeBSD base system alone. The tiling desktop is optional.',
     highlights: ['pkg', 'not Linux', 'base system left alone', 'optional desktop'],
     install: `# as root, once (put your user name in place of "you"):
 pkg install -y bash git sudo
@@ -624,6 +639,135 @@ exec zsh`,
         label: 'Two package names are traps',
         detail:
           'jujutsu is the version-control tool; jj is something else. yq-go is the yq used here; yq is an unrelated Python tool.',
+      },
+    ],
+    docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
+  },
+  {
+    name: 'dotfiles-Termux',
+    layer: 'os',
+    status: 'beta',
+    icon: '▣',
+    blurb:
+      'Android, in the Termux app, with no root. Everything comes from pkg, and nothing runs in the background.',
+    highlights: ['pkg', 'Android', 'no root', 'terminal only'],
+    install: `# in Termux from F-Droid or GitHub, not the Play Store:
+pkg upgrade
+pkg install git
+git clone https://github.com/dotgibson/dotfiles-Termux ~/dotfiles-Termux
+cd ~/dotfiles-Termux
+./bootstrap.sh
+# then open a new session`,
+    installNote:
+      'Plan for about 4 GB of storage; most of it is the languages, which you can delete from install/packages.txt first. Installed for real in Termux’s own image on ARM and Intel, not yet on a phone. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+    specifics: [
+      {
+        label: 'Programs built for ordinary Linux do not run',
+        detail:
+          'Android has its own C library, so the languages and Neovim’s language servers come from pkg. mise, which installs them on the Linux distros, is not used.',
+      },
+      {
+        label: 'Six tools are missing',
+        detail:
+          'btop, jc, jnv, ast-grep, sesh and 1Password’s op have no Termux package, so they are left out.',
+      },
+      {
+        label: 'No nightly job',
+        detail:
+          'Android stops programs that run in the background, so maint-run does the daily maintenance when you ask for it.',
+      },
+      {
+        label: 'Pasting needs a second app',
+        detail:
+          'Copying works as it is. pbpaste needs the separate Termux:API app; otherwise long-press and paste.',
+      },
+    ],
+    docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
+  },
+  {
+    name: 'dotfiles-OpenBSD',
+    layer: 'os',
+    status: 'beta',
+    icon: '◮',
+    blurb:
+      'OpenBSD, with everything from pkg_add. Updates leave the base system alone and tell you when it has patches waiting.',
+    highlights: ['pkg_add', 'doas', 'base system left alone', 'terminal only'],
+    install: `# as root, once:
+pkg_add bash git
+echo 'permit persist :wheel' >> /etc/doas.conf
+# log out and back in as yourself, then:
+git clone https://github.com/dotgibson/dotfiles-OpenBSD ~/dotfiles-OpenBSD
+cd ~/dotfiles-OpenBSD
+./bootstrap.sh
+exec zsh`,
+    installNote:
+      'OpenBSD starts without bash or git, and doas allows nothing until you say so. Tested on OpenBSD 8.0 on Intel and AMD; ARM is untested. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+    specifics: [
+      {
+        label: 'Packages and the base system stay apart',
+        detail:
+          'up updates only your packages, then says how many base patches are waiting and which command installs them. base-check says the same at any time.',
+      },
+      {
+        label: 'doas, not sudo',
+        detail:
+          'doas is part of OpenBSD and does what sudo does elsewhere. Typing sudo runs it.',
+      },
+      {
+        label: 'Fewer of the newer tools',
+        detail:
+          'OpenBSD has no package for about twenty of them, zoxide, yazi and lazygit among them. They are left out, and the shared configuration works without them.',
+      },
+      {
+        label: 'The limits are low',
+        detail:
+          'Users outside the staff login class get few open files and processes, which Neovim and its language servers can run out of. The README has the line that raises them.',
+      },
+    ],
+    docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],
+  },
+  {
+    name: 'dotfiles-NetBSD',
+    layer: 'os',
+    status: 'beta',
+    icon: '◬',
+    blurb:
+      'NetBSD, with everything from pkgsrc’s ready-made packages. Updates leave the base system alone.',
+    highlights: ['pkgsrc + pkgin', 'sudo', 'base system left alone', 'terminal only'],
+    install: `# as root, once (put your user name in place of "you"):
+export PKG_PATH="https://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/$(uname -p)/$(uname -r)/All"
+pkg_add pkgin
+pkgin -y update
+pkgin -y install bash git sudo
+echo '%wheel ALL=(ALL:ALL) ALL' > /usr/pkg/etc/sudoers.d/wheel
+usermod -G wheel you
+# log out and back in as yourself, then:
+git clone https://github.com/dotgibson/dotfiles-NetBSD ~/dotfiles-NetBSD
+cd ~/dotfiles-NetBSD
+./bootstrap.sh
+exec zsh`,
+    installNote:
+      'NetBSD starts without bash, git, sudo or pkgin, the package installer. Tested on NetBSD 11.1 on Intel and AMD; ARM is untested. Flags: --dry-run (preview, change nothing), --links-only (skip the packages), --only / --skip module selection.',
+    specifics: [
+      {
+        label: 'Packages and the base system stay apart',
+        detail:
+          'up updates only your packages, then says which release is running and where the upgrade guide is. base-check says the same at any time.',
+      },
+      {
+        label: 'Commands named after their version',
+        detail:
+          'pkgsrc calls many commands by version, such as python3.13 and lua5.4, so the installer links the plain names in ~/.local/bin. If one stops working after an upgrade, run the installer with --links-only.',
+      },
+      {
+        label: 'Neovim’s first start is slow',
+        detail:
+          'NetBSD’s Neovim comes without the syntax parsers other systems ship with it. They are built the first time you start it, which takes a few minutes. Until then a Markdown or Lua file shows an error.',
+      },
+      {
+        label: 'Twelve tools are missing',
+        detail:
+          'pkgsrc has no procs, duf, gum, doggo, jc, ouch, viddy, carapace, git-absorb, atuin, watchexec or 1Password’s op, so they are left out.',
       },
     ],
     docs: [{ label: 'Porting matrix', slug: 'reference/porting-matrix' }],

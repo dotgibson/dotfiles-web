@@ -175,6 +175,11 @@ export const platforms: Platform[] = [
         body:
           'Fedora / openSUSE: --no-flatpak skips Flatpak. Gentoo: --no-sync skips the slow emerge --sync on re-runs. Arch: a manual/minimal box needs the stage-0 prep in SETUP.md first (git, sudo, a UTF-8 locale). Alpine: run as root or with doas; enable the community repo. Debian/Ubuntu: the same repo also covers Kali rolling — --no-upgrade keeps apt-get update but skips full-upgrade, --no-unattended leaves automatic security updates off, and --force-os is needed on other derivatives like Mint or Pop!_OS.',
       },
+      {
+        title: 'Close relatives',
+        body:
+          'Three of these repos also cover the systems built on or beside their distro, with the same commands. Fedora: RHEL, Rocky, AlmaLinux, Oracle Linux and CentOS Stream 9 and 10, and Amazon Linux 2023. openSUSE: SUSE Linux Enterprise 15 and 16. Alpine: Nura, which was called postmarketOS until release 26.12. What their own repositories lack is downloaded and checked against a pinned SHA-256, and the installer lists anything it could not get.',
+      },
     ],
   },
   {
@@ -289,6 +294,115 @@ export const platforms: Platform[] = [
       {
         title: 'Updating later',
         body: 'up updates the whole system, because Void has no safe way to update only some packages. Reboot after a kernel update.',
+        code: 'up',
+      },
+    ],
+  },
+  {
+    // Its own platform: a fresh OpenBSD has no bash or git, and doas allows nothing.
+    id: 'openbsd',
+    label: 'OpenBSD',
+    repo: 'dotfiles-OpenBSD',
+    available: true,
+    intro:
+      'The same terminal on OpenBSD, installed from its own packages. Tested on 8.0 on Intel and AMD; ARM is untested. There is no desktop yet.',
+    steps: [
+      {
+        title: 'Prepare the system, as root',
+        body: 'OpenBSD starts without bash or git, and doas allows nothing until you say so. The user you made in the installer is already in wheel. For another one, use the last line without its #, with its name in place of you. Then log out and back in as yourself.',
+        code: "pkg_add bash git\necho 'permit persist :wheel' >> /etc/doas.conf\n# usermod -G wheel -L staff you",
+      },
+      {
+        title: 'Clone the repo',
+        body: 'Core is already vendored under core/, so the clone is self-contained.',
+        code: 'git clone https://github.com/dotgibson/dotfiles-OpenBSD ~/dotfiles-OpenBSD\ncd ~/dotfiles-OpenBSD',
+      },
+      {
+        title: 'Preview the plan (optional)',
+        body: 'Lists every package and link it would add, and changes nothing.',
+        code: './bootstrap.sh --dry-run',
+      },
+      {
+        title: 'Install',
+        body: 'Installs the packages, links the configuration and makes zsh your login shell. It is safe to run again.',
+        code: './bootstrap.sh\nexec zsh',
+      },
+      {
+        title: 'Updating later',
+        body: 'up updates your packages and never the base system. It ends by saying how many base patches are waiting and which command installs them.',
+        code: 'up',
+      },
+    ],
+  },
+  {
+    // Its own platform: a fresh NetBSD has no bash, git, sudo or package installer.
+    id: 'netbsd',
+    label: 'NetBSD',
+    repo: 'dotfiles-NetBSD',
+    available: true,
+    intro:
+      'The same terminal on NetBSD, installed from pkgsrc’s ready-made packages. Tested on 11.1 on Intel and AMD; ARM is untested. There is no desktop yet.',
+    steps: [
+      {
+        title: 'Prepare the system, as root',
+        body: 'NetBSD starts without bash, git, sudo or pkgin, the package installer. If you already took pkgin in the NetBSD installer, skip the first two lines. Put your own user name in place of you, then log out and back in as yourself.',
+        code: "export PKG_PATH=\"https://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/$(uname -p)/$(uname -r)/All\"\npkg_add pkgin\npkgin -y update\npkgin -y install bash git sudo\necho '%wheel ALL=(ALL:ALL) ALL' > /usr/pkg/etc/sudoers.d/wheel\nusermod -G wheel you",
+      },
+      {
+        title: 'Clone the repo',
+        body: 'Core is already vendored under core/, so the clone is self-contained.',
+        code: 'git clone https://github.com/dotgibson/dotfiles-NetBSD ~/dotfiles-NetBSD\ncd ~/dotfiles-NetBSD',
+      },
+      {
+        title: 'Preview the plan (optional)',
+        body: 'Lists every package and link it would add, and changes nothing.',
+        code: './bootstrap.sh --dry-run',
+      },
+      {
+        title: 'Install',
+        body: 'Installs the packages, links the configuration and makes zsh your login shell. It is safe to run again. The first start of Neovim then builds its syntax parsers, which takes a few minutes.',
+        code: './bootstrap.sh\nexec zsh',
+      },
+      {
+        title: 'Updating later',
+        body: 'up updates your packages and never the base system. It ends by saying which release is running and where the upgrade guide is.',
+        code: 'up',
+      },
+    ],
+  },
+  {
+    // Its own platform: not a Linux distro in practice. No root, no /usr, and the app itself
+    // has to come from the right place.
+    id: 'termux',
+    label: 'Android (Termux)',
+    repo: 'dotfiles-Termux',
+    available: true,
+    intro:
+      'The same terminal on an Android phone, tablet or Chromebook, in the Termux app, with no root. Tested in Termux’s own image on ARM and Intel, not yet on a real phone. Plan for about 4 GB of storage.',
+    steps: [
+      {
+        title: 'Install Termux, then git',
+        body: 'Get Termux from F-Droid or from its GitHub releases. The one in the Play Store is a cut-down version. Then, in Termux:',
+        code: 'pkg upgrade\npkg install git',
+      },
+      {
+        title: 'Clone the repo',
+        body: 'Core is already vendored under core/, so the clone is self-contained.',
+        code: 'git clone https://github.com/dotgibson/dotfiles-Termux ~/dotfiles-Termux\ncd ~/dotfiles-Termux',
+      },
+      {
+        title: 'Preview the plan (optional)',
+        body: 'Lists every package and link it would add, and changes nothing.',
+        code: './bootstrap.sh --dry-run',
+      },
+      {
+        title: 'Install',
+        body: 'Upgrades Termux, installs the packages, links the configuration, makes zsh your login shell and gives the app a font with icons and the Tokyo Night colours. Open a new session afterwards. It is safe to run again.',
+        code: './bootstrap.sh',
+      },
+      {
+        title: 'Updating later',
+        body: 'up updates every package, because Termux keeps one version of each library. maint-run does the daily maintenance when you ask; Android stops programs that run in the background, so there is no nightly job.',
         code: 'up',
       },
     ],

@@ -1,5 +1,5 @@
 <!--
-  STATUS-BADGES.md — copy-paste CI status badges for the fourteen-repo fleet.
+  STATUS-BADGES.md — copy-paste CI status badges for the seventeen-repo fleet.
 
   Two ready-to-integrate blocks:
     1. Markdown table  — drop into any README / docs page.
@@ -13,7 +13,7 @@
 
   Workflow file per repo:
     • dotfiles-core / -MacBook / -Windows  → ci.yml   (full existing pipeline)
-    • the eleven distro/role repos         → lint.yml (shellcheck · shfmt · syntax)
+    • the fourteen distro/role repos       → lint.yml (shellcheck · shfmt · syntax)
 
   When a repo's primary workflow file is renamed, update the matching row/card.
 -->
@@ -40,6 +40,9 @@ Live build status for every repository in the fleet. Owner: **dotgibson**.
 | [dotfiles-NixOS](https://github.com/dotgibson/dotfiles-NixOS) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-NixOS/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-NixOS/actions/workflows/lint.yml) |
 | [dotfiles-FreeBSD](https://github.com/dotgibson/dotfiles-FreeBSD) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-FreeBSD/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-FreeBSD/actions/workflows/lint.yml) |
 | [dotfiles-Void](https://github.com/dotgibson/dotfiles-Void) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml) |
+| [dotfiles-Termux](https://github.com/dotgibson/dotfiles-Termux) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-Termux/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-Termux/actions/workflows/lint.yml) |
+| [dotfiles-OpenBSD](https://github.com/dotgibson/dotfiles-OpenBSD) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-OpenBSD/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-OpenBSD/actions/workflows/lint.yml) |
+| [dotfiles-NetBSD](https://github.com/dotgibson/dotfiles-NetBSD) | OS-native | [![lint](https://github.com/dotgibson/dotfiles-NetBSD/actions/workflows/lint.yml/badge.svg)](https://github.com/dotgibson/dotfiles-NetBSD/actions/workflows/lint.yml) |
 
 ## 2. HTML grid block (Astro showcase)
 
@@ -51,7 +54,7 @@ component.
 ```html
 <section class="ci-badges" aria-label="Fleet CI status">
   <h2 class="ci-badges__title">Continuous integration</h2>
-  <p class="ci-badges__lead">Live build status across the fourteen-repo fleet.</p>
+  <p class="ci-badges__lead">Live build status across the seventeen-repo fleet.</p>
 
   <div class="ci-badges__grid">
     <!-- Core -->
@@ -192,6 +195,36 @@ component.
       </div>
       <img class="ci-card__badge" loading="lazy" alt="dotfiles-Void lint status"
         src="https://github.com/dotgibson/dotfiles-Void/actions/workflows/lint.yml/badge.svg" />
+    </a>
+
+    <!-- Termux -->
+    <a class="ci-card" href="https://github.com/dotgibson/dotfiles-Termux/actions/workflows/lint.yml" target="_blank" rel="noopener">
+      <div class="ci-card__head">
+        <span class="ci-card__name">▣ dotfiles-Termux</span>
+        <span class="ci-card__layer tone-blue">OS-native</span>
+      </div>
+      <img class="ci-card__badge" loading="lazy" alt="dotfiles-Termux lint status"
+        src="https://github.com/dotgibson/dotfiles-Termux/actions/workflows/lint.yml/badge.svg" />
+    </a>
+
+    <!-- OpenBSD -->
+    <a class="ci-card" href="https://github.com/dotgibson/dotfiles-OpenBSD/actions/workflows/lint.yml" target="_blank" rel="noopener">
+      <div class="ci-card__head">
+        <span class="ci-card__name">◮ dotfiles-OpenBSD</span>
+        <span class="ci-card__layer tone-blue">OS-native</span>
+      </div>
+      <img class="ci-card__badge" loading="lazy" alt="dotfiles-OpenBSD lint status"
+        src="https://github.com/dotgibson/dotfiles-OpenBSD/actions/workflows/lint.yml/badge.svg" />
+    </a>
+
+    <!-- NetBSD -->
+    <a class="ci-card" href="https://github.com/dotgibson/dotfiles-NetBSD/actions/workflows/lint.yml" target="_blank" rel="noopener">
+      <div class="ci-card__head">
+        <span class="ci-card__name">◬ dotfiles-NetBSD</span>
+        <span class="ci-card__layer tone-blue">OS-native</span>
+      </div>
+      <img class="ci-card__badge" loading="lazy" alt="dotfiles-NetBSD lint status"
+        src="https://github.com/dotgibson/dotfiles-NetBSD/actions/workflows/lint.yml/badge.svg" />
     </a>
   </div>
 </section>

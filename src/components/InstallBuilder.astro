@@ -12,6 +12,8 @@ import { withBase } from '../lib/url';
 // points at the full guide so the section is still useful without JS.
 const GH = site.githubBase; // https://github.com/dotgibson
 
+// `prep` marks a platform whose fresh install lacks something the command needs (git, at
+// least). It shows a notice above the command that points at the guide with those steps.
 const platforms = [
   {
     id: 'macos',
@@ -76,22 +78,50 @@ const platforms = [
     ],
   },
   {
-    // The command assumes bash, git and sudo, which a fresh FreeBSD lacks; the guide in
-    // src/data/install.ts has that first step.
     id: 'freebsd',
     label: 'FreeBSD',
     repo: 'dotfiles-FreeBSD',
+    prep: 'A new FreeBSD has no bash, git or sudo.',
     flags: [
       { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
       { flag: '--links-only', label: 'Links only — skip package install' },
     ],
   },
   {
-    // The command assumes git, which a fresh Void lacks; the guide in src/data/install.ts
-    // has that first step.
     id: 'void',
     label: 'Void Linux',
     repo: 'dotfiles-Void',
+    prep: 'A new Void system has no git.',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
+    id: 'openbsd',
+    label: 'OpenBSD',
+    repo: 'dotfiles-OpenBSD',
+    prep: 'A new OpenBSD has no bash or git, and doas is not set up.',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
+    id: 'netbsd',
+    label: 'NetBSD',
+    repo: 'dotfiles-NetBSD',
+    prep: 'A new NetBSD has no bash, git, sudo or package installer.',
+    flags: [
+      { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
+      { flag: '--links-only', label: 'Links only — skip package install' },
+    ],
+  },
+  {
+    id: 'termux',
+    label: 'Android (Termux)',
+    repo: 'dotfiles-Termux',
+    prep: 'A new Termux has no git.',
     flags: [
       { flag: '--dry-run', label: 'Dry run — preview, change nothing' },
       { flag: '--links-only', label: 'Links only — skip package install' },
@@ -130,6 +160,11 @@ const platforms = [
     <legend>Options</legend>
   </fieldset>
 
+  <p class="builder__prep" id="ib-prep" hidden>
+    <strong>First:</strong> <span id="ib-prep-text"></span>{' '}
+    <a href={withBase('/getting-started')}>Do the first step of its install guide</a> before this command.
+  </p>
+
   <div class="codeblock builder__out">
     <button class="copy" type="button" data-copy aria-label="Copy command">
       <svg class="copy__icon copy__icon--clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -154,6 +189,8 @@ const platforms = [
     const distroSel = document.getElementById('ib-distro-sel');
     const flagsEl = document.getElementById('ib-flags');
     const outEl = document.getElementById('ib-out');
+    const prepEl = document.getElementById('ib-prep');
+    const prepText = document.getElementById('ib-prep-text');
     const copyBtn = document.querySelector('.builder__out [data-copy]');
     if (!tabsEl || !flagsEl || !outEl) return;
 
@@ -211,6 +248,9 @@ const platforms = [
       } else {
         distroWrap.hidden = true;
       }
+
+      prepEl.hidden = !p.prep;
+      prepText.textContent = p.prep || '';
 
       // Flag checkboxes. Drop any checked flags that don't exist on the new platform
       // so a stale toggle can't leak into another platform's command.
@@ -294,6 +334,14 @@ const platforms = [
 </script>
 
 <style>
+  .builder__prep {
+    margin: 0;
+    padding: 0.6rem 0.85rem;
+    border-left: 3px solid var(--tn-orange);
+    background: var(--tn-bg-dark);
+    color: var(--tn-fg);
+    font-size: 0.9rem;
+  }
   .builder {
     background: linear-gradient(180deg, var(--tn-surface), var(--tn-bg-dark));
     border: 1px solid var(--border);

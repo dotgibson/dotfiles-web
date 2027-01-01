@@ -3,7 +3,7 @@
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "da3289206a394b0e3c3b713a2129eca0c670c667"
+    "commit": "586ee332d1c5ac0c1d8db0e3ff8fa320dcb6151d"
   },
   "ruleCount": 128,
   "documentCount": 152,
@@ -957,15 +957,15 @@
     "path": "detections/PURPLE-LOOP.md",
     "corpus": {
       "repo": "dotgibson/htpx",
-      "commit": "adc4e040a010",
-      "version": "3.4.0+5 commits (untagged: emulation plans, htpx#155"
+      "commit": "97ebaf76ebd8",
+      "version": "3.4.0+9 commits (untagged: autologon/dcsync-rights/osint pairs, Azure log-disable htpx#161"
     },
-    "attackCount": 118,
+    "attackCount": 122,
     "counts": {
       "closed": 97,
       "unproven": 7,
-      "undetected": 13,
-      "unpaired": 1
+      "undetected": 16,
+      "unpaired": 2
     },
     "provenPct": 93,
     "attacks": [
@@ -1060,6 +1060,14 @@
             "fixture": "asrep-roast-4768"
           }
         ]
+      },
+      {
+        "id": "autologon-creds-registry",
+        "state": "undetected",
+        "techniques": [
+          "T1552.002"
+        ],
+        "detection": "autologon-creds-sysmon13"
       },
       {
         "id": "aws-cloudtrail-disable",
@@ -1185,6 +1193,14 @@
           "T1648"
         ],
         "detection": "azure-automation-activity"
+      },
+      {
+        "id": "azure-diagnostic-settings-disable",
+        "state": "undetected",
+        "techniques": [
+          "T1685.002"
+        ],
+        "detection": "azure-diagnostic-settings-activity"
       },
       {
         "id": "azure-keyvault-secret-dump",
@@ -1438,6 +1454,14 @@
             "fixture": "dcshadow-4742"
           }
         ]
+      },
+      {
+        "id": "dcsync-rights-writedacl",
+        "state": "undetected",
+        "techniques": [
+          "T1098"
+        ],
+        "detection": "dcsync-rights-5136"
       },
       {
         "id": "dcsync-secretsdump",
@@ -2279,6 +2303,14 @@
             "fixture": "cloud_okta_mfa_factor_reset"
           }
         ]
+      },
+      {
+        "id": "osint-username-enum",
+        "state": "unpaired",
+        "techniques": [
+          "T1589.003"
+        ],
+        "why": "External OSINT of the target's own public website: the collection happens off the defender's estate and leaves no telemetry they control. The first event the blue side can see is the downstream authentication the list feeds — AS-REP roast, password spray — covered by asrep-roast-4768 and password-spray-4625. Unpaired by decision, not oversight."
       },
       {
         "id": "password-spray-kerbrute",
