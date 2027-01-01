@@ -40,10 +40,10 @@ In the same commit, the script stamps **`core.lock`** at the repo root — outsi
 cannot clobber it:
 
 ```ini
-core_version=7.13.0
+core_version=X.Y.Z           # the Core release that was vendored
 core_sha=3e2b2555…            # the FULL Core commit that was vendored
 core_ref=3e2b2555…            # the ref that was FOLLOWED, peeled to a commit
-core_tag=v7.13.0              # once Core carries a tag describing that commit
+core_tag=vX.Y.Z              # once Core carries a tag describing that commit
 ```
 
 That file is what makes "which Core is this box on?" answerable offline, and it is what
