@@ -4,13 +4,13 @@
     "clean": true,
     "repos": {
       "dotfiles-core": {
-        "commit": "fdc7411e076629ee9c0f959fcc91ea56318e70e8",
+        "commit": "a27f7c4fb0c1645afec45109498df6bf354228d3",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Fedora": {
-        "commit": "2310c1418579515172477bbfda8f29f7fb31d5a5",
+        "commit": "8ac3a8270fe43a164583ebdfaec68ddea420caf8",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
