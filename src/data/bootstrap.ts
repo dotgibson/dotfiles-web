@@ -141,7 +141,7 @@ export const targets: BootstrapTarget[] = [
     entry: './bootstrap.sh',
     cloneDir: '~/dotfiles-MacBook',
     modules: true,
-    blurb: 'Apple Silicon or Intel. Homebrew does the heavy lifting; Core is vendored.',
+    blurb: 'For Apple Silicon. Homebrew does the heavy lifting; Core is vendored. On an Intel Mac without Homebrew, use --links-only.',
     flags: [
       linksOnly,
       {

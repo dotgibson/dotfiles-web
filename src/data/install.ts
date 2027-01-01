@@ -22,7 +22,7 @@ export const platforms: Platform[] = [
     label: 'macOS',
     repo: 'dotfiles-MacBook',
     available: true,
-    intro: 'Apple Silicon or Intel. Homebrew does the heavy lifting; Core is vendored, so a clone is ready to go.',
+    intro: 'For Apple Silicon. Homebrew does the heavy lifting; Core is vendored, so a clone is ready to go. Homebrew no longer installs on Intel Macs, so a new one can only link the config: ./bootstrap.sh --links-only.',
     steps: [
       {
         title: 'Clone the repo',

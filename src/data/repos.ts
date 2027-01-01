@@ -117,7 +117,7 @@ export const repos: Repo[] = [
     status: 'stable',
     icon: '⌘',
     blurb:
-      'macOS (Apple Silicon / Intel) terminal environment. Homebrew + brew bundle, Ghostty, 1Password agent, native pbcopy clipboard — plus a committed tiling-desktop layer: AeroSpace, SketchyBar, and Karabiner.',
+      'macOS (Apple Silicon) terminal environment. Homebrew + brew bundle, Ghostty, 1Password agent, native pbcopy clipboard — plus a committed tiling-desktop layer: AeroSpace, SketchyBar, and Karabiner.',
     highlights: ['Homebrew + Brewfile', 'Ghostty + 1Password', 'AeroSpace · SketchyBar · Karabiner', 'macOS defaults'],
     install: `git clone https://github.com/dotgibson/dotfiles-MacBook ~/dotfiles-MacBook
 cd ~/dotfiles-MacBook
@@ -131,7 +131,7 @@ exec zsh
       {
         label: 'Homebrew on either arch',
         detail:
-          'Lives at /opt/homebrew (Apple Silicon) or /usr/local (Intel); .zprofile handles both. Packages live in the committed Brewfile (brew bundle), not install/packages.txt.',
+          'Lives at /opt/homebrew (Apple Silicon) or /usr/local (Intel Macs that already have it; Homebrew no longer installs on new ones); .zprofile handles both. Packages live in the committed Brewfile (brew bundle), not install/packages.txt.',
       },
       {
         label: 'Native clipboard + keychain',
