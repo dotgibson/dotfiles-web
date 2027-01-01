@@ -3,11 +3,11 @@
   "generatedFrom": {
     "repo": "dotfiles-Defense",
     "path": "detections/sigma",
-    "commit": "7f2ed0d6a6f05cd3731dc0d8aa21e2d2e69b09f0"
+    "commit": "da3289206a394b0e3c3b713a2129eca0c670c667"
   },
-  "ruleCount": 127,
-  "documentCount": 151,
-  "techniqueCount": 91,
+  "ruleCount": 128,
+  "documentCount": 152,
+  "techniqueCount": 92,
   "tacticCount": 6,
   "logsourceCount": 26,
   "tactics": [
@@ -340,6 +340,13 @@
       "rules": 1,
       "ruleNames": [
         "gws_external_mail_forwarding"
+      ]
+    },
+    {
+      "id": "T1127.001",
+      "rules": 1,
+      "ruleNames": [
+        "msbuild_inline_task_execution"
       ]
     },
     {
@@ -929,7 +936,7 @@
       "products": [
         "windows"
       ],
-      "rules": 1
+      "rules": 2
     },
     {
       "dir": "terraform",
