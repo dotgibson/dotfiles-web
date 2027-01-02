@@ -22,7 +22,7 @@
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "1ee728ef711e9e106bf944cb5071d4e589a58ef8",
+        "commit": "6142b55eb30a974c4a6c4e3b5a21126546143b2c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -34,7 +34,7 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "e4704b9eb7c67a2d32138b3c60dd893640655817",
+        "commit": "aee3997c5d663078e010a8a7c9dafbc55352ed00",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false

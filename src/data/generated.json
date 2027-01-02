@@ -10,7 +10,7 @@
         "dirty": false
       },
       "dotfiles-MacBook": {
-        "commit": "1ee728ef711e9e106bf944cb5071d4e589a58ef8",
+        "commit": "6142b55eb30a974c4a6c4e3b5a21126546143b2c",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -22,13 +22,13 @@
         "dirty": false
       },
       "dotfiles-Offense": {
-        "commit": "e4704b9eb7c67a2d32138b3c60dd893640655817",
+        "commit": "aee3997c5d663078e010a8a7c9dafbc55352ed00",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
       },
       "dotfiles-Defense": {
-        "commit": "586ee332d1c5ac0c1d8db0e3ff8fa320dcb6151d",
+        "commit": "85786ee364e9ef4ea763752188af65c1537fec46",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -46,7 +46,7 @@
         "dirty": false
       },
       "dotfiles-Debian": {
-        "commit": "b304687cda0afa1721db9be4841d0c119abc8c64",
+        "commit": "b371594ecbf805380ba012eef20ca9be974c2ee1",
         "branch": "main",
         "defaultBranch": "main",
         "dirty": false
@@ -121,9 +121,9 @@
     "coreVersion": "7.27.0",
     "repos": {
       "dotfiles-MacBook": {
-        "ref": "v7.26.1",
-        "carried": "7.26.1",
-        "status": "behind"
+        "ref": "v7.27.0",
+        "carried": "7.27.0",
+        "status": "current"
       },
       "dotfiles-Windows": {
         "ref": null,
@@ -132,14 +132,14 @@
         "status": "replicated"
       },
       "dotfiles-Offense": {
-        "ref": "v7.26.1",
-        "carried": "7.26.1",
-        "status": "behind"
+        "ref": "v7.27.0",
+        "carried": "7.27.0",
+        "status": "current"
       },
       "dotfiles-Defense": {
-        "ref": "v7.26.1",
-        "carried": "7.26.1",
-        "status": "behind"
+        "ref": "v7.27.0",
+        "carried": "7.27.0",
+        "status": "current"
       },
       "dotfiles-Fedora": {
         "ref": "v7.27.0",
@@ -152,9 +152,9 @@
         "status": "current"
       },
       "dotfiles-Debian": {
-        "ref": "v7.26.1",
-        "carried": "7.26.1",
-        "status": "behind"
+        "ref": "v7.27.0",
+        "carried": "7.27.0",
+        "status": "current"
       },
       "dotfiles-openSUSE": {
         "ref": "v7.27.0",
